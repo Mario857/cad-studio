@@ -1,18 +1,18 @@
-# screwdriver-bit-index — PASS
+# screwdriver-bit-index — PASS (1 warn)
 
 | check | status | result |
 |---|---|---|
 | build | OK | B-rep valid |
-| mesh | OK | 87.05 cm3, bbox 75x90x14 mm, 1 body, 1084 tris |
+| mesh | OK | 97.63 cm3, bbox 80x96x14 mm, 1 body, 1084 tris |
 | status | OK | draft |
-| walls | OK | thinnest ~2.00 mm (p2), median 16.85 mm |
+| walls | OK | thinnest ~2.00 mm (p2), median 17.65 mm |
 | spec | OK | all dims MEASURED, assumptions+risks stated |
 | use | SKIP | not free-standing (META standing=False) |
-| orient | OK | as modeled: support 0.0 cm2, overhang 0.9 cm2, contact 66.1 cm2, h 14 mm [next: top down 51.0; +Y down 85.3] |
+| orient | OK | as modeled: support 0.0 cm2, overhang 1.0 cm2, contact 75.3 cm2, h 14 mm [next: top down 70.3; +X down 95.2] |
 | support | OK | supports off, brim off |
 | strength | SKIP | no META force/loads declared |
-| slice | OK | 59m, 39.9 g (0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C) |
-| cost | OK | cost: ~40 g, 59 min, ~EUR 0.80; first print risk: MEDIUM |
+| slice | OK | 1h07m, 43.9 g (0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C) |
+| cost | WARN | cost: ~44 g, 67 min, ~EUR 0.88; first print risk: HIGH; print a small prototype coupon of the critical features first |
 
 ## Files
 
