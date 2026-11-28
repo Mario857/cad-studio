@@ -1,0 +1,116 @@
+{
+ "model": "screwdriver-bit-index",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "87.05 cm3, bbox 75x90x14 mm, 1 body, 1084 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
+    "volume_cm3": 87.05,
+    "triangles": 1084,
+    "bbox_mm": [
+     75.0,
+     90.0,
+     14.0
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~2.00 mm (p2), median 16.85 mm",
+   "facts": {
+    "p2_mm": 2.0,
+    "median_mm": 16.85,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.0
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "use",
+   "status": "SKIP",
+   "summary": "not free-standing (META standing=False)",
+   "facts": {}
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "as modeled: support 0.0 cm2, overhang 0.9 cm2, contact 66.1 cm2, h 14 mm [next: top down 51.0; +Y down 85.3]",
+   "facts": {
+    "chosen": "as modeled",
+    "score": -6.09
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "no META force/loads declared",
+   "facts": {}
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "59m, 39.9 g (0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C)",
+   "facts": {
+    "seconds": 3530,
+    "grams": 39.9,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~40 g, 59 min, ~EUR 0.80; first print risk: MEDIUM",
+   "facts": {
+    "grams": 39.9,
+    "minutes": 59,
+    "price": 0.8,
+    "risk": "MEDIUM"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/office/screwdriver-bit-index/out/screwdriver-bit-index.stl",
+  "step": "models/office/screwdriver-bit-index/out/screwdriver-bit-index.step",
+  "print": "models/office/screwdriver-bit-index/out/screwdriver-bit-index.3mf",
+  "preview": "models/office/screwdriver-bit-index/out/preview.png"
+ }
+}
