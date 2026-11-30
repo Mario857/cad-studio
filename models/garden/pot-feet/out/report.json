@@ -1,0 +1,135 @@
+{
+ "model": "pot-feet",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "15.89 cm3, bbox 39x24x22 mm, 1 body, 704 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
+    "volume_cm3": 15.89,
+    "triangles": 704,
+    "bbox_mm": [
+     39.0,
+     24.0,
+     22.0
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~15.61 mm (p2), median 24.0 mm",
+   "facts": {
+    "p2_mm": 15.61,
+    "median_mm": 24.0,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.0
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "use",
+   "status": "OK",
+   "summary": "tips at 36.0 deg toward -Y incl. 10194 g load (COM margin 11.6 mm)",
+   "facts": {
+    "part_g": 19.5,
+    "com_mm": [
+     1.3,
+     -0.0,
+     16.0
+    ],
+    "tip_deg": 36.0,
+    "margin_mm": 11.6,
+    "weak_side": "-Y"
+   }
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "as modeled: support 0.0 cm2, overhang 0.0 cm2, contact 8.8 cm2, h 22 mm [next: -Y down 3.1; +Y down 3.1]",
+   "facts": {
+    "chosen": "as modeled",
+    "score": -2.25
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "OK",
+   "summary": "~0.1 MPa peak vs 18 MPa Z (across layers), safety factor ~135.1 near [1.2, 0.0, 15.7] [rough beam estimate, solid section]",
+   "facts": {
+    "stress_mpa": 0.13,
+    "allowed_mpa": 18.0,
+    "safety_factor": 135.12,
+    "at_xyz": [
+     1.2,
+     0.0,
+     15.7
+    ]
+   }
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "35m, 19.5 g (0.20mm Standard @BBL H2C + Bambu ASA @BBL H2C)",
+   "facts": {
+    "seconds": 2108,
+    "grams": 19.5,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu ASA @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~20 g, 35 min, ~EUR 0.55; first print risk: MEDIUM",
+   "facts": {
+    "grams": 19.5,
+    "minutes": 35,
+    "price": 0.55,
+    "risk": "MEDIUM"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/garden/pot-feet/out/pot-feet.stl",
+  "step": "models/garden/pot-feet/out/pot-feet.step",
+  "print": "models/garden/pot-feet/out/pot-feet.3mf",
+  "preview": "models/garden/pot-feet/out/preview.png"
+ }
+}
