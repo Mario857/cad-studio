@@ -1,0 +1,133 @@
+{
+ "model": "aa-to-c-battery-adapter",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "28.82 cm3, bbox 61x25.5x45 mm, 2 body, 2688 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 2,
+    "declared": 2,
+    "cavities": 0,
+    "volume_cm3": 28.82,
+    "triangles": 2688,
+    "bbox_mm": [
+     61.0,
+     25.5,
+     45.0
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~5.00 mm (p2), median 6.5 mm",
+   "facts": {
+    "p2_mm": 5.0,
+    "median_mm": 6.5,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.0
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "2 parts print separately, all > 0.2 mm apart",
+   "facts": {}
+  },
+  {
+   "name": "use",
+   "status": "SKIP",
+   "summary": "not free-standing (META standing=False)",
+   "facts": {}
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "fixed rot (0, 0, 0): support 0.0 cm2, overhang 0.0 cm2, contact 4.6 cm2, h 45 mm",
+   "facts": {
+    "chosen": "fixed rot (0, 0, 0)",
+    "score": 0.0
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "no META force/loads declared",
+   "facts": {}
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "48m, 17.4 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "facts": {
+    "seconds": 2875,
+    "grams": 17.4,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~17 g, 48 min, ~EUR 0.38; first print risk: MEDIUM",
+   "facts": {
+    "grams": 17.4,
+    "minutes": 48,
+    "price": 0.38,
+    "risk": "MEDIUM"
+   }
+  },
+  {
+   "name": "sweep",
+   "status": "OK",
+   "summary": "2 variants of BORE_CLEAR at +-0.1 mm, none worse than nominal (mesh OK: 28.82 cm3, bbox 61x25.5x45 mm, 2 body, 2688 tris)",
+   "facts": {
+    "params": {
+     "BORE_CLEAR": 0.4
+    },
+    "baseline": "mesh OK: 28.82 cm3, bbox 61x25.5x45 mm, 2 body, 2688 tris"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/outdoor/aa-to-c-battery-adapter/out/aa-to-c-battery-adapter.stl",
+  "step": "models/outdoor/aa-to-c-battery-adapter/out/aa-to-c-battery-adapter.step",
+  "print": "models/outdoor/aa-to-c-battery-adapter/out/aa-to-c-battery-adapter.3mf",
+  "preview": "models/outdoor/aa-to-c-battery-adapter/out/preview.png"
+ }
+}
