@@ -1,0 +1,135 @@
+{
+ "model": "umbrella-drip-stand",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "79.37 cm3, bbox 150x150x35 mm, 1 body, 1676 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
+    "volume_cm3": 79.37,
+    "triangles": 1676,
+    "bbox_mm": [
+     150.0,
+     150.0,
+     35.0
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~2.50 mm (p2), median 2.5 mm",
+   "facts": {
+    "p2_mm": 2.5,
+    "median_mm": 2.5,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.0
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "use",
+   "status": "OK",
+   "summary": "tips at 42.3 deg toward -X incl. 300 g load (COM margin 74.5 mm)",
+   "facts": {
+    "part_g": 77.4,
+    "com_mm": [
+     -0.0,
+     0.0,
+     82.0
+    ],
+    "tip_deg": 42.3,
+    "margin_mm": 74.5,
+    "weak_side": "-X"
+   }
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "as modeled: support 0.0 cm2, overhang 0.6 cm2, contact 114.1 cm2, h 35 mm [next: stable face 711.3; stable face 711.3]",
+   "facts": {
+    "chosen": "as modeled",
+    "score": -5.66
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "OK",
+   "summary": "~0.0 MPa peak vs 22 MPa Z (across layers), safety factor ~11438.0 near [-0.0, -0.0, 32.6] [rough beam estimate, solid section]",
+   "facts": {
+    "stress_mpa": 0.0,
+    "allowed_mpa": 22.0,
+    "safety_factor": 11438.04,
+    "at_xyz": [
+     -0.0,
+     -0.0,
+     32.6
+    ]
+   }
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "2h04m, 77.4 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "facts": {
+    "seconds": 7462,
+    "grams": 77.4,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~77 g, 124 min, ~EUR 1.70; first print risk: HIGH; print a small prototype coupon of the critical features first",
+   "facts": {
+    "grams": 77.4,
+    "minutes": 124,
+    "price": 1.7,
+    "risk": "HIGH"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/home/umbrella-drip-stand/out/umbrella-drip-stand.stl",
+  "step": "models/home/umbrella-drip-stand/out/umbrella-drip-stand.step",
+  "print": "models/home/umbrella-drip-stand/out/umbrella-drip-stand.3mf",
+  "preview": "models/home/umbrella-drip-stand/out/preview.png"
+ }
+}
