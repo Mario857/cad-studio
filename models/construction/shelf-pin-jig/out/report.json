@@ -1,0 +1,127 @@
+{
+ "model": "shelf-pin-jig",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "42.91 cm3, bbox 160x46x20 mm, 2 body, 15298 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 2,
+    "declared": 2,
+    "cavities": 0,
+    "volume_cm3": 42.91,
+    "triangles": 15298,
+    "bbox_mm": [
+     160.0,
+     46.0,
+     20.0
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~1.09 mm (p2), median 7.0 mm",
+   "facts": {
+    "p2_mm": 1.09,
+    "median_mm": 7.0,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.2,
+    "thin_example_xyz": [
+     -17.1,
+     -2.8,
+     11.1
+    ]
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "2 parts print separately, closest pair 3.50 mm",
+   "facts": {}
+  },
+  {
+   "name": "use",
+   "status": "SKIP",
+   "summary": "not free-standing (META standing=False)",
+   "facts": {}
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "fixed rot (180, 0, 0): support 0.4 cm2, overhang 2.7 cm2, contact 38.6 cm2, h 20 mm",
+   "facts": {
+    "chosen": "fixed rot (180, 0, 0)",
+    "score": 0.0
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "no META force/loads declared",
+   "facts": {}
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "54m, 27.4 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "facts": {
+    "seconds": 3222,
+    "grams": 27.4,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~27 g, 54 min, ~EUR 0.60; first print risk: MEDIUM",
+   "facts": {
+    "grams": 27.4,
+    "minutes": 54,
+    "price": 0.6,
+    "risk": "MEDIUM"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/construction/shelf-pin-jig/out/shelf-pin-jig.stl",
+  "step": "models/construction/shelf-pin-jig/out/shelf-pin-jig.step",
+  "print": "models/construction/shelf-pin-jig/out/shelf-pin-jig.3mf",
+  "preview": "models/construction/shelf-pin-jig/out/preview.png"
+ }
+}
