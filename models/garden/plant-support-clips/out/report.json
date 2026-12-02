@@ -1,0 +1,122 @@
+{
+ "model": "plant-support-clips",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "15.52 cm3, bbox 206.4x67.2x10 mm, 8 body, 27088 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 8,
+    "declared": 8,
+    "cavities": 0,
+    "volume_cm3": 15.52,
+    "triangles": 27088,
+    "bbox_mm": [
+     206.4,
+     67.2,
+     10.0
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~1.60 mm (p2), median 2.0 mm",
+   "facts": {
+    "p2_mm": 1.6,
+    "median_mm": 2.0,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.0
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "8 parts print separately, all > 0.2 mm apart",
+   "facts": {}
+  },
+  {
+   "name": "use",
+   "status": "SKIP",
+   "summary": "not free-standing (META standing=False)",
+   "facts": {}
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "fixed rot (0, 0, 0): support 0.0 cm2, overhang 2.4 cm2, contact 8.9 cm2, h 10 mm",
+   "facts": {
+    "chosen": "fixed rot (0, 0, 0)",
+    "score": 0.0
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "no META force/loads declared",
+   "facts": {}
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "24m, 18.9 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "facts": {
+    "seconds": 1413,
+    "grams": 18.9,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~19 g, 24 min, ~EUR 0.42; first print risk: MEDIUM",
+   "facts": {
+    "grams": 18.9,
+    "minutes": 24,
+    "price": 0.42,
+    "risk": "MEDIUM"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/garden/plant-support-clips/out/plant-support-clips.stl",
+  "step": "models/garden/plant-support-clips/out/plant-support-clips.step",
+  "print": "models/garden/plant-support-clips/out/plant-support-clips.3mf",
+  "preview": "models/garden/plant-support-clips/out/preview.png"
+ }
+}
