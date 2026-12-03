@@ -1,0 +1,140 @@
+{
+ "model": "level-fall-block",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "69.94 cm3, bbox 176x32x36 mm, 1 body, 31688 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
+    "volume_cm3": 69.94,
+    "triangles": 31688,
+    "bbox_mm": [
+     176.0,
+     32.0,
+     36.0
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~0.52 mm (p2), median 3.6 mm",
+   "facts": {
+    "p2_mm": 0.52,
+    "median_mm": 3.6,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.3,
+    "thin_example_xyz": [
+     31.4,
+     -17.6,
+     3.2
+    ]
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "use",
+   "status": "OK",
+   "summary": "tips at 60.5 deg toward +Y incl. 500 g load (COM margin 10.7 mm)",
+   "facts": {
+    "part_g": 30.3,
+    "com_mm": [
+     -76.9,
+     -0.1,
+     6.0
+    ],
+    "tip_deg": 60.5,
+    "margin_mm": 10.7,
+    "weak_side": "+Y"
+   }
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "as modeled: support 0.2 cm2, overhang 0.4 cm2, contact 54.7 cm2, h 36 mm [next: +Y down 0.4; +X down 88.2]",
+   "facts": {
+    "chosen": "as modeled",
+    "score": -4.63
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "OK",
+   "summary": "~11.9 MPa peak vs 45 MPa XY (along layers), safety factor ~3.8 near [84.9, -5.0, 1.8] [rough beam estimate, solid section]",
+   "facts": {
+    "stress_mpa": 11.95,
+    "allowed_mpa": 45.0,
+    "safety_factor": 3.77,
+    "at_xyz": [
+     84.9,
+     -5.0,
+     1.8
+    ]
+   }
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "56m, 30.3 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "facts": {
+    "seconds": 3339,
+    "grams": 30.3,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~30 g, 56 min, ~EUR 0.67; first print risk: MEDIUM",
+   "facts": {
+    "grams": 30.3,
+    "minutes": 56,
+    "price": 0.67,
+    "risk": "MEDIUM"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/construction/level-fall-block/out/level-fall-block.stl",
+  "step": "models/construction/level-fall-block/out/level-fall-block.step",
+  "print": "models/construction/level-fall-block/out/level-fall-block.3mf",
+  "preview": "models/construction/level-fall-block/out/preview.png"
+ }
+}
