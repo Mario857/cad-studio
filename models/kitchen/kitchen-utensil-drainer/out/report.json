@@ -1,0 +1,147 @@
+{
+ "model": "kitchen-utensil-drainer",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "WARN",
+   "summary": "73.94 cm3, bbox 180x100.5x113 mm, 3 body, 3352 tris \u2014 3 bodies but build() declares 1 part: smallest is 2185.0 mm3 at (-60.0, -10.5, 24.5); stray solid / missing union, or return a list if they are separate parts",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 3,
+    "declared": 1,
+    "cavities": 0,
+    "volume_cm3": 73.94,
+    "triangles": 3352,
+    "bbox_mm": [
+     180.0,
+     100.5,
+     113.0
+    ],
+    "smallest_body_mm3": 2185.0
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~1.50 mm (p2), median 3.03 mm",
+   "facts": {
+    "p2_mm": 1.5,
+    "median_mm": 3.03,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.1,
+    "thin_example_xyz": [
+     33.0,
+     37.7,
+     22.7
+    ]
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "3 parts print separately, closest pair 5.00 mm",
+   "facts": {}
+  },
+  {
+   "name": "use",
+   "status": "OK",
+   "summary": "tips at 26.8 deg toward +Y incl. 300 g load (COM margin 38.6 mm)",
+   "facts": {
+    "part_g": 76.0,
+    "com_mm": [
+     2.0,
+     3.5,
+     76.6
+    ],
+    "tip_deg": 26.8,
+    "margin_mm": 38.6,
+    "weak_side": "+Y"
+   }
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "fixed rot (0, 0, 0): support 23.3 cm2, overhang 24.8 cm2, contact 149.1 cm2, h 113 mm",
+   "facts": {
+    "chosen": "fixed rot (0, 0, 0)",
+    "score": 0.0
+   }
+  },
+  {
+   "name": "support",
+   "status": "WARN",
+   "summary": "supports ON (tree), brim off for 23.3 cm2 \u2014 redesign (chamfers <=45 deg, teardrops) to avoid",
+   "facts": {
+    "supports": true,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "OK",
+   "summary": "~2.0 MPa peak vs 22 MPa Z (across layers), safety factor ~11.2 near [-21.5, 40.1, 111.3] [rough beam estimate, solid section]",
+   "facts": {
+    "stress_mpa": 1.97,
+    "allowed_mpa": 22.0,
+    "safety_factor": 11.16,
+    "at_xyz": [
+     -21.5,
+     40.1,
+     111.3
+    ]
+   }
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "3h03m, 76.0 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "facts": {
+    "seconds": 10973,
+    "grams": 76.0,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~76 g, 183 min, ~EUR 1.67; first print risk: HIGH; print a small prototype coupon of the critical features first",
+   "facts": {
+    "grams": 76.0,
+    "minutes": 183,
+    "price": 1.67,
+    "risk": "HIGH"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/kitchen/kitchen-utensil-drainer/out/kitchen-utensil-drainer.stl",
+  "step": "models/kitchen/kitchen-utensil-drainer/out/kitchen-utensil-drainer.step",
+  "print": "models/kitchen/kitchen-utensil-drainer/out/kitchen-utensil-drainer.3mf",
+  "preview": "models/kitchen/kitchen-utensil-drainer/out/preview.png"
+ }
+}
