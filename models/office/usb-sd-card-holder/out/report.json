@@ -1,0 +1,140 @@
+{
+ "model": "usb-sd-card-holder",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "91.33 cm3, bbox 140.8x21.7x36 mm, 1 body, 792 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
+    "volume_cm3": 91.33,
+    "triangles": 792,
+    "bbox_mm": [
+     140.8,
+     21.7,
+     36.0
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~1.60 mm (p2), median 21.46 mm",
+   "facts": {
+    "p2_mm": 1.6,
+    "median_mm": 21.46,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.0,
+    "thin_example_xyz": [
+     -70.3,
+     9.0,
+     35.3
+    ]
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "use",
+   "status": "OK",
+   "summary": "tips at 25.0 deg toward -Y incl. 10 g load (COM margin 9.9 mm)",
+   "facts": {
+    "part_g": 46.8,
+    "com_mm": [
+     1.1,
+     -0.5,
+     21.3
+    ],
+    "tip_deg": 25.0,
+    "margin_mm": 9.9,
+    "weak_side": "-Y"
+   }
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "as modeled: support 0.0 cm2, overhang 0.9 cm2, contact 29.2 cm2, h 36 mm [next: +X down 107.2; -X down 107.2]",
+   "facts": {
+    "chosen": "as modeled",
+    "score": -5.22
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "OK",
+   "summary": "~0.0 MPa peak vs 25 MPa Z (across layers), safety factor ~1290.6 near [64.4, -1.7, 0.4] [rough beam estimate, solid section]",
+   "facts": {
+    "stress_mpa": 0.02,
+    "allowed_mpa": 25.0,
+    "safety_factor": 1290.61,
+    "at_xyz": [
+     64.4,
+     -1.7,
+     0.4
+    ]
+   }
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "1h10m, 46.8 g (0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C)",
+   "facts": {
+    "seconds": 4202,
+    "grams": 46.8,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~47 g, 70 min, ~EUR 0.94; first print risk: HIGH; print a small prototype coupon of the critical features first",
+   "facts": {
+    "grams": 46.8,
+    "minutes": 70,
+    "price": 0.94,
+    "risk": "HIGH"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/office/usb-sd-card-holder/out/usb-sd-card-holder.stl",
+  "step": "models/office/usb-sd-card-holder/out/usb-sd-card-holder.step",
+  "print": "models/office/usb-sd-card-holder/out/usb-sd-card-holder.3mf",
+  "preview": "models/office/usb-sd-card-holder/out/preview.png"
+ }
+}
