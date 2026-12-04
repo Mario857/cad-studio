@@ -1,0 +1,144 @@
+{
+ "model": "paper-pot-maker",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "27.49 cm3, bbox 107.3x52x70 mm, 2 body, 7280 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 2,
+    "declared": 2,
+    "cavities": 0,
+    "volume_cm3": 27.49,
+    "triangles": 7280,
+    "bbox_mm": [
+     107.3,
+     52.0,
+     70.0
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~1.60 mm (p2), median 1.62 mm",
+   "facts": {
+    "p2_mm": 1.6,
+    "median_mm": 1.62,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.0
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "2 parts print separately, all > 0.2 mm apart",
+   "facts": {}
+  },
+  {
+   "name": "use",
+   "status": "OK",
+   "summary": "tips at 43.9 deg toward -Y (COM margin 21.5 mm)",
+   "facts": {
+    "part_g": 28.5,
+    "com_mm": [
+     7.3,
+     -0.0,
+     22.3
+    ],
+    "tip_deg": 43.9,
+    "margin_mm": 21.5,
+    "weak_side": "-Y"
+   }
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "fixed rot (0, 0, 0): support 0.0 cm2, overhang 1.8 cm2, contact 29.2 cm2, h 70 mm",
+   "facts": {
+    "chosen": "fixed rot (0, 0, 0)",
+    "score": 0.0
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "no META force/loads declared",
+   "facts": {}
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "46m, 28.5 g (0.24mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C)",
+   "facts": {
+    "seconds": 2733,
+    "grams": 28.5,
+    "warnings": [],
+    "preset": "0.24mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~28 g, 46 min, ~EUR 0.57; first print risk: MEDIUM",
+   "facts": {
+    "grams": 28.5,
+    "minutes": 46,
+    "price": 0.57,
+    "risk": "MEDIUM"
+   }
+  },
+  {
+   "name": "sweep",
+   "status": "OK",
+   "summary": "4 variants of PAPER_GAP, SEAT_GAP at +-0.1 mm, none worse than nominal (mesh OK: 27.49 cm3, bbox 107.3x52x70 mm, 2 body, 7280 tris)",
+   "facts": {
+    "params": {
+     "PAPER_GAP": 1.5,
+     "SEAT_GAP": 0.8
+    },
+    "baseline": "mesh OK: 27.49 cm3, bbox 107.3x52x70 mm, 2 body, 7280 tris"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/garden/paper-pot-maker/out/paper-pot-maker.stl",
+  "step": "models/garden/paper-pot-maker/out/paper-pot-maker.step",
+  "print": "models/garden/paper-pot-maker/out/paper-pot-maker.3mf",
+  "preview": "models/garden/paper-pot-maker/out/preview.png"
+ }
+}
