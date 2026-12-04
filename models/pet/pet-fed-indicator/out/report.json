@@ -1,0 +1,142 @@
+{
+ "model": "pet-fed-indicator",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "24.09 cm3, bbox 112x52x7.5 mm, 3 body, 5388 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 3,
+    "declared": 3,
+    "cavities": 0,
+    "volume_cm3": 24.09,
+    "triangles": 5388,
+    "bbox_mm": [
+     112.0,
+     52.0,
+     7.5
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~0.67 mm (p2), median 5.0 mm",
+   "facts": {
+    "p2_mm": 0.67,
+    "median_mm": 5.0,
+    "area_pct_below_fail": 0.1,
+    "area_pct_below_warn": 0.4,
+    "thin_example_xyz": [
+     -45.7,
+     -11.8,
+     4.8
+    ]
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "no overlaps; gaps 0-1: 0.37, 0-2: 0.37",
+   "facts": {
+    "gap_0_1": 0.37,
+    "gap_0_2": 0.37
+   }
+  },
+  {
+   "name": "use",
+   "status": "SKIP",
+   "summary": "not free-standing (META standing=False)",
+   "facts": {}
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "fixed rot (0, 0, 0): support 0.0 cm2, overhang 0.8 cm2, contact 43.5 cm2, h 8 mm",
+   "facts": {
+    "chosen": "fixed rot (0, 0, 0)",
+    "score": 0.0
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "no META force/loads declared",
+   "facts": {}
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "30m, 17.0 g (0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C)",
+   "facts": {
+    "seconds": 1801,
+    "grams": 17.0,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~17 g, 30 min, ~EUR 0.34; first print risk: MEDIUM",
+   "facts": {
+    "grams": 17.0,
+    "minutes": 30,
+    "price": 0.34,
+    "risk": "MEDIUM"
+   }
+  },
+  {
+   "name": "sweep",
+   "status": "OK",
+   "summary": "4 variants of GAP, END_GAP at +-0.1 mm, none worse than nominal (mesh OK: 24.09 cm3, bbox 112x52x7.5 mm, 3 body, 5388 tris)",
+   "facts": {
+    "params": {
+     "GAP": 0.5,
+     "END_GAP": 1.0
+    },
+    "baseline": "mesh OK: 24.09 cm3, bbox 112x52x7.5 mm, 3 body, 5388 tris"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/pet/pet-fed-indicator/out/pet-fed-indicator.stl",
+  "step": "models/pet/pet-fed-indicator/out/pet-fed-indicator.step",
+  "print": "models/pet/pet-fed-indicator/out/pet-fed-indicator.3mf",
+  "preview": "models/pet/pet-fed-indicator/out/preview.png"
+ }
+}
