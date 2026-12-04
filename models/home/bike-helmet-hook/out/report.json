@@ -1,0 +1,130 @@
+{
+ "model": "bike-helmet-hook",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "28.89 cm3, bbox 45x153.6x99 mm, 1 body, 32304 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
+    "volume_cm3": 28.89,
+    "triangles": 32304,
+    "bbox_mm": [
+     45.0,
+     153.6,
+     99.0
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~1.89 mm (p2), median 9.55 mm",
+   "facts": {
+    "p2_mm": 1.89,
+    "median_mm": 9.55,
+    "area_pct_below_fail": 0.2,
+    "area_pct_below_warn": 0.4,
+    "thin_example_xyz": [
+     -1.5,
+     0.0,
+     -3.9
+    ]
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "use",
+   "status": "SKIP",
+   "summary": "not free-standing (META standing=False)",
+   "facts": {}
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "-Y down: support 6.8 cm2, overhang 16.1 cm2, contact 24.6 cm2, h 154 mm [next: stable face 98.5; top down 113.4]",
+   "facts": {
+    "chosen": "-Y down",
+    "score": 77.21
+   }
+  },
+  {
+   "name": "support",
+   "status": "WARN",
+   "summary": "supports ON (tree), brim off for 6.8 cm2 \u2014 redesign (chamfers <=45 deg, teardrops) to avoid",
+   "facts": {
+    "supports": true,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "OK",
+   "summary": "~2.4 MPa peak vs 50 MPa XY (along layers), safety factor ~20.6 near [0.0, 102.9, -18.4] [rough beam estimate, solid section]",
+   "facts": {
+    "stress_mpa": 2.43,
+    "allowed_mpa": 50.0,
+    "safety_factor": 20.6,
+    "at_xyz": [
+     0.0,
+     102.9,
+     -18.4
+    ]
+   }
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "1h35m, 31.2 g (0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C)",
+   "facts": {
+    "seconds": 5729,
+    "grams": 31.2,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~31 g, 95 min, ~EUR 0.62; first print risk: HIGH; print a small prototype coupon of the critical features first",
+   "facts": {
+    "grams": 31.2,
+    "minutes": 95,
+    "price": 0.62,
+    "risk": "HIGH"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/home/bike-helmet-hook/out/bike-helmet-hook.stl",
+  "step": "models/home/bike-helmet-hook/out/bike-helmet-hook.step",
+  "print": "models/home/bike-helmet-hook/out/bike-helmet-hook.3mf",
+  "preview": "models/home/bike-helmet-hook/out/preview.png"
+ }
+}
