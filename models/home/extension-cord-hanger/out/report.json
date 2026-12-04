@@ -1,0 +1,132 @@
+{
+ "model": "extension-cord-hanger",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "WARN",
+   "summary": "171.07 cm3, bbox 70x112.5x207.5 mm, 2 body, 1272 tris \u2014 2 bodies but build() declares 1 part: smallest is 26972.89 mm3 at (0.0, 95.0, -40.0); stray solid / missing union, or return a list if they are separate parts",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 2,
+    "declared": 1,
+    "cavities": 0,
+    "volume_cm3": 171.07,
+    "triangles": 1272,
+    "bbox_mm": [
+     70.0,
+     112.5,
+     207.5
+    ],
+    "smallest_body_mm3": 26972.89
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~10.00 mm (p2), median 24.98 mm",
+   "facts": {
+    "p2_mm": 10.0,
+    "median_mm": 24.98,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.0
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "2 parts print separately, all > 0.2 mm apart",
+   "facts": {}
+  },
+  {
+   "name": "use",
+   "status": "SKIP",
+   "summary": "not free-standing (META standing=False)",
+   "facts": {}
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "-Y down: support 7.6 cm2, overhang 13.4 cm2, contact 92.6 cm2, h 112 mm [next: stable face 82.9; top down 186.6]",
+   "facts": {
+    "chosen": "-Y down",
+    "score": 78.02
+   }
+  },
+  {
+   "name": "support",
+   "status": "WARN",
+   "summary": "supports ON (tree), brim off for 7.6 cm2 \u2014 redesign (chamfers <=45 deg, teardrops) to avoid",
+   "facts": {
+    "supports": true,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "OK",
+   "summary": "~4.4 MPa peak vs 25 MPa Z (across layers), safety factor ~5.7 near [-0.0, 99.3, 31.9] [rough beam estimate, solid section]",
+   "facts": {
+    "stress_mpa": 4.39,
+    "allowed_mpa": 25.0,
+    "safety_factor": 5.69,
+    "at_xyz": [
+     -0.0,
+     99.3,
+     31.9
+    ]
+   }
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "1h40m, 69.2 g (0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C)",
+   "facts": {
+    "seconds": 6015,
+    "grams": 69.2,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~69 g, 100 min, ~EUR 1.38; first print risk: HIGH; print a small prototype coupon of the critical features first",
+   "facts": {
+    "grams": 69.2,
+    "minutes": 100,
+    "price": 1.38,
+    "risk": "HIGH"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/home/extension-cord-hanger/out/extension-cord-hanger.stl",
+  "step": "models/home/extension-cord-hanger/out/extension-cord-hanger.step",
+  "print": "models/home/extension-cord-hanger/out/extension-cord-hanger.3mf",
+  "preview": "models/home/extension-cord-hanger/out/preview.png"
+ }
+}
