@@ -1,0 +1,135 @@
+{
+ "model": "spoon-rest",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "59.57 cm3, bbox 200x100x10 mm, 1 body, 1054 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
+    "volume_cm3": 59.57,
+    "triangles": 1054,
+    "bbox_mm": [
+     200.0,
+     100.0,
+     10.0
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~2.50 mm (p2), median 5.98 mm",
+   "facts": {
+    "p2_mm": 2.5,
+    "median_mm": 5.98,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.0
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "use",
+   "status": "OK",
+   "summary": "tips at 88.9 deg toward -Y incl. 100 g load (COM margin 49.5 mm)",
+   "facts": {
+    "part_g": 47.4,
+    "com_mm": [
+     -0.0,
+     0.0,
+     6.0
+    ],
+    "tip_deg": 88.9,
+    "margin_mm": 49.5,
+    "weak_side": "-Y"
+   }
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "as modeled: support 0.0 cm2, overhang 0.0 cm2, contact 155.0 cm2, h 10 mm [next: -X down 106.6; +X down 106.6]",
+   "facts": {
+    "chosen": "as modeled",
+    "score": -7.6
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "OK",
+   "summary": "~0.0 MPa peak vs 22 MPa Z (across layers), safety factor ~6135.5 near [-51.3, 13.8, 14.9] [rough beam estimate, solid section]",
+   "facts": {
+    "stress_mpa": 0.0,
+    "allowed_mpa": 22.0,
+    "safety_factor": 6135.47,
+    "at_xyz": [
+     -51.3,
+     13.8,
+     14.9
+    ]
+   }
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "58m, 47.4 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "facts": {
+    "seconds": 3502,
+    "grams": 47.4,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~47 g, 58 min, ~EUR 1.04; first print risk: HIGH; print a small prototype coupon of the critical features first",
+   "facts": {
+    "grams": 47.4,
+    "minutes": 58,
+    "price": 1.04,
+    "risk": "HIGH"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/kitchen/spoon-rest/out/spoon-rest.stl",
+  "step": "models/kitchen/spoon-rest/out/spoon-rest.step",
+  "print": "models/kitchen/spoon-rest/out/spoon-rest.3mf",
+  "preview": "models/kitchen/spoon-rest/out/preview.png"
+ }
+}
