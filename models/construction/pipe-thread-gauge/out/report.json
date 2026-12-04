@@ -1,0 +1,134 @@
+{
+ "model": "pipe-thread-gauge",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "21.26 cm3, bbox 184.2x79.2x3 mm, 1 body, 27010 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
+    "volume_cm3": 21.26,
+    "triangles": 27010,
+    "bbox_mm": [
+     184.2,
+     79.2,
+     3.0
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~1.01 mm (p2), median 3.0 mm",
+   "facts": {
+    "p2_mm": 1.01,
+    "median_mm": 3.0,
+    "area_pct_below_fail": 0.1,
+    "area_pct_below_warn": 0.4,
+    "thin_example_xyz": [
+     81.5,
+     37.3,
+     2.6
+    ]
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "use",
+   "status": "SKIP",
+   "summary": "not free-standing (META standing=False)",
+   "facts": {}
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "fixed rot (0, 0, 0): support 0.0 cm2, overhang 0.9 cm2, contact 68.5 cm2, h 3 mm",
+   "facts": {
+    "chosen": "fixed rot (0, 0, 0)",
+    "score": 0.0
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "no META force/loads declared",
+   "facts": {}
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "40m, 19.6 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "facts": {
+    "seconds": 2430,
+    "grams": 19.6,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~20 g, 40 min, ~EUR 0.43; first print risk: MEDIUM",
+   "facts": {
+    "grams": 19.6,
+    "minutes": 40,
+    "price": 0.43,
+    "risk": "MEDIUM"
+   }
+  },
+  {
+   "name": "sweep",
+   "status": "OK",
+   "summary": "6 variants of HOLE_CLEAR, TAB_CLEAR, TITLE_LINE_GAP at +-0.1 mm, none worse than nominal (mesh OK: 21.26 cm3, bbox 184.2x79.2x3 mm, 1 body, 27010 tris)",
+   "facts": {
+    "params": {
+     "HOLE_CLEAR": 0.8,
+     "TAB_CLEAR": 0.6,
+     "TITLE_LINE_GAP": 2.5
+    },
+    "baseline": "mesh OK: 21.26 cm3, bbox 184.2x79.2x3 mm, 1 body, 27010 tris"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/construction/pipe-thread-gauge/out/pipe-thread-gauge.stl",
+  "step": "models/construction/pipe-thread-gauge/out/pipe-thread-gauge.step",
+  "print": "models/construction/pipe-thread-gauge/out/pipe-thread-gauge.3mf",
+  "preview": "models/construction/pipe-thread-gauge/out/preview.png"
+ }
+}
