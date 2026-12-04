@@ -1,0 +1,130 @@
+{
+ "model": "caulk-finishing-tool",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "17.79 cm3, bbox 72x72x4 mm, 1 body, 9532 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
+    "volume_cm3": 17.79,
+    "triangles": 9532,
+    "bbox_mm": [
+     72.0,
+     72.0,
+     4.0
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~1.18 mm (p2), median 4.0 mm",
+   "facts": {
+    "p2_mm": 1.18,
+    "median_mm": 4.0,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.0,
+    "thin_example_xyz": [
+     -20.0,
+     -20.4,
+     3.7
+    ]
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "use",
+   "status": "SKIP",
+   "summary": "not free-standing (META standing=False)",
+   "facts": {}
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "fixed rot (0, 0, 0): support 0.0 cm2, overhang 0.7 cm2, contact 45.3 cm2, h 4 mm",
+   "facts": {
+    "chosen": "fixed rot (0, 0, 0)",
+    "score": 0.0
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "OK",
+   "summary": "~1.7 MPa peak vs 45 MPa XY (along layers), safety factor ~26.9 near [-32.7, -32.7, 1.7] [rough beam estimate, solid section]",
+   "facts": {
+    "stress_mpa": 1.67,
+    "allowed_mpa": 45.0,
+    "safety_factor": 26.91,
+    "at_xyz": [
+     -32.7,
+     -32.7,
+     1.7
+    ]
+   }
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "19m, 12.7 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "facts": {
+    "seconds": 1132,
+    "grams": 12.7,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~13 g, 19 min, ~EUR 0.28; first print risk: MEDIUM",
+   "facts": {
+    "grams": 12.7,
+    "minutes": 19,
+    "price": 0.28,
+    "risk": "MEDIUM"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/bathroom/caulk-finishing-tool/out/caulk-finishing-tool.stl",
+  "step": "models/bathroom/caulk-finishing-tool/out/caulk-finishing-tool.step",
+  "print": "models/bathroom/caulk-finishing-tool/out/caulk-finishing-tool.3mf",
+  "preview": "models/bathroom/caulk-finishing-tool/out/preview.png"
+ }
+}
