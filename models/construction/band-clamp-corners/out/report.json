@@ -1,0 +1,135 @@
+{
+ "model": "band-clamp-corners",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "23.28 cm3, bbox 35x35x36 mm, 1 body, 2046 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
+    "volume_cm3": 23.28,
+    "triangles": 2046,
+    "bbox_mm": [
+     35.0,
+     35.0,
+     36.0
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~1.90 mm (p2), median 16.64 mm",
+   "facts": {
+    "p2_mm": 1.9,
+    "median_mm": 16.64,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.0
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "use",
+   "status": "OK",
+   "summary": "tips at 36.3 deg toward +X (COM margin 12.9 mm)",
+   "facts": {
+    "part_g": 31.6,
+    "com_mm": [
+     0.2,
+     0.2,
+     17.6
+    ],
+    "tip_deg": 36.3,
+    "margin_mm": 12.9,
+    "weak_side": "+X"
+   }
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "fixed rot (0, 0, 0): support 0.0 cm2, overhang 0.2 cm2, contact 8.2 cm2, h 36 mm",
+   "facts": {
+    "chosen": "fixed rot (0, 0, 0)",
+    "score": 0.0
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "WARN",
+   "summary": "~29.0 MPa peak vs 45 MPa XY (along layers), safety factor ~1.6 near [9.3, 9.3, 8.7] [rough beam estimate, solid section] \u2014 below target 3",
+   "facts": {
+    "stress_mpa": 28.99,
+    "allowed_mpa": 45.0,
+    "safety_factor": 1.55,
+    "at_xyz": [
+     9.3,
+     9.3,
+     8.7
+    ]
+   }
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "53m, 31.6 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "facts": {
+    "seconds": 3158,
+    "grams": 31.6,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~32 g, 53 min, ~EUR 0.70; first print risk: MEDIUM",
+   "facts": {
+    "grams": 31.6,
+    "minutes": 53,
+    "price": 0.7,
+    "risk": "MEDIUM"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/construction/band-clamp-corners/out/band-clamp-corners.stl",
+  "step": "models/construction/band-clamp-corners/out/band-clamp-corners.step",
+  "print": "models/construction/band-clamp-corners/out/band-clamp-corners.3mf",
+  "preview": "models/construction/band-clamp-corners/out/preview.png"
+ }
+}
