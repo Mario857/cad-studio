@@ -1,0 +1,135 @@
+{
+ "model": "sticky-note-holder",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "15.55 cm3, bbox 81x81x7 mm, 1 body, 358 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
+    "volume_cm3": 15.55,
+    "triangles": 358,
+    "bbox_mm": [
+     81.0,
+     81.0,
+     7.0
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~2.00 mm (p2), median 2.42 mm",
+   "facts": {
+    "p2_mm": 2.0,
+    "median_mm": 2.42,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.0
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "use",
+   "status": "OK",
+   "summary": "tips at 77.5 deg toward -Y incl. 20 g load (COM margin 39.4 mm)",
+   "facts": {
+    "part_g": 17.4,
+    "com_mm": [
+     -0.0,
+     -0.7,
+     8.7
+    ],
+    "tip_deg": 77.5,
+    "margin_mm": 39.4,
+    "weak_side": "-Y"
+   }
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "as modeled: support 0.0 cm2, overhang 0.9 cm2, contact 64.3 cm2, h 7 mm [next: -Y down 12.8; +Y down 44.3]",
+   "facts": {
+    "chosen": "as modeled",
+    "score": -6.35
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "OK",
+   "summary": "~0.8 MPa peak vs 25 MPa Z (across layers), safety factor ~33.3 near [-0.0, 39.1, 6.7] [rough beam estimate, solid section]",
+   "facts": {
+    "stress_mpa": 0.75,
+    "allowed_mpa": 25.0,
+    "safety_factor": 33.3,
+    "at_xyz": [
+     -0.0,
+     39.1,
+     6.7
+    ]
+   }
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "21m, 17.4 g (0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C)",
+   "facts": {
+    "seconds": 1250,
+    "grams": 17.4,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~17 g, 21 min, ~EUR 0.35; first print risk: MEDIUM",
+   "facts": {
+    "grams": 17.4,
+    "minutes": 21,
+    "price": 0.35,
+    "risk": "MEDIUM"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/office/sticky-note-holder/out/sticky-note-holder.stl",
+  "step": "models/office/sticky-note-holder/out/sticky-note-holder.step",
+  "print": "models/office/sticky-note-holder/out/sticky-note-holder.3mf",
+  "preview": "models/office/sticky-note-holder/out/preview.png"
+ }
+}
