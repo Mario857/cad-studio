@@ -1,0 +1,140 @@
+{
+ "model": "eyeglass-holder",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "139.51 cm3, bbox 160x166.2x80 mm, 1 body, 1032 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
+    "volume_cm3": 139.51,
+    "triangles": 1032,
+    "bbox_mm": [
+     160.0,
+     166.2,
+     80.0
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~1.24 mm (p2), median 13.77 mm",
+   "facts": {
+    "p2_mm": 1.24,
+    "median_mm": 13.77,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.0,
+    "thin_example_xyz": [
+     -11.2,
+     -11.5,
+     33.3
+    ]
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "use",
+   "status": "OK",
+   "summary": "tips at 68.7 deg toward -Y incl. 25 g load (COM margin 52.0 mm)",
+   "facts": {
+    "part_g": 87.5,
+    "com_mm": [
+     -0.0,
+     27.4,
+     20.3
+    ],
+    "tip_deg": 68.7,
+    "margin_mm": 52.0,
+    "weak_side": "-Y"
+   }
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "as modeled: support 0.0 cm2, overhang 0.3 cm2, contact 103.4 cm2, h 80 mm [next: +Y down 272.4; -Y down 274.9]",
+   "facts": {
+    "chosen": "as modeled",
+    "score": -4.42
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "OK",
+   "summary": "~0.4 MPa peak vs 22 MPa Z (across layers), safety factor ~59.5 near [-0.0, 139.1, 1.3] [rough beam estimate, solid section]",
+   "facts": {
+    "stress_mpa": 0.37,
+    "allowed_mpa": 22.0,
+    "safety_factor": 59.54,
+    "at_xyz": [
+     -0.0,
+     139.1,
+     1.3
+    ]
+   }
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "1h30m, 87.5 g (0.20mm Standard @BBL H2C + Bambu PLA Matte @BBL H2C)",
+   "facts": {
+    "seconds": 5387,
+    "grams": 87.5,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PLA Matte @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~88 g, 90 min, ~EUR 1.92; first print risk: HIGH; print a small prototype coupon of the critical features first",
+   "facts": {
+    "grams": 87.5,
+    "minutes": 90,
+    "price": 1.92,
+    "risk": "HIGH"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/home/eyeglass-holder/out/eyeglass-holder.stl",
+  "step": "models/home/eyeglass-holder/out/eyeglass-holder.step",
+  "print": "models/home/eyeglass-holder/out/eyeglass-holder.3mf",
+  "preview": "models/home/eyeglass-holder/out/preview.png"
+ }
+}
