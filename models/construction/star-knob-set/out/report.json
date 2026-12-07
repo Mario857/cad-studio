@@ -1,0 +1,140 @@
+{
+ "model": "star-knob-set",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "23.37 cm3, bbox 76x39.6x21 mm, 2 body, 5318 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 2,
+    "declared": 2,
+    "cavities": 0,
+    "volume_cm3": 23.37,
+    "triangles": 5318,
+    "bbox_mm": [
+     76.0,
+     39.6,
+     21.0
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~6.00 mm (p2), median 11.75 mm",
+   "facts": {
+    "p2_mm": 6.0,
+    "median_mm": 11.75,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.2,
+    "thin_example_xyz": [
+     -22.6,
+     -5.1,
+     8.0
+    ]
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "2 parts print separately, all > 0.2 mm apart",
+   "facts": {}
+  },
+  {
+   "name": "use",
+   "status": "SKIP",
+   "summary": "not free-standing (META standing=False)",
+   "facts": {}
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "fixed rot (0, 0, 0): support 0.0 cm2, overhang 0.1 cm2, contact 6.4 cm2, h 21 mm",
+   "facts": {
+    "chosen": "fixed rot (0, 0, 0)",
+    "score": 0.0
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "no META force/loads declared",
+   "facts": {}
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "42m, 20.7 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "facts": {
+    "seconds": 2490,
+    "grams": 20.7,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~21 g, 42 min, ~EUR 0.46; first print risk: MEDIUM",
+   "facts": {
+    "grams": 20.7,
+    "minutes": 42,
+    "price": 0.46,
+    "risk": "MEDIUM"
+   }
+  },
+  {
+   "name": "sweep",
+   "status": "OK",
+   "summary": "4 variants of POCKET_CLEAR, RIB_CLEAR_SEAT, PLATE_GAP at +-0.1 mm, none worse than nominal (mesh OK: 23.37 cm3, bbox 76x39.6x21 mm, 2 body, 5318 tris)",
+   "facts": {
+    "params": {
+     "POCKET_CLEAR": 0.3,
+     "RIB_CLEAR_SEAT": -0.3,
+     "PLATE_GAP": 6.0
+    },
+    "baseline": "mesh OK: 23.37 cm3, bbox 76x39.6x21 mm, 2 body, 5318 tris"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/construction/star-knob-set/out/star-knob-set.stl",
+  "step": "models/construction/star-knob-set/out/star-knob-set.step",
+  "print": "models/construction/star-knob-set/out/star-knob-set.3mf",
+  "preview": "models/construction/star-knob-set/out/preview.png"
+ }
+}
