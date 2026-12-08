@@ -1,0 +1,135 @@
+{
+ "model": "mortar-flow-cone",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "35.22 cm3, bbox 110x108x60 mm, 1 body, 3424 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
+    "volume_cm3": 35.22,
+    "triangles": 3424,
+    "bbox_mm": [
+     110.0,
+     108.0,
+     60.0
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~1.34 mm (p2), median 2.94 mm",
+   "facts": {
+    "p2_mm": 1.34,
+    "median_mm": 2.94,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.0
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "use",
+   "status": "OK",
+   "summary": "tips at 64.3 deg toward -Y (COM margin 53.6 mm)",
+   "facts": {
+    "part_g": 36.0,
+    "com_mm": [
+     -0.0,
+     -0.0,
+     25.8
+    ],
+    "tip_deg": 64.3,
+    "margin_mm": 53.6,
+    "weak_side": "-Y"
+   }
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "fixed rot (0, 0, 0): support 0.0 cm2, overhang 2.4 cm2, contact 10.4 cm2, h 60 mm",
+   "facts": {
+    "chosen": "fixed rot (0, 0, 0)",
+    "score": 0.0
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "OK",
+   "summary": "~13.4 MPa peak vs 45 MPa XY (along layers), safety factor ~3.4 near [52.1, -0.0, 2.1] [rough beam estimate, solid section]",
+   "facts": {
+    "stress_mpa": 13.42,
+    "allowed_mpa": 45.0,
+    "safety_factor": 3.35,
+    "at_xyz": [
+     52.1,
+     -0.0,
+     2.1
+    ]
+   }
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "1h12m, 36.0 g (0.24mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "facts": {
+    "seconds": 4343,
+    "grams": 36.0,
+    "warnings": [],
+    "preset": "0.24mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~36 g, 72 min, ~EUR 0.79; first print risk: HIGH; print a small prototype coupon of the critical features first",
+   "facts": {
+    "grams": 36.0,
+    "minutes": 72,
+    "price": 0.79,
+    "risk": "HIGH"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/construction/mortar-flow-cone/out/mortar-flow-cone.stl",
+  "step": "models/construction/mortar-flow-cone/out/mortar-flow-cone.step",
+  "print": "models/construction/mortar-flow-cone/out/mortar-flow-cone.3mf",
+  "preview": "models/construction/mortar-flow-cone/out/preview.png"
+ }
+}
