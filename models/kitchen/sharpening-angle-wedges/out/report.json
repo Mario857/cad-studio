@@ -1,0 +1,137 @@
+{
+ "model": "sharpening-angle-wedges",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "38.82 cm3, bbox 253.6x20x22.2 mm, 6 body, 11818 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 6,
+    "declared": 6,
+    "cavities": 0,
+    "volume_cm3": 38.82,
+    "triangles": 11818,
+    "bbox_mm": [
+     253.6,
+     20.0,
+     22.2
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~1.41 mm (p2), median 12.03 mm",
+   "facts": {
+    "p2_mm": 1.41,
+    "median_mm": 12.03,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.1,
+    "thin_example_xyz": [
+     -56.6,
+     9.6,
+     6.4
+    ]
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "6 parts print separately, all > 0.2 mm apart",
+   "facts": {}
+  },
+  {
+   "name": "use",
+   "status": "OK",
+   "summary": "tips at 59.4 deg toward -Y (COM margin 9.6 mm)",
+   "facts": {
+    "part_g": 23.3,
+    "com_mm": [
+     19.4,
+     -0.0,
+     5.7
+    ],
+    "tip_deg": 59.4,
+    "margin_mm": 9.6,
+    "weak_side": "-Y"
+   }
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "fixed rot (90, 0, 0): support 0.0 cm2, overhang 1.4 cm2, contact 17.2 cm2, h 20 mm",
+   "facts": {
+    "chosen": "fixed rot (90, 0, 0)",
+    "score": 0.0
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "no META force/loads declared",
+   "facts": {}
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "53m, 23.3 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "facts": {
+    "seconds": 3169,
+    "grams": 23.3,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~23 g, 53 min, ~EUR 0.51; first print risk: MEDIUM",
+   "facts": {
+    "grams": 23.3,
+    "minutes": 53,
+    "price": 0.51,
+    "risk": "MEDIUM"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/kitchen/sharpening-angle-wedges/out/sharpening-angle-wedges.stl",
+  "step": "models/kitchen/sharpening-angle-wedges/out/sharpening-angle-wedges.step",
+  "print": "models/kitchen/sharpening-angle-wedges/out/sharpening-angle-wedges.3mf",
+  "preview": "models/kitchen/sharpening-angle-wedges/out/preview.png"
+ }
+}
