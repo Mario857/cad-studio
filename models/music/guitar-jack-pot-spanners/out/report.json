@@ -1,0 +1,138 @@
+{
+ "model": "guitar-jack-pot-spanners",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "28.4 cm3, bbox 96.6x26x42.5 mm, 3 body, 22164 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 3,
+    "declared": 3,
+    "cavities": 0,
+    "volume_cm3": 28.4,
+    "triangles": 22164,
+    "bbox_mm": [
+     96.6,
+     26.0,
+     42.5
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~1.46 mm (p2), median 5.05 mm",
+   "facts": {
+    "p2_mm": 1.46,
+    "median_mm": 5.05,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.1,
+    "thin_example_xyz": [
+     76.3,
+     -11.8,
+     22.1
+    ]
+   }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "2 UNVERIFIED dim(s): print a fit gauge/coupon first, ask user to confirm",
+   "facts": {
+    "unverified": 2
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "3 parts print separately, all > 0.2 mm apart",
+   "facts": {}
+  },
+  {
+   "name": "use",
+   "status": "SKIP",
+   "summary": "not free-standing (META standing=False)",
+   "facts": {}
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "fixed rot (0, 0, 0): support 0.5 cm2, overhang 3.1 cm2, contact 2.4 cm2, h 42 mm",
+   "facts": {
+    "chosen": "fixed rot (0, 0, 0)",
+    "score": 0.0
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim on",
+   "facts": {
+    "supports": false,
+    "brim": true
+   }
+  },
+  {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "no META force/loads declared",
+   "facts": {}
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "57m, 20.9 g (0.24mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "facts": {
+    "seconds": 3427,
+    "grams": 20.9,
+    "warnings": [],
+    "preset": "0.24mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~21 g, 57 min, ~EUR 0.46; first print risk: MEDIUM",
+   "facts": {
+    "grams": 20.9,
+    "minutes": 57,
+    "price": 0.46,
+    "risk": "MEDIUM"
+   }
+  },
+  {
+   "name": "sweep",
+   "status": "OK",
+   "summary": "2 variants of HEX_CLEAR at +-0.1 mm, none worse than nominal (mesh OK: 28.4 cm3, bbox 96.6x26x42.5 mm, 3 body, 22164 tris)",
+   "facts": {
+    "params": {
+     "HEX_CLEAR": 0.3
+    },
+    "baseline": "mesh OK: 28.4 cm3, bbox 96.6x26x42.5 mm, 3 body, 22164 tris"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/music/guitar-jack-pot-spanners/out/guitar-jack-pot-spanners.stl",
+  "step": "models/music/guitar-jack-pot-spanners/out/guitar-jack-pot-spanners.step",
+  "print": "models/music/guitar-jack-pot-spanners/out/guitar-jack-pot-spanners.3mf",
+  "preview": "models/music/guitar-jack-pot-spanners/out/preview.png"
+ }
+}
