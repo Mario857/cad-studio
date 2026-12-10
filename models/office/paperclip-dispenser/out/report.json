@@ -11,18 +11,18 @@
   {
    "name": "mesh",
    "status": "OK",
-   "summary": "5.08 cm3, bbox 44x22x16 mm, 1 body, 900 tris",
+   "summary": "6.25 cm3, bbox 44x36x16 mm, 1 body, 1392 tris",
    "facts": {
     "watertight": true,
     "winding_ok": true,
     "bodies": 1,
     "declared": 1,
     "cavities": 0,
-    "volume_cm3": 5.08,
-    "triangles": 900,
+    "volume_cm3": 6.25,
+    "triangles": 1392,
     "bbox_mm": [
      44.0,
-     22.0,
+     36.0,
      16.0
     ]
    }
@@ -38,9 +38,9 @@
   {
    "name": "walls",
    "status": "OK",
-   "summary": "thinnest ~2.00 mm (p2), median 2.0 mm",
+   "summary": "thinnest ~1.98 mm (p2), median 2.0 mm",
    "facts": {
-    "p2_mm": 2.0,
+    "p2_mm": 1.98,
     "median_mm": 2.0,
     "area_pct_below_fail": 0.0,
     "area_pct_below_warn": 0.0
@@ -57,26 +57,26 @@
   {
    "name": "use",
    "status": "OK",
-   "summary": "tips at 54.1 deg toward -Y incl. 25 g load (COM margin 10.5 mm)",
+   "summary": "tips at 67.2 deg toward -Y incl. 25 g load (COM margin 17.5 mm)",
    "facts": {
-    "part_g": 6.1,
+    "part_g": 7.3,
     "com_mm": [
      0.0,
      -0.1,
-     7.6
+     7.3
     ],
-    "tip_deg": 54.1,
-    "margin_mm": 10.5,
+    "tip_deg": 67.2,
+    "margin_mm": 17.5,
     "weak_side": "-Y"
    }
   },
   {
    "name": "orient",
    "status": "OK",
-   "summary": "as modeled: support 0.0 cm2, overhang 0.0 cm2, contact 9.0 cm2, h 16 mm [next: +X down 26.5; -X down 26.5]",
+   "summary": "as modeled: support 0.0 cm2, overhang 0.0 cm2, contact 15.2 cm2, h 16 mm [next: -X down 29.9; +X down 29.9]",
    "facts": {
     "chosen": "as modeled",
-    "score": -2.57
+    "score": -4.39
    }
   },
   {
@@ -91,14 +91,14 @@
   {
    "name": "strength",
    "status": "OK",
-   "summary": "~0.2 MPa peak vs 25 MPa Z (across layers), safety factor ~147.4 near [0.0, -10.1, 0.1] [rough beam estimate, solid section]",
+   "summary": "~0.3 MPa peak vs 25 MPa Z (across layers), safety factor ~85.0 near [0.0, -17.1, 0.1] [rough beam estimate, solid section]",
    "facts": {
-    "stress_mpa": 0.17,
+    "stress_mpa": 0.29,
     "allowed_mpa": 25.0,
-    "safety_factor": 147.39,
+    "safety_factor": 85.02,
     "at_xyz": [
      0.0,
-     -10.1,
+     -17.1,
      0.1
     ]
    }
@@ -106,10 +106,10 @@
   {
    "name": "slice",
    "status": "OK",
-   "summary": "9m, 6.1 g (0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C)",
+   "summary": "11m, 7.3 g (0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C)",
    "facts": {
-    "seconds": 560,
-    "grams": 6.1,
+    "seconds": 664,
+    "grams": 7.3,
     "warnings": [],
     "preset": "0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C"
    }
@@ -117,11 +117,11 @@
   {
    "name": "cost",
    "status": "OK",
-   "summary": "cost: ~6 g, 9 min, ~EUR 0.12; first print risk: MEDIUM",
+   "summary": "cost: ~7 g, 11 min, ~EUR 0.15; first print risk: MEDIUM",
    "facts": {
-    "grams": 6.1,
-    "minutes": 9,
-    "price": 0.12,
+    "grams": 7.3,
+    "minutes": 11,
+    "price": 0.15,
     "risk": "MEDIUM"
    }
   }
