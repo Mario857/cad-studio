@@ -1,0 +1,137 @@
+{
+ "model": "bike-chain-keeper",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "30.5 cm3, bbox 123.8x46x24.8 mm, 4 body, 7768 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 4,
+    "declared": 4,
+    "cavities": 0,
+    "volume_cm3": 30.5,
+    "triangles": 7768,
+    "bbox_mm": [
+     123.8,
+     46.0,
+     24.8
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~2.00 mm (p2), median 8.25 mm",
+   "facts": {
+    "p2_mm": 2.0,
+    "median_mm": 8.25,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.0
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "4 parts print separately, all > 0.2 mm apart",
+   "facts": {}
+  },
+  {
+   "name": "use",
+   "status": "SKIP",
+   "summary": "not free-standing (META standing=False)",
+   "facts": {}
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "fixed rot (0, 0, 0): support 0.0 cm2, overhang 1.9 cm2, contact 24.2 cm2, h 25 mm",
+   "facts": {
+    "chosen": "fixed rot (0, 0, 0)",
+    "score": 0.0
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "no META force/loads declared",
+   "facts": {}
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "36m, 16.3 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "facts": {
+    "seconds": 2189,
+    "grams": 16.3,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~16 g, 36 min, ~EUR 0.36; first print risk: MEDIUM",
+   "facts": {
+    "grams": 16.3,
+    "minutes": 36,
+    "price": 0.36,
+    "risk": "MEDIUM"
+   }
+  },
+  {
+   "name": "sweep",
+   "status": "OK",
+   "summary": "10 variants of BORE_CLEAR, SPINDLE_CLEAR, BOSS_CLEAR, END_GAP, GAP at +-0.1 mm, none worse than nominal (mesh OK: 30.5 cm3, bbox 123.8x46x24.8 mm, 4 body, 7768 tris)",
+   "facts": {
+    "params": {
+     "BORE_CLEAR": 0.5,
+     "SPINDLE_CLEAR": 0.6,
+     "BOSS_CLEAR": 0.5,
+     "END_GAP": 0.6,
+     "GAP": 4.0
+    },
+    "baseline": "mesh OK: 30.5 cm3, bbox 123.8x46x24.8 mm, 4 body, 7768 tris"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/outdoor/bike-chain-keeper/out/bike-chain-keeper.stl",
+  "step": "models/outdoor/bike-chain-keeper/out/bike-chain-keeper.step",
+  "print": "models/outdoor/bike-chain-keeper/out/bike-chain-keeper.3mf",
+  "preview": "models/outdoor/bike-chain-keeper/out/preview.png"
+ }
+}
