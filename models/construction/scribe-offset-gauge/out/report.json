@@ -1,0 +1,121 @@
+{
+ "model": "scribe-offset-gauge",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "6.91 cm3, bbox 64x24x12 mm, 1 body, 21212 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
+    "volume_cm3": 6.91,
+    "triangles": 21212,
+    "bbox_mm": [
+     64.0,
+     24.0,
+     12.0
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~1.12 mm (p2), median 5.0 mm",
+   "facts": {
+    "p2_mm": 1.12,
+    "median_mm": 5.0,
+    "area_pct_below_fail": 0.4,
+    "area_pct_below_warn": 1.1,
+    "thin_example_xyz": [
+     38.6,
+     4.5,
+     0.4
+    ]
+   }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "1 UNVERIFIED dim(s): print a fit gauge/coupon first, ask user to confirm",
+   "facts": {
+    "unverified": 1
+   }
+  },
+  {
+   "name": "use",
+   "status": "SKIP",
+   "summary": "not free-standing (META standing=False)",
+   "facts": {}
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "fixed rot (0, 0, 0): support 1.1 cm2, overhang 1.2 cm2, contact 10.6 cm2, h 12 mm",
+   "facts": {
+    "chosen": "fixed rot (0, 0, 0)",
+    "score": 0.0
+   }
+  },
+  {
+   "name": "support",
+   "status": "WARN",
+   "summary": "supports off, brim off; 1.1 cm2 needs support but supports=off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "no META force/loads declared",
+   "facts": {}
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "25m, 7.4 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "facts": {
+    "seconds": 1493,
+    "grams": 7.4,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~7 g, 25 min, ~EUR 0.16; first print risk: MEDIUM",
+   "facts": {
+    "grams": 7.4,
+    "minutes": 25,
+    "price": 0.16,
+    "risk": "MEDIUM"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/construction/scribe-offset-gauge/out/scribe-offset-gauge.stl",
+  "step": "models/construction/scribe-offset-gauge/out/scribe-offset-gauge.step",
+  "print": "models/construction/scribe-offset-gauge/out/scribe-offset-gauge.3mf",
+  "preview": "models/construction/scribe-offset-gauge/out/preview.png"
+ }
+}
