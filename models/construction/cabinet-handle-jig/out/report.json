@@ -1,0 +1,140 @@
+{
+ "model": "cabinet-handle-jig",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "33.0 cm3, bbox 216x86.1x6.5 mm, 2 body, 56138 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 2,
+    "declared": 2,
+    "cavities": 0,
+    "volume_cm3": 33.0,
+    "triangles": 56138,
+    "bbox_mm": [
+     216.0,
+     86.1,
+     6.5
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~1.20 mm (p2), median 4.0 mm",
+   "facts": {
+    "p2_mm": 1.2,
+    "median_mm": 4.0,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.8,
+    "thin_example_xyz": [
+     -32.9,
+     7.9,
+     3.7
+    ]
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "2 parts print separately, all > 0.2 mm apart",
+   "facts": {}
+  },
+  {
+   "name": "use",
+   "status": "SKIP",
+   "summary": "not free-standing (META standing=False)",
+   "facts": {}
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "as modeled: support 0.0 cm2, overhang 1.4 cm2, contact 73.7 cm2, h 7 mm [next: +X down 151.6; -X down 151.9]",
+   "facts": {
+    "chosen": "as modeled",
+    "score": -5.47
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "no META force/loads declared",
+   "facts": {}
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "58m, 26.3 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "facts": {
+    "seconds": 3479,
+    "grams": 26.3,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~26 g, 58 min, ~EUR 0.58; first print risk: MEDIUM",
+   "facts": {
+    "grams": 26.3,
+    "minutes": 58,
+    "price": 0.58,
+    "risk": "MEDIUM"
+   }
+  },
+  {
+   "name": "sweep",
+   "status": "OK",
+   "summary": "6 variants of PILOT_CLEAR, SLOT_CLEAR, SLOT_END_CLEAR at +-0.1 mm, none worse than nominal (mesh OK: 33.0 cm3, bbox 216x86.1x6.5 mm, 2 body, 56138 tris)",
+   "facts": {
+    "params": {
+     "PILOT_CLEAR": 0.2,
+     "SLOT_CLEAR": 0.25,
+     "SLOT_END_CLEAR": 0.15
+    },
+    "baseline": "mesh OK: 33.0 cm3, bbox 216x86.1x6.5 mm, 2 body, 56138 tris"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/construction/cabinet-handle-jig/out/cabinet-handle-jig.stl",
+  "step": "models/construction/cabinet-handle-jig/out/cabinet-handle-jig.step",
+  "print": "models/construction/cabinet-handle-jig/out/cabinet-handle-jig.3mf",
+  "preview": "models/construction/cabinet-handle-jig/out/preview.png"
+ }
+}
