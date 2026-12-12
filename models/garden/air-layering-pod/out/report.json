@@ -1,0 +1,127 @@
+{
+ "model": "air-layering-pod",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "18.16 cm3, bbox 72.1x82.5x54.1 mm, 4 body, 7572 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 4,
+    "declared": 4,
+    "cavities": 0,
+    "volume_cm3": 18.16,
+    "triangles": 7572,
+    "bbox_mm": [
+     72.1,
+     82.5,
+     54.1
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~1.26 mm (p2), median 1.31 mm",
+   "facts": {
+    "p2_mm": 1.26,
+    "median_mm": 1.31,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.1,
+    "thin_example_xyz": [
+     -0.7,
+     -28.5,
+     34.3
+    ]
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "4 parts print separately, all > 0.2 mm apart",
+   "facts": {}
+  },
+  {
+   "name": "use",
+   "status": "SKIP",
+   "summary": "not free-standing (META standing=False)",
+   "facts": {}
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "fixed rot (0, 0, 0): support 0.0 cm2, overhang 0.5 cm2, contact 21.4 cm2, h 54 mm",
+   "facts": {
+    "chosen": "fixed rot (0, 0, 0)",
+    "score": 0.0
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "no META force/loads declared",
+   "facts": {}
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "58m, 21.8 g (0.24mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "facts": {
+    "seconds": 3459,
+    "grams": 21.8,
+    "warnings": [],
+    "preset": "0.24mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~22 g, 58 min, ~EUR 0.48; first print risk: MEDIUM",
+   "facts": {
+    "grams": 21.8,
+    "minutes": 58,
+    "price": 0.48,
+    "risk": "MEDIUM"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/garden/air-layering-pod/out/air-layering-pod.stl",
+  "step": "models/garden/air-layering-pod/out/air-layering-pod.step",
+  "print": "models/garden/air-layering-pod/out/air-layering-pod.3mf",
+  "preview": "models/garden/air-layering-pod/out/preview.png"
+ }
+}
