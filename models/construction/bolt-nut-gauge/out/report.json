@@ -1,0 +1,121 @@
+{
+ "model": "bolt-nut-gauge",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "26.94 cm3, bbox 170x62x3 mm, 1 body, 41172 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
+    "volume_cm3": 26.94,
+    "triangles": 41172,
+    "bbox_mm": [
+     170.0,
+     62.0,
+     3.0
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~0.85 mm (p2), median 3.0 mm",
+   "facts": {
+    "p2_mm": 0.85,
+    "median_mm": 3.0,
+    "area_pct_below_fail": 0.1,
+    "area_pct_below_warn": 0.3,
+    "thin_example_xyz": [
+     56.8,
+     17.3,
+     2.8
+    ]
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "use",
+   "status": "SKIP",
+   "summary": "not free-standing (META standing=False)",
+   "facts": {}
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "fixed rot (0, 0, 0): support 0.0 cm2, overhang 0.6 cm2, contact 88.5 cm2, h 3 mm",
+   "facts": {
+    "chosen": "fixed rot (0, 0, 0)",
+    "score": 0.0
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "no META force/loads declared",
+   "facts": {}
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "49m, 24.5 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "facts": {
+    "seconds": 2951,
+    "grams": 24.5,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~24 g, 49 min, ~EUR 0.54; first print risk: MEDIUM",
+   "facts": {
+    "grams": 24.5,
+    "minutes": 49,
+    "price": 0.54,
+    "risk": "MEDIUM"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/construction/bolt-nut-gauge/out/bolt-nut-gauge.stl",
+  "step": "models/construction/bolt-nut-gauge/out/bolt-nut-gauge.step",
+  "print": "models/construction/bolt-nut-gauge/out/bolt-nut-gauge.3mf",
+  "preview": "models/construction/bolt-nut-gauge/out/preview.png"
+ }
+}
