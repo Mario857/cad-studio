@@ -1,0 +1,122 @@
+{
+ "model": "film-scan-holder",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "24.63 cm3, bbox 88x116x20 mm, 2 body, 2112 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 2,
+    "declared": 2,
+    "cavities": 0,
+    "volume_cm3": 24.63,
+    "triangles": 2112,
+    "bbox_mm": [
+     88.0,
+     116.0,
+     20.0
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~2.00 mm (p2), median 3.12 mm",
+   "facts": {
+    "p2_mm": 2.0,
+    "median_mm": 3.12,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.0
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "2 parts print separately, all > 0.2 mm apart",
+   "facts": {}
+  },
+  {
+   "name": "use",
+   "status": "SKIP",
+   "summary": "not free-standing (META standing=False)",
+   "facts": {}
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "fixed rot (0, 0, 0): support 3.2 cm2, overhang 4.9 cm2, contact 56.2 cm2, h 20 mm",
+   "facts": {
+    "chosen": "fixed rot (0, 0, 0)",
+    "score": 0.0
+   }
+  },
+  {
+   "name": "support",
+   "status": "WARN",
+   "summary": "supports off, brim off; 3.2 cm2 needs support but supports=off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "no META force/loads declared",
+   "facts": {}
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "38m, 28.1 g (0.20mm Standard @BBL H2C + Bambu PLA Matte @BBL H2C)",
+   "facts": {
+    "seconds": 2290,
+    "grams": 28.1,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PLA Matte @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~28 g, 38 min, ~EUR 0.62; first print risk: MEDIUM",
+   "facts": {
+    "grams": 28.1,
+    "minutes": 38,
+    "price": 0.62,
+    "risk": "MEDIUM"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/phone/film-scan-holder/out/film-scan-holder.stl",
+  "step": "models/phone/film-scan-holder/out/film-scan-holder.step",
+  "print": "models/phone/film-scan-holder/out/film-scan-holder.3mf",
+  "preview": "models/phone/film-scan-holder/out/preview.png"
+ }
+}
