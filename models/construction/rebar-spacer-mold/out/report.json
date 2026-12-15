@@ -1,0 +1,136 @@
+{
+ "model": "rebar-spacer-mold",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "31.18 cm3, bbox 146.6x50.5x25 mm, 2 body, 17534 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 2,
+    "declared": 2,
+    "cavities": 0,
+    "volume_cm3": 31.18,
+    "triangles": 17534,
+    "bbox_mm": [
+     146.6,
+     50.5,
+     25.0
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~1.73 mm (p2), median 3.96 mm",
+   "facts": {
+    "p2_mm": 1.73,
+    "median_mm": 3.96,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.0,
+    "thin_example_xyz": [
+     -25.3,
+     8.7,
+     24.9
+    ]
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "2 parts print separately, all > 0.2 mm apart",
+   "facts": {}
+  },
+  {
+   "name": "use",
+   "status": "SKIP",
+   "summary": "not free-standing (META standing=False)",
+   "facts": {}
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "fixed rot (180, 0, 0): support 0.0 cm2, overhang 0.8 cm2, contact 21.8 cm2, h 25 mm",
+   "facts": {
+    "chosen": "fixed rot (180, 0, 0)",
+    "score": 0.0
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "OK",
+   "summary": "~13.2 MPa peak vs 45 MPa XY (along layers), safety factor ~3.4 near [68.4, -0.1, 21.2] [rough beam estimate, solid section]",
+   "facts": {
+    "stress_mpa": 13.19,
+    "allowed_mpa": 45.0,
+    "safety_factor": 3.41,
+    "at_xyz": [
+     68.4,
+     -0.1,
+     21.2
+    ]
+   }
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "48m, 26.1 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "facts": {
+    "seconds": 2891,
+    "grams": 26.1,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~26 g, 48 min, ~EUR 0.57; first print risk: MEDIUM",
+   "facts": {
+    "grams": 26.1,
+    "minutes": 48,
+    "price": 0.57,
+    "risk": "MEDIUM"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/construction/rebar-spacer-mold/out/rebar-spacer-mold.stl",
+  "step": "models/construction/rebar-spacer-mold/out/rebar-spacer-mold.step",
+  "print": "models/construction/rebar-spacer-mold/out/rebar-spacer-mold.3mf",
+  "preview": "models/construction/rebar-spacer-mold/out/preview.png"
+ }
+}
