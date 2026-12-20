@@ -1,0 +1,137 @@
+{
+ "model": "bottle-opener",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "WARN",
+   "summary": "61.09 cm3, bbox 55x44x100 mm, 3 body, 764 tris \u2014 3 bodies but build() declares 1 part: smallest is 1680.0 mm3 at (-14.5, 18.0, 50.0); stray solid / missing union, or return a list if they are separate parts",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 3,
+    "declared": 1,
+    "cavities": 0,
+    "volume_cm3": 61.09,
+    "triangles": 764,
+    "bbox_mm": [
+     55.0,
+     44.0,
+     100.0
+    ],
+    "smallest_body_mm3": 1680.0
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~5.89 mm (p2), median 9.79 mm",
+   "facts": {
+    "p2_mm": 5.89,
+    "median_mm": 9.79,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.3,
+    "thin_example_xyz": [
+     9.2,
+     -3.3,
+     0.5
+    ]
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "3 parts print separately, closest pair 8.00 mm",
+   "facts": {}
+  },
+  {
+   "name": "use",
+   "status": "SKIP",
+   "summary": "not free-standing (META standing=False)",
+   "facts": {}
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "as modeled: support 7.0 cm2, overhang 7.1 cm2, contact 6.9 cm2, h 100 mm [next: top down 73.3; +X down 80.3]",
+   "facts": {
+    "chosen": "as modeled",
+    "score": 73.24
+   }
+  },
+  {
+   "name": "support",
+   "status": "WARN",
+   "summary": "supports ON (tree), brim off for 7.0 cm2 \u2014 redesign (chamfers <=45 deg, teardrops) to avoid; wobbly on bed (tips at 0 deg)",
+   "facts": {
+    "supports": true,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "WARN",
+   "summary": "~28.6 MPa peak vs 45 MPa XY (along layers), safety factor ~1.6 near [-0.0, -7.6, 98.3] [rough beam estimate, solid section] \u2014 below target 3",
+   "facts": {
+    "stress_mpa": 28.6,
+    "allowed_mpa": 45.0,
+    "safety_factor": 1.57,
+    "at_xyz": [
+     -0.0,
+     -7.6,
+     98.3
+    ]
+   }
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "1h57m, 55.9 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "facts": {
+    "seconds": 7002,
+    "grams": 55.9,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~56 g, 117 min, ~EUR 1.23; first print risk: HIGH; print a small prototype coupon of the critical features first",
+   "facts": {
+    "grams": 55.9,
+    "minutes": 117,
+    "price": 1.23,
+    "risk": "HIGH"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/kitchen/bottle-opener/out/bottle-opener.stl",
+  "step": "models/kitchen/bottle-opener/out/bottle-opener.step",
+  "print": "models/kitchen/bottle-opener/out/bottle-opener.3mf",
+  "preview": "models/kitchen/bottle-opener/out/preview.png"
+ }
+}
