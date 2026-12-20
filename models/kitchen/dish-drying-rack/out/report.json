@@ -1,0 +1,142 @@
+{
+ "model": "dish-drying-rack",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "WARN",
+   "summary": "195.6 cm3, bbox 220x180x34 mm, 3 body, 1416 tris \u2014 3 bodies but build() declares 1 part: smallest is 3361.51 mm3 at (80.0, -50.0, 19.1); stray solid / missing union, or return a list if they are separate parts",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 3,
+    "declared": 1,
+    "cavities": 0,
+    "volume_cm3": 195.6,
+    "triangles": 1416,
+    "bbox_mm": [
+     220.0,
+     180.0,
+     34.0
+    ],
+    "smallest_body_mm3": 3361.51
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~3.00 mm (p2), median 11.99 mm",
+   "facts": {
+    "p2_mm": 3.0,
+    "median_mm": 11.99,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.0
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "3 parts print separately, closest pair 1.50 mm",
+   "facts": {}
+  },
+  {
+   "name": "use",
+   "status": "OK",
+   "summary": "tips at 74.4 deg toward +X incl. 1400 g load (COM margin 85.6 mm)",
+   "facts": {
+    "part_g": 217.1,
+    "com_mm": [
+     24.0,
+     0.0,
+     24.0
+    ],
+    "tip_deg": 74.4,
+    "margin_mm": 85.6,
+    "weak_side": "+X"
+   }
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "+X down: support 24.7 cm2, overhang 26.9 cm2, contact 27.8 cm2, h 220 mm [next: -X down 286.1; as modeled 365.2]",
+   "facts": {
+    "chosen": "+X down",
+    "score": 244.5
+   }
+  },
+  {
+   "name": "support",
+   "status": "WARN",
+   "summary": "supports ON (tree), brim on for 24.7 cm2 \u2014 redesign (chamfers <=45 deg, teardrops) to avoid; wobbly on bed (tips at 3 deg)",
+   "facts": {
+    "supports": true,
+    "brim": true
+   }
+  },
+  {
+   "name": "strength",
+   "status": "OK",
+   "summary": "~1.8 MPa peak vs 25 MPa Z (across layers), safety factor ~13.7 near [-107.6, 85.8, 6.7] [rough beam estimate, solid section]",
+   "facts": {
+    "stress_mpa": 1.82,
+    "allowed_mpa": 25.0,
+    "safety_factor": 13.75,
+    "at_xyz": [
+     -107.6,
+     85.8,
+     6.7
+    ]
+   }
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "6h27m, 217.1 g (0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C)",
+   "facts": {
+    "seconds": 23244,
+    "grams": 217.1,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~217 g, 387 min, ~EUR 4.34; first print risk: HIGH; print a small prototype coupon of the critical features first",
+   "facts": {
+    "grams": 217.1,
+    "minutes": 387,
+    "price": 4.34,
+    "risk": "HIGH"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/kitchen/dish-drying-rack/out/dish-drying-rack.stl",
+  "step": "models/kitchen/dish-drying-rack/out/dish-drying-rack.step",
+  "print": "models/kitchen/dish-drying-rack/out/dish-drying-rack.3mf",
+  "preview": "models/kitchen/dish-drying-rack/out/preview.png"
+ }
+}
