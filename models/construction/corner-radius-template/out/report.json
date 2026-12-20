@@ -1,0 +1,127 @@
+{
+ "model": "corner-radius-template",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "71.18 cm3, bbox 135x100x15.2 mm, 4 body, 12206 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 4,
+    "declared": 4,
+    "cavities": 0,
+    "volume_cm3": 71.18,
+    "triangles": 12206,
+    "bbox_mm": [
+     135.0,
+     100.0,
+     15.2
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~0.87 mm (p2), median 8.0 mm",
+   "facts": {
+    "p2_mm": 0.87,
+    "median_mm": 8.0,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.0,
+    "thin_example_xyz": [
+     -32.6,
+     -32.6,
+     7.7
+    ]
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "4 parts print separately, all > 0.2 mm apart",
+   "facts": {}
+  },
+  {
+   "name": "use",
+   "status": "SKIP",
+   "summary": "not free-standing (META standing=False)",
+   "facts": {}
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "fixed rot (0, 0, 0): support 0.0 cm2, overhang 1.2 cm2, contact 89.5 cm2, h 15 mm",
+   "facts": {
+    "chosen": "fixed rot (0, 0, 0)",
+    "score": 0.0
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "no META force/loads declared",
+   "facts": {}
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "58m, 36.7 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "facts": {
+    "seconds": 3476,
+    "grams": 36.7,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~37 g, 58 min, ~EUR 0.81; first print risk: MEDIUM",
+   "facts": {
+    "grams": 36.7,
+    "minutes": 58,
+    "price": 0.81,
+    "risk": "MEDIUM"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/construction/corner-radius-template/out/corner-radius-template.stl",
+  "step": "models/construction/corner-radius-template/out/corner-radius-template.step",
+  "print": "models/construction/corner-radius-template/out/corner-radius-template.3mf",
+  "preview": "models/construction/corner-radius-template/out/preview.png"
+ }
+}
