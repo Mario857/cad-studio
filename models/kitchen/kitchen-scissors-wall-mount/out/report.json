@@ -1,0 +1,121 @@
+{
+ "model": "kitchen-scissors-wall-mount",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "127.9 cm3, bbox 80x16x100 mm, 1 body, 244 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
+    "volume_cm3": 127.9,
+    "triangles": 244,
+    "bbox_mm": [
+     80.0,
+     16.0,
+     100.0
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~0.05 mm (p2), median 7.62 mm",
+   "facts": {
+    "p2_mm": 0.05,
+    "median_mm": 7.62,
+    "area_pct_below_fail": 0.1,
+    "area_pct_below_warn": 0.1,
+    "thin_example_xyz": [
+     1.1,
+     -2.0,
+     31.1
+    ]
+   }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "2 UNVERIFIED dim(s): print a fit gauge/coupon first, ask user to confirm",
+   "facts": {
+    "unverified": 2
+   }
+  },
+  {
+   "name": "use",
+   "status": "SKIP",
+   "summary": "not free-standing (META standing=False)",
+   "facts": {}
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "+Y down: support 0.0 cm2, overhang 0.6 cm2, contact 79.2 cm2, h 16 mm [next: -Y down -2.2; +X down -0.6]",
+   "facts": {
+    "chosen": "+Y down",
+    "score": -5.73
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "no META force/loads declared",
+   "facts": {}
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "41m, 43.1 g (0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C)",
+   "facts": {
+    "seconds": 2437,
+    "grams": 43.1,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~43 g, 41 min, ~EUR 0.86; first print risk: HIGH; print a small prototype coupon of the critical features first",
+   "facts": {
+    "grams": 43.1,
+    "minutes": 41,
+    "price": 0.86,
+    "risk": "HIGH"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/kitchen/kitchen-scissors-wall-mount/out/kitchen-scissors-wall-mount.stl",
+  "step": "models/kitchen/kitchen-scissors-wall-mount/out/kitchen-scissors-wall-mount.step",
+  "print": "models/kitchen/kitchen-scissors-wall-mount/out/kitchen-scissors-wall-mount.3mf",
+  "preview": "models/kitchen/kitchen-scissors-wall-mount/out/preview.png"
+ }
+}
