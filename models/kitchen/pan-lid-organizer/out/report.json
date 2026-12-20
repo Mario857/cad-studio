@@ -1,0 +1,135 @@
+{
+ "model": "pan-lid-organizer",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "293.4 cm3, bbox 105x111.5x163 mm, 1 body, 2796 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
+    "volume_cm3": 293.4,
+    "triangles": 2796,
+    "bbox_mm": [
+     105.0,
+     111.5,
+     163.0
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~2.50 mm (p2), median 8.0 mm",
+   "facts": {
+    "p2_mm": 2.5,
+    "median_mm": 8.0,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.0
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "use",
+   "status": "OK",
+   "summary": "tips at 23.0 deg toward +Y incl. 600 g load (COM margin 49.6 mm)",
+   "facts": {
+    "part_g": 248.8,
+    "com_mm": [
+     -0.0,
+     0.0,
+     117.1
+    ],
+    "tip_deg": 23.0,
+    "margin_mm": 49.6,
+    "weak_side": "+Y"
+   }
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "as modeled: support 0.3 cm2, overhang 1.4 cm2, contact 103.3 cm2, h 163 mm [next: stable face 179.7; stable face 179.7]",
+   "facts": {
+    "chosen": "as modeled",
+    "score": 2.96
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "OK",
+   "summary": "~0.2 MPa peak vs 25 MPa Z (across layers), safety factor ~137.2 near [-49.1, -0.0, 2.2] [rough beam estimate, solid section]",
+   "facts": {
+    "stress_mpa": 0.18,
+    "allowed_mpa": 25.0,
+    "safety_factor": 137.24,
+    "at_xyz": [
+     -49.1,
+     -0.0,
+     2.2
+    ]
+   }
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "5h14m, 248.8 g (0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C)",
+   "facts": {
+    "seconds": 18813,
+    "grams": 248.8,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~249 g, 314 min, ~EUR 4.98; first print risk: HIGH; print a small prototype coupon of the critical features first",
+   "facts": {
+    "grams": 248.8,
+    "minutes": 314,
+    "price": 4.98,
+    "risk": "HIGH"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/kitchen/pan-lid-organizer/out/pan-lid-organizer.stl",
+  "step": "models/kitchen/pan-lid-organizer/out/pan-lid-organizer.step",
+  "print": "models/kitchen/pan-lid-organizer/out/pan-lid-organizer.3mf",
+  "preview": "models/kitchen/pan-lid-organizer/out/preview.png"
+ }
+}
