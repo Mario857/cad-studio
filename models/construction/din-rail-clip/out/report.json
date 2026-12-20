@@ -1,0 +1,135 @@
+{
+ "model": "din-rail-clip",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "5.68 cm3, bbox 16x14.9x44.3 mm, 1 body, 1358 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
+    "volume_cm3": 5.68,
+    "triangles": 1358,
+    "bbox_mm": [
+     16.0,
+     14.9,
+     44.3
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~1.70 mm (p2), median 6.6 mm",
+   "facts": {
+    "p2_mm": 1.7,
+    "median_mm": 6.6,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.4,
+    "thin_example_xyz": [
+     2.8,
+     1.4,
+     -16.6
+    ]
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "use",
+   "status": "SKIP",
+   "summary": "not free-standing (META standing=False)",
+   "facts": {}
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "fixed rot (0, -90, 0): support 0.0 cm2, overhang 0.0 cm2, contact 3.8 cm2, h 16 mm",
+   "facts": {
+    "chosen": "fixed rot (0, -90, 0)",
+    "score": 0.0
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "no META force/loads declared",
+   "facts": {}
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "20m, 4.7 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "facts": {
+    "seconds": 1178,
+    "grams": 4.7,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~5 g, 20 min, ~EUR 0.10; first print risk: MEDIUM",
+   "facts": {
+    "grams": 4.7,
+    "minutes": 20,
+    "price": 0.1,
+    "risk": "MEDIUM"
+   }
+  },
+  {
+   "name": "sweep",
+   "status": "OK",
+   "summary": "8 variants of SLOT_CLEAR, BOT_CLEAR, ARM_GAP, NUT_CLEAR at +-0.1 mm, none worse than nominal (mesh OK: 5.68 cm3, bbox 16x14.9x44.3 mm, 1 body, 1358 tris)",
+   "facts": {
+    "params": {
+     "SLOT_CLEAR": 0.35,
+     "BOT_CLEAR": 0.4,
+     "ARM_GAP": 1.0,
+     "NUT_CLEAR": 0.2
+    },
+    "baseline": "mesh OK: 5.68 cm3, bbox 16x14.9x44.3 mm, 1 body, 1358 tris"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/construction/din-rail-clip/out/din-rail-clip.stl",
+  "step": "models/construction/din-rail-clip/out/din-rail-clip.step",
+  "print": "models/construction/din-rail-clip/out/din-rail-clip.3mf",
+  "preview": "models/construction/din-rail-clip/out/preview.png"
+ }
+}
