@@ -1,0 +1,135 @@
+{
+ "model": "measuring-spoon-holder",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "70.21 cm3, bbox 90x51.2x20 mm, 1 body, 504 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
+    "volume_cm3": 70.21,
+    "triangles": 504,
+    "bbox_mm": [
+     90.0,
+     51.2,
+     20.0
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~2.50 mm (p2), median 20.84 mm",
+   "facts": {
+    "p2_mm": 2.5,
+    "median_mm": 20.84,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.0
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "use",
+   "status": "OK",
+   "summary": "tips at 30.6 deg toward +Y incl. 50 g load (COM margin 25.0 mm)",
+   "facts": {
+    "part_g": 25.9,
+    "com_mm": [
+     -0.0,
+     -0.4,
+     42.1
+    ],
+    "tip_deg": 30.6,
+    "margin_mm": 25.0,
+    "weak_side": "+Y"
+   }
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "-Y down: support 0.0 cm2, overhang 0.0 cm2, contact 17.8 cm2, h 51 mm [next: as modeled -0.7; +X down 8.4]",
+   "facts": {
+    "chosen": "-Y down",
+    "score": -3.28
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "OK",
+   "summary": "~0.1 MPa peak vs 50 MPa XY (along layers), safety factor ~376.1 near [-0.0, -25.0, 18.5] [rough beam estimate, solid section]",
+   "facts": {
+    "stress_mpa": 0.13,
+    "allowed_mpa": 50.0,
+    "safety_factor": 376.14,
+    "at_xyz": [
+     -0.0,
+     -25.0,
+     18.5
+    ]
+   }
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "31m, 25.9 g (0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C)",
+   "facts": {
+    "seconds": 1872,
+    "grams": 25.9,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~26 g, 31 min, ~EUR 0.52; first print risk: MEDIUM",
+   "facts": {
+    "grams": 25.9,
+    "minutes": 31,
+    "price": 0.52,
+    "risk": "MEDIUM"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/kitchen/measuring-spoon-holder/out/measuring-spoon-holder.stl",
+  "step": "models/kitchen/measuring-spoon-holder/out/measuring-spoon-holder.step",
+  "print": "models/kitchen/measuring-spoon-holder/out/measuring-spoon-holder.3mf",
+  "preview": "models/kitchen/measuring-spoon-holder/out/preview.png"
+ }
+}
