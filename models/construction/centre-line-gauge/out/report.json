@@ -1,0 +1,136 @@
+{
+ "model": "centre-line-gauge",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "55.44 cm3, bbox 160x46x26 mm, 2 body, 13654 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 2,
+    "declared": 2,
+    "cavities": 0,
+    "volume_cm3": 55.44,
+    "triangles": 13654,
+    "bbox_mm": [
+     160.0,
+     46.0,
+     26.0
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~6.76 mm (p2), median 12.0 mm",
+   "facts": {
+    "p2_mm": 6.76,
+    "median_mm": 12.0,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.0,
+    "thin_example_xyz": [
+     30.7,
+     -0.3,
+     25.8
+    ]
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "2 parts print separately, all > 0.2 mm apart",
+   "facts": {}
+  },
+  {
+   "name": "use",
+   "status": "SKIP",
+   "summary": "not free-standing (META standing=False)",
+   "facts": {}
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "fixed rot (180, 0, 0): support 0.5 cm2, overhang 0.7 cm2, contact 38.5 cm2, h 26 mm",
+   "facts": {
+    "chosen": "fixed rot (180, 0, 0)",
+    "score": 0.0
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "OK",
+   "summary": "~10.7 MPa peak vs 45 MPa XY (along layers), safety factor ~4.2 near [-78.3, 1.2, 20.9] [rough beam estimate, solid section]",
+   "facts": {
+    "stress_mpa": 10.72,
+    "allowed_mpa": 45.0,
+    "safety_factor": 4.2,
+    "at_xyz": [
+     -78.3,
+     1.2,
+     20.9
+    ]
+   }
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "44m, 25.1 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "facts": {
+    "seconds": 2653,
+    "grams": 25.1,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~25 g, 44 min, ~EUR 0.55; first print risk: MEDIUM",
+   "facts": {
+    "grams": 25.1,
+    "minutes": 44,
+    "price": 0.55,
+    "risk": "MEDIUM"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/construction/centre-line-gauge/out/centre-line-gauge.stl",
+  "step": "models/construction/centre-line-gauge/out/centre-line-gauge.step",
+  "print": "models/construction/centre-line-gauge/out/centre-line-gauge.3mf",
+  "preview": "models/construction/centre-line-gauge/out/preview.png"
+ }
+}
