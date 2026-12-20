@@ -1,0 +1,131 @@
+{
+ "model": "roundover-sanding-block",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "56.16 cm3, bbox 32x32x80 mm, 1 body, 5500 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
+    "volume_cm3": 56.16,
+    "triangles": 5500,
+    "bbox_mm": [
+     32.0,
+     32.0,
+     80.0
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~0.88 mm (p2), median 44.59 mm",
+   "facts": {
+    "p2_mm": 0.88,
+    "median_mm": 44.59,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.1,
+    "thin_example_xyz": [
+     -0.2,
+     5.3,
+     79.6
+    ]
+   }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "1 UNVERIFIED dim(s): print a fit gauge/coupon first, ask user to confirm",
+   "facts": {
+    "unverified": 1
+   }
+  },
+  {
+   "name": "use",
+   "status": "OK",
+   "summary": "tips at 20.8 deg toward +Y (COM margin 15.2 mm)",
+   "facts": {
+    "part_g": 23.2,
+    "com_mm": [
+     0.1,
+     0.4,
+     40.0
+    ],
+    "tip_deg": 20.8,
+    "margin_mm": 15.2,
+    "weak_side": "+Y"
+   }
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "fixed rot (0, 0, 0): support 0.4 cm2, overhang 0.4 cm2, contact 6.4 cm2, h 80 mm",
+   "facts": {
+    "chosen": "fixed rot (0, 0, 0)",
+    "score": 0.0
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "no META force/loads declared",
+   "facts": {}
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "43m, 23.2 g (0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C)",
+   "facts": {
+    "seconds": 2567,
+    "grams": 23.2,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~23 g, 43 min, ~EUR 0.46; first print risk: MEDIUM",
+   "facts": {
+    "grams": 23.2,
+    "minutes": 43,
+    "price": 0.46,
+    "risk": "MEDIUM"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/construction/roundover-sanding-block/out/roundover-sanding-block.stl",
+  "step": "models/construction/roundover-sanding-block/out/roundover-sanding-block.step",
+  "print": "models/construction/roundover-sanding-block/out/roundover-sanding-block.3mf",
+  "preview": "models/construction/roundover-sanding-block/out/preview.png"
+ }
+}
