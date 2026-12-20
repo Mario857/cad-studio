@@ -1,0 +1,122 @@
+{
+ "model": "clamping-squares",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "76.74 cm3, bbox 111.5x111.5x12 mm, 2 body, 3184 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 2,
+    "declared": 2,
+    "cavities": 0,
+    "volume_cm3": 76.74,
+    "triangles": 3184,
+    "bbox_mm": [
+     111.5,
+     111.5,
+     12.0
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~3.69 mm (p2), median 12.0 mm",
+   "facts": {
+    "p2_mm": 3.69,
+    "median_mm": 12.0,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.0
+   }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "1 UNVERIFIED dim(s): print a fit gauge/coupon first, ask user to confirm",
+   "facts": {
+    "unverified": 1
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "2 parts print separately, closest pair 5.00 mm",
+   "facts": {}
+  },
+  {
+   "name": "use",
+   "status": "SKIP",
+   "summary": "not free-standing (META standing=False)",
+   "facts": {}
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "fixed rot (0, 0, 0): support 0.0 cm2, overhang 1.5 cm2, contact 59.5 cm2, h 12 mm",
+   "facts": {
+    "chosen": "fixed rot (0, 0, 0)",
+    "score": 0.0
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "no META force/loads declared",
+   "facts": {}
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "53m, 37.8 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "facts": {
+    "seconds": 3172,
+    "grams": 37.8,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~38 g, 53 min, ~EUR 0.83; first print risk: MEDIUM",
+   "facts": {
+    "grams": 37.8,
+    "minutes": 53,
+    "price": 0.83,
+    "risk": "MEDIUM"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/construction/clamping-squares/out/clamping-squares.stl",
+  "step": "models/construction/clamping-squares/out/clamping-squares.step",
+  "print": "models/construction/clamping-squares/out/clamping-squares.3mf",
+  "preview": "models/construction/clamping-squares/out/preview.png"
+ }
+}
