@@ -1,0 +1,126 @@
+{
+ "model": "bookend",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "37.39 cm3, bbox 70x70x100 mm, 1 body, 122 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
+    "volume_cm3": 37.39,
+    "triangles": 122,
+    "bbox_mm": [
+     70.0,
+     70.0,
+     100.0
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~3.00 mm (p2), median 3.32 mm",
+   "facts": {
+    "p2_mm": 3.0,
+    "median_mm": 3.32,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.0
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "use",
+   "status": "OK",
+   "summary": "tips at 27.8 deg toward -Y (COM margin 15.6 mm)",
+   "facts": {
+    "part_g": 31.1,
+    "com_mm": [
+     -0.1,
+     -19.4,
+     29.6
+    ],
+    "tip_deg": 27.8,
+    "margin_mm": 15.6,
+    "weak_side": "-Y"
+   }
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "-Y down: support 0.0 cm2, overhang 0.0 cm2, contact 70.0 cm2, h 70 mm [next: as modeled -4.0; -X down 77.3]",
+   "facts": {
+    "chosen": "-Y down",
+    "score": -4.7
+   }
+  },
+  {
+   "name": "support",
+   "status": "OK",
+   "summary": "supports off, brim off",
+   "facts": {
+    "supports": false,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "no META force/loads declared",
+   "facts": {}
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "50m, 31.1 g (0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C)",
+   "facts": {
+    "seconds": 2971,
+    "grams": 31.1,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~31 g, 50 min, ~EUR 0.62; first print risk: MEDIUM",
+   "facts": {
+    "grams": 31.1,
+    "minutes": 50,
+    "price": 0.62,
+    "risk": "MEDIUM"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/home/bookend/out/bookend.stl",
+  "step": "models/home/bookend/out/bookend.step",
+  "print": "models/home/bookend/out/bookend.3mf",
+  "preview": "models/home/bookend/out/preview.png"
+ }
+}
