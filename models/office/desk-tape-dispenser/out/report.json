@@ -1,0 +1,140 @@
+{
+ "model": "desk-tape-dispenser",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "95.09 cm3, bbox 100x91.5x63.5 mm, 1 body, 1140 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
+    "volume_cm3": 95.09,
+    "triangles": 1140,
+    "bbox_mm": [
+     100.0,
+     91.5,
+     63.5
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~1.30 mm (p2), median 16.85 mm",
+   "facts": {
+    "p2_mm": 1.3,
+    "median_mm": 16.85,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.1,
+    "thin_example_xyz": [
+     24.3,
+     58.3,
+     63.5
+    ]
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "all dims MEASURED, assumptions+risks stated",
+   "facts": {
+    "unverified": 0
+   }
+  },
+  {
+   "name": "use",
+   "status": "OK",
+   "summary": "tips at 58.6 deg toward +Y incl. 10 g load (COM margin 27.1 mm)",
+   "facts": {
+    "part_g": 41.0,
+    "com_mm": [
+     -0.5,
+     5.0,
+     16.6
+    ],
+    "tip_deg": 58.6,
+    "margin_mm": 27.1,
+    "weak_side": "+Y"
+   }
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "as modeled: support 6.1 cm2, overhang 7.0 cm2, contact 63.6 cm2, h 64 mm [next: stable face 60.0; +X down 66.7]",
+   "facts": {
+    "chosen": "as modeled",
+    "score": 53.94
+   }
+  },
+  {
+   "name": "support",
+   "status": "WARN",
+   "summary": "supports ON (tree), brim off for 6.1 cm2 \u2014 redesign (chamfers <=45 deg, teardrops) to avoid",
+   "facts": {
+    "supports": true,
+    "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "OK",
+   "summary": "~0.0 MPa peak vs 25 MPa Z (across layers), safety factor ~694.4 near [25.0, 30.7, 27.8] [rough beam estimate, solid section]",
+   "facts": {
+    "stress_mpa": 0.04,
+    "allowed_mpa": 25.0,
+    "safety_factor": 694.43,
+    "at_xyz": [
+     25.0,
+     30.7,
+     27.8
+    ]
+   }
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "1h01m, 41.0 g (0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C)",
+   "facts": {
+    "seconds": 3668,
+    "grams": 41.0,
+    "warnings": [],
+    "preset": "0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~41 g, 61 min, ~EUR 0.82; first print risk: HIGH; print a small prototype coupon of the critical features first",
+   "facts": {
+    "grams": 41.0,
+    "minutes": 61,
+    "price": 0.82,
+    "risk": "HIGH"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/office/desk-tape-dispenser/out/desk-tape-dispenser.stl",
+  "step": "models/office/desk-tape-dispenser/out/desk-tape-dispenser.step",
+  "print": "models/office/desk-tape-dispenser/out/desk-tape-dispenser.3mf",
+  "preview": "models/office/desk-tape-dispenser/out/preview.png"
+ }
+}
