@@ -7,7 +7,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
       - run: uv run pytest
-  # Every model a pull request adds or changes must pass the audit, and its screw/pin holes must be proven by probes.
+  # Every model a pull request adds or changes must be ready to print, apart from slicing (check --strict).
   models:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
