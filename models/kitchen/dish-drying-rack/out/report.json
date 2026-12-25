@@ -4,7 +4,7 @@
  "ready": true,
  "open": [],
  "audit_version": 2,
- "source": "487ed7772c52db56",
+ "source": "b7caae2cc2711d80",
  "checks": [
   {
    "name": "build",
@@ -15,15 +15,15 @@
   {
    "name": "mesh",
    "status": "OK",
-   "summary": "217.07 cm3, bbox 220x216x62.4 mm, 1 body, 2560 tris",
+   "summary": "230.76 cm3, bbox 220x216x62.4 mm, 1 body, 2656 tris",
    "facts": {
     "watertight": true,
     "winding_ok": true,
     "bodies": 1,
     "declared": 1,
     "cavities": 0,
-    "volume_cm3": 217.07,
-    "triangles": 2560,
+    "volume_cm3": 230.76,
+    "triangles": 2656,
     "bbox_mm": [
      220.0,
      216.0,
@@ -62,25 +62,25 @@
   {
    "name": "probe",
    "status": "OK",
-   "summary": "22 passed: peg left on the floor, peg right on the floor, fin 1 left, fin 1 right, fin 2 left, fin 2 right, ...",
+   "summary": "37 passed: peg left on the floor, peg right on the floor, fin 1 left, fin 1 right, fin 2 left, fin 2 right, ...",
    "facts": {
-    "probes": 22,
+    "probes": 37,
     "failed": 0
    }
   },
   {
    "name": "use",
    "status": "OK",
-   "summary": "tips at 14.8 deg toward -Y incl. 1500 g load (COM margin 32.1 mm)",
+   "summary": "tips at 14.9 deg toward -Y incl. 1500 g load (COM margin 32.2 mm)",
    "facts": {
-    "part_g": 177.6,
+    "part_g": 184.5,
     "com_mm": [
      0.0,
-     -75.5,
-     121.8
+     -75.4,
+     121.4
     ],
-    "tip_deg": 14.8,
-    "margin_mm": 32.1,
+    "tip_deg": 14.9,
+    "margin_mm": 32.2,
     "weak_side": "-Y"
    }
   },
@@ -120,11 +120,12 @@
   {
    "name": "slice",
    "status": "OK",
-   "summary": "4h08m, 177.6 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "summary": "4h22m, 184.5 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
    "facts": {
-    "seconds": 14886,
-    "grams": 177.6,
+    "seconds": 15718,
+    "grams": 184.5,
     "warnings": [],
+    "objects": 0,
     "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C",
     "printer": "h2c"
    }
@@ -132,11 +133,11 @@
   {
    "name": "cost",
    "status": "WARN",
-   "summary": "cost: ~178 g, 248 min, ~EUR 3.91; first print risk: HIGH; offer a test piece of the critical feature first",
+   "summary": "cost: ~184 g, 262 min, ~EUR 4.06; first print risk: HIGH; offer a test piece of the critical feature first",
    "facts": {
-    "grams": 177.6,
-    "minutes": 248,
-    "price": 3.91,
+    "grams": 184.5,
+    "minutes": 262,
+    "price": 4.06,
     "risk": "HIGH"
    }
   }
