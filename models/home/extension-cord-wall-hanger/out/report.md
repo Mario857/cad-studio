@@ -1,18 +1,21 @@
-# extension-cord-wall-hanger — PASS (2 warn)
+# extension-cord-wall-hanger — PASS (1 warn)
+
+ready to print: yes, but it is a big first print: offer a test piece (audit v2)
 
 | check | status | result |
 |---|---|---|
 | build | OK | B-rep valid |
-| mesh | OK | 126.37 cm3, bbox 90x58x120 mm, 1 body, 2372 tris |
+| mesh | OK | 107.5 cm3, bbox 90x55x120 mm, 1 body, 1972 tris |
 | status | OK | draft |
-| walls | OK | thinnest ~0.45 mm (p2), median 11.22 mm |
-| spec | OK | all dims MEASURED, assumptions+risks stated |
+| walls | OK | thinnest ~4.49 mm (p2), median 6.38 mm |
+| spec | OK | no UNVERIFIED dims, assumptions+risks stated |
+| probe | OK | 12 passed: left screw, left screw head, left screw driver, right screw, right screw head, right screw driver, ... |
 | use | SKIP | not free-standing (META standing=False) |
-| orient | OK | stable face: support 1.9 cm2, overhang 4.9 cm2, contact 0.0 cm2, h 123 mm [next: -X down 119.7; +X down 131.1] |
-| support | WARN | supports ON (tree), brim on for 1.9 cm2 — redesign (chamfers <=45 deg, teardrops) to avoid; wobbly on bed (tips at 0 deg) |
-| strength | OK | ~1.4 MPa peak vs 50 MPa XY (along layers), safety factor ~35.0 near [-1.4, -3.3, 117.3] [rough beam estimate, solid section] |
-| slice | OK | 2h06m, 69.0 g (0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C) |
-| cost | WARN | cost: ~69 g, 126 min, ~EUR 1.38; first print risk: HIGH; print a small prototype coupon of the critical features first |
+| orient | OK | fixed rot (90, 0, 0): support 0.0 cm2, overhang 0.8 cm2, contact 105.7 cm2, h 55 mm |
+| support | OK | supports off, brim off |
+| strength | OK | ~0.4 MPa peak vs 22 MPa Z (across layers), safety factor ~61.4 near [0.0, 6.0, 27.2] [beam at declared root, solid section] |
+| slice | OK | 1h25m, 50.8 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C) |
+| cost | WARN | cost: ~51 g, 85 min, ~EUR 1.12; first print risk: HIGH; offer a test piece of the critical feature first |
 
 ## Files
 
