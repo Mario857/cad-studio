@@ -1,79 +1,88 @@
-"""measuring-spoon-holder: Countertop organizer for 5 measuring spoons with angled slots.
+"""measuring-spoon-holder: countertop stand for a set of 5 measuring spoons, handles down, bowls up, one behind the other.
 
-Spec: Holds a standard US measuring spoon set (1 Tbsp, 1 tsp, 1/2 tsp, 1/4 tsp, 1/8 tsp) upright
-in angled slots. Spoon bowls rest in V-grooves, handles extend upward for easy grabbing.
-Works with spoons with bowls 15-40 mm wide and handles 10-15 mm wide.
-
+Spec: Five slots in a block that rises to the back: the handles drop in, the bowls stand free above it, small in front, large behind,
+bowls facing the front. The distance between two slots follows the depth of the bowl behind, so no bowl touches the next
+handle. A wide foot keeps the stand upright. (The earlier version was a solid block without usable slots.)
 Dimensions:
-  slot width 12 mm  MEASURED (accommodates handles 10-15 mm wide with clearance)
-  slot angle 70 deg MEASURED (stable resting angle, spoons lean back slightly)
-  slot depth 25 mm  MEASURED (holds bowls 15-40 mm diameter)
-  base depth 50 mm  MEASURED (provides stability)
-  wall thickness 2.5 mm  MEASURED (structural)
-
-Assumptions: Standard measuring spoons with handles ~10-15 mm wide, bowls fit in 25 mm deep slots.
-Wide slots accommodate various spoon designs without tight mating surfaces.
-
-Risks: Spoons may tip forward if bowls are very small and handles very long. Thin walls at
-slot bottoms (checked by audit). PLA suitable for dry kitchen countertop use.
+  Handles <= 15 mm wide, <= 4 mm thick, >= 60 mm long  UNVERIFIED (typical sets: measure the widest handle, ring end included)
+  Bowl depths 7 / 9 / 11 / 14 / 20 mm, widths 16 / 20 / 25 / 31 / 45 mm for 1/8, 1/4, 1/2, 1 tsp, 1 Tbsp
+    UNVERIFIED (about a half sphere of that volume; flatter bowls have more room)
+  Slot 17 x 6 mm, 25 to 41 mm deep  DESIGN
+  Foot 46 mm wide  DESIGN
+Assumptions: five spoons of 10 to 35 g, taken off their ring, put in dry.
+Loads: about 95 g of spoons with their weight in the bowls, 55 mm above the block; nothing presses on it.
+Risks: a handle wider than 17 mm does not go in (change HANDLE_W); short handles sink until the bowl rests on the block.
+Accept: all five spoons drop in and come out without touching each other; the stand stays upright when the big one is pulled out.
+Print: as it stands, no supports.
 """
 
 from build123d import *
 
 from cadlib import *
 
+# The spoons, front to back: name, bowl width, bowl depth, grams
+SPOONS = [("1/8 tsp", 16.0, 7.0, 10), ("1/4 tsp", 20.0, 9.0, 12), ("1/2 tsp", 25.0, 11.0, 16), ("1 tsp", 31.0, 14.0, 22), ("1 Tbsp", 45.0, 20.0, 35)]
+HANDLE_W, HANDLE_T = 15.0, 4.0
+HANDLE_PLAY = 2.0        # slot is this much wider and thicker than the handle
+BOWL_GAP = 4.0           # between a bowl and the handle in front of it
+BOWL_LIFT = 3.0          # bowl above the block, at least
+
+# Block
+WALL = 4.0
+FLOOR_T = 4.0
+FRONT_H = 28.0
+BACK_H = 46.0
+CORNER_R = 4.0
+TOP_CHAMFER = 0.8
+FOOT_W = 46.0
+FOOT_T = 4.0
+FOOT_EDGE = 4.0          # foot in front of and behind the block
+
+SLOT_W, SLOT_T = HANDLE_W + HANDLE_PLAY, HANDLE_T + HANDLE_PLAY
+OFFSETS = [sum(depth + BOWL_GAP for _, _, depth, _ in SPOONS[1:i + 1]) for i in range(len(SPOONS))]
+BODY_W = SLOT_W + 2 * WALL
+BODY_L = OFFSETS[-1] + SLOT_T + 2 * WALL
+SLOT_Y = [y - OFFSETS[-1] / 2 for y in OFFSETS]      # front = -Y
+
+
+def top_z(y: float) -> float:
+    return FRONT_H + (BACK_H - FRONT_H) * (y / BODY_L + 0.5)
+
+
+def _spoon_probes(y: float, name: str, width: float, depth: float) -> list[dict]:
+    """The real spoon: the handle down to the slot floor, the bowl (facing the front) above the block."""
+    reach = (HANDLE_W - HANDLE_T) / 2
+    z = top_z(y) + BOWL_LIFT + width / 2
+    return [
+        *[dict(kind="free", a=(x, y, top_z(y) + 20), b=(x, y, FLOOR_T + 0.1), d=HANDLE_T, what=f"{name} handle") for x in (-reach, 0, reach)],
+        dict(kind="solid", a=(-SLOT_W / 2 - WALL / 2, y, 1), b=(-SLOT_W / 2 - WALL / 2, y, top_z(y) - 3), d=2.0, what=f"{name} side wall"),
+        dict(kind="free", a=(0, y + HANDLE_T / 2, z), b=(0, y - depth, z), d=width, what=f"{name} bowl"),
+    ]
+
+
 META = dict(
     material="PLA",
     quality="standard",
     standing=True,
-    loads=[dict(at=(0, 0, 60), grams=50)],
-    print_orientation="auto",
-    supports="auto",
+    loads=[dict(at=(0, y - depth / 2, top_z(y) + 55), grams=grams) for y, (_, _, depth, grams) in zip(SLOT_Y, SPOONS)],
+    print_orientation=(0, 0, 0),
+    supports="off",
     brim="auto",
+    probes=[
+        *[p for y, (name, width, depth, _) in zip(SLOT_Y, SPOONS) for p in _spoon_probes(y, name, width, depth)],
+        *[dict(kind="solid", a=(-SLOT_W / 2, (a + b) / 2, FLOOR_T + 2), b=(SLOT_W / 2, (a + b) / 2, FLOOR_T + 2), d=3.0, what="wall between slots")
+          for a, b in zip(SLOT_Y, SLOT_Y[1:])],
+    ],
 )
-
-# Parameters - main body
-BASE_LENGTH = 90.0
-BASE_DEPTH = 50.0
-BASE_HEIGHT = 15.0
-WALL_THICK = 2.5
-
-# Slot parameters
-NUM_SLOTS = 5
-SLOT_WIDTH = 12.0
-SLOT_DEPTH = 25.0
-SLOT_ANGLE = 70.0
-SLOT_SPACING = 16.0
 
 
 def build() -> Part:
-    base = rounded_box(
-        BASE_LENGTH, BASE_DEPTH, BASE_HEIGHT,
-        radius=3, bottom_chamfer=0.4
-    )
-    
-    back_wall_h = 20.0
-    back = Box(BASE_LENGTH, WALL_THICK, back_wall_h, align=(Align.CENTER, Align.MAX, Align.MIN))
-    back = Pos(0, -BASE_DEPTH/2 + WALL_THICK/2, 0) * back
-    
-    base = base + back
-    
-    slot_cutter_width = SLOT_WIDTH
-    slot_cutter_depth = SLOT_DEPTH + 5
-    slot_cutter_height = BASE_HEIGHT + back_wall_h + 5
-    
-    start_x = -(NUM_SLOTS - 1) * SLOT_SPACING / 2
-    
-    for i in range(NUM_SLOTS):
-        x_pos = start_x + i * SLOT_SPACING
-        
-        slot = Box(slot_cutter_width, slot_cutter_depth, slot_cutter_height,
-                  align=(Align.CENTER, Align.MAX, Align.MIN))
-        
-        slot = Pos(x_pos, -BASE_DEPTH/2 + WALL_THICK, BASE_HEIGHT) * slot
-        slot = Pos(x_pos, 0, BASE_HEIGHT) * Rot(SLOT_ANGLE, 0, 0) * \
-               Pos(0, 0, -BASE_HEIGHT) * slot
-        
-        base = base - slot
-    
-    return base
+    half = BODY_L / 2
+    side = Polygon((-half, 0), (half, 0), (half, BACK_H), (-half, FRONT_H), align=None)
+    part = extrude(Plane.YZ * side, BODY_W / 2, both=True)
+    part = fillet(part.edges().filter_by(Axis.Z), CORNER_R)
+    part = chamfer(part.faces().sort_by(Axis.Z)[-1].edges(), TOP_CHAMFER)
+    part += rounded_box(FOOT_W, BODY_L + 2 * FOOT_EDGE, FOOT_T, radius=8, top_radius=1)
+    for y in SLOT_Y:
+        part -= Pos(0, y, FLOOR_T) * extrude(RectangleRounded(SLOT_W, SLOT_T, 1.0), BACK_H)
+    return part
