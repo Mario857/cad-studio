@@ -6,7 +6,7 @@
   "spec"
  ],
  "audit_version": 2,
- "source": "164f4c78b81b8e5c",
+ "source": "e478da7c72a8c9ac",
  "checks": [
   {
    "name": "build",
@@ -17,18 +17,18 @@
   {
    "name": "mesh",
    "status": "OK",
-   "summary": "57.43 cm3, bbox 40x53.1x100 mm, 1 body, 1808 tris",
+   "summary": "58.22 cm3, bbox 40x53.8x100 mm, 1 body, 1824 tris",
    "facts": {
     "watertight": true,
     "winding_ok": true,
     "bodies": 1,
     "declared": 1,
     "cavities": 0,
-    "volume_cm3": 57.43,
-    "triangles": 1808,
+    "volume_cm3": 58.22,
+    "triangles": 1824,
     "bbox_mm": [
      40.0,
-     53.1,
+     53.8,
      100.0
     ]
    }
@@ -51,7 +51,7 @@
     "area_pct_below_fail": 0.0,
     "area_pct_below_warn": 0.1,
     "thin_example_xyz": [
-     -0.7,
+     -0.9,
      40.6,
      52.3
     ]
@@ -69,9 +69,9 @@
   {
    "name": "probe",
    "status": "OK",
-   "summary": "11 passed: top screw, top screw head, top screw driver, bottom screw, bottom screw head, bottom screw driver, ...",
+   "summary": "13 passed: top screw, top screw head, top screw driver, bottom screw, bottom screw head, bottom screw driver, ...",
    "facts": {
-    "probes": 11,
+    "probes": 13,
     "failed": 0
    }
   },
@@ -84,7 +84,7 @@
   {
    "name": "orient",
    "status": "OK",
-   "summary": "fixed rot (0, 90, 0): support 0.6 cm2, overhang 1.6 cm2, contact 13.2 cm2, h 40 mm",
+   "summary": "fixed rot (0, 90, 0): support 0.6 cm2, overhang 1.5 cm2, contact 13.4 cm2, h 40 mm",
    "facts": {
     "chosen": "fixed rot (0, 90, 0)",
     "score": 0.0
@@ -102,26 +102,27 @@
   {
    "name": "strength",
    "status": "OK",
-   "summary": "~1.6 MPa peak vs 45 MPa XY (along layers), safety factor ~28.4 near [0.0, 46.1, 55.7] [beam at declared root, solid section]",
+   "summary": "~8.0 MPa peak vs 45 MPa XY (along layers), safety factor ~5.6 near [-0.0, 47.2, 64.3] [beam at declared root, solid section]",
    "facts": {
-    "stress_mpa": 1.58,
+    "stress_mpa": 8.04,
     "allowed_mpa": 45.0,
-    "safety_factor": 28.45,
+    "safety_factor": 5.59,
     "at_xyz": [
-     0.0,
-     46.1,
-     55.7
+     -0.0,
+     47.2,
+     64.3
     ]
    }
   },
   {
    "name": "slice",
    "status": "OK",
-   "summary": "1h07m, 46.3 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "summary": "1h12m, 48.5 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
    "facts": {
-    "seconds": 3999,
-    "grams": 46.3,
+    "seconds": 4307,
+    "grams": 48.5,
     "warnings": [],
+    "objects": 0,
     "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C",
     "printer": "h2c"
    }
@@ -129,11 +130,11 @@
   {
    "name": "cost",
    "status": "WARN",
-   "summary": "cost: ~46 g, 67 min, ~EUR 1.02; first print risk: HIGH; offer a test piece of the critical feature first",
+   "summary": "cost: ~48 g, 72 min, ~EUR 1.07; first print risk: HIGH; offer a test piece of the critical feature first",
    "facts": {
-    "grams": 46.3,
-    "minutes": 67,
-    "price": 1.02,
+    "grams": 48.5,
+    "minutes": 72,
+    "price": 1.07,
     "risk": "HIGH"
    }
   }
