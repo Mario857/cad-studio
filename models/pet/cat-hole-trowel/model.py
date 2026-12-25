@@ -13,6 +13,10 @@ along the length (bending strength while prying), the scoop curve and 45° rib p
 That is why the outline has a straight bottom edge (with a 2 mm stiffening flange that forms a
 ~15 mm wide stable footprint) and the handle sits on that side.
 Hardware: none.
+Dimensions: all DESIGN (nothing mates with it); depth marks at 50 / 100 / 150 mm from the tip.
+Loads: digging and prying by hand, taken as 40 N at the tip, short moments; the blade is thinnest where the rib ends.
+Risks: prying out stones bends or splits the blade in front of the rib end: white marks there. Cut roots, do not lever them.
+Accept: no white marks after digging one 15 cm hole in garden soil.
 Assumptions: target <= 25 g; asymmetric (straight-backed) outline is the price of support-free
 edge-on printing.
 """
@@ -20,16 +24,6 @@ edge-on printing.
 from build123d import *
 
 from cadlib import *
-
-META = dict(
-    material="ABS",
-    quality="strong",
-    standing=False,
-    loads=[],
-    print_orientation=(90, 0, 0),  # on the straight -Y edge: layers along the length
-    supports="off",
-    brim="on",
-)
 
 LENGTH = 160.0
 BLADE_W = 52.0
@@ -39,7 +33,8 @@ TIP_LEN = 20.0            # pointed tip length
 THICK = 2.4               # blade thickness (loaded)
 SCOOP_R = 60.0            # cross curvature radius
 RIB_H = 4.0               # spine rib depth (45° flanks)
-RIB_END = 115.0           # rib fades out here (x)
+RIB_END = 125.0           # rib has faded out here (x)
+RIB_TAPER = 14.0          # length of the fade
 SERR_X0, SERR_X1 = 70.0, 128.0
 SERR_PITCH = 4.0
 SERR_DEPTH = 2.0
@@ -51,9 +46,27 @@ MARK_W = 0.8
 MARK_DEPTH = 0.6
 MARK_SPACING = 2.4
 
+RIB_LOW = -THICK - RIB_H             # lowest line of the rib
 Y0 = -BLADE_W / 2                    # straight bottom (print bed) edge
 Y1 = BLADE_W / 2
 YH = Y0 + HANDLE_W
+HANG_Y = (Y0 + YH) / 2
+
+META = dict(
+    material="ABS",
+    quality="strong",
+    standing=False,
+    loads=[],
+    force=[dict(at=(LENGTH, 0, 0), newtons=40, dir=(0, 0, 1), root=((RIB_END + 1, 0, -THICK / 2), (1, 0, 0)))],
+    print_orientation=(90, 0, 0),  # on the straight -Y edge: layers along the length
+    supports="off",
+    brim="on",
+    probes=[
+        dict(kind="solid", a=(10, 0, -THICK - 1.5), b=(RIB_END - RIB_TAPER, 0, -THICK - 1.5), d=2.0, what="spine rib"),
+        dict(kind="free", a=(RIB_END - 3, -8, -THICK - 2.0), b=(RIB_END - 3, 8, -THICK - 2.0), d=1.0, what="rib fades out"),
+        dict(kind="hole", a=(HANG_X, HANG_Y, 10), b=(HANG_X, HANG_Y, -10), d=5.0, what="hang hole"),
+    ],
+)
 
 
 def _outline():
@@ -76,17 +89,17 @@ def build() -> Part:
     prism = extrude(Plane.XY.offset(-30) * _outline(), 60)
     blade = prism & _shell(SCOOP_R, SCOOP_R + THICK)
     # spine rib under the centreline, 45° flanks, tapering out toward the tip
-    tri = Polygon((-RIB_H - 1, 0), (RIB_H + 1, 0), (0, -RIB_H - 1), align=None)
+    tri = Polygon((0, -RIB_H - 1), (RIB_H + 1, 0), (-RIB_H - 1, 0), align=None)   # counter-clockwise: extrudes to +X
     rib = Pos(4, 0, -THICK + 1) * extrude(Plane.YZ * tri, RIB_END - 4)
-    taper = Pos(RIB_END, 0, -THICK) * Rot(0, -30, 0) * Box(60, 20, 20, align=(Align.MIN, Align.CENTER, Align.MAX))
-    rib -= taper
+    ramp = Polygon((RIB_END - RIB_TAPER, RIB_LOW), (RIB_END + 1, RIB_LOW), (RIB_END + 1, -THICK), (RIB_END, -THICK), align=None)
+    rib -= extrude(Plane.XZ * ramp, 20, both=True)
     blade += rib & prism
     # back-edge flange: stiffens the straight edge and is the wide, stable print footprint
     fl_z0 = -THICK - FLANGE_DROP
     fl_z1 = SCOOP_R - (SCOOP_R ** 2 - Y0 ** 2) ** 0.5 + THICK
     blade += Pos(0, Y0, fl_z0) * Box(LENGTH - TIP_LEN - 4, FLANGE_T, fl_z1 - fl_z0, align=(Align.MIN, Align.MIN, Align.MIN))
     # hang hole (diamond: 45° roof when printed on edge)
-    blade -= Pos(HANG_X, (Y0 + YH) / 2, -30) * extrude(Rot(0, 0, 45) * Rectangle(HANG_D / 1.414, HANG_D / 1.414), 60)
+    blade -= Pos(HANG_X, HANG_Y, -30) * extrude(Rot(0, 0, 45) * Rectangle(HANG_D / 1.414, HANG_D / 1.414), 60)
     # depth marks: 1/2/3 grooves at 5/10/15 cm from the tip, cut into the scoop face
     skin = _shell(SCOOP_R - 1, SCOOP_R + MARK_DEPTH)
     for n, d in ((1, 50.0), (2, 100.0), (3, 150.0)):
