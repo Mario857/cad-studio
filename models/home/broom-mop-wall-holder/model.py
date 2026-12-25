@@ -1,100 +1,85 @@
-"""broom-mop-wall-holder: wall-mounted wedge-grip holder for broom and mop handles.
+"""broom-mop-wall-holder: wall fork that a broom or mop hangs from by its head.
 
-Spec: Holds cylindrical handles (broom, mop, rake) 22-28 mm diameter on a wall via friction wedge grip.
-Handle is pushed down into a tapered V-slot then held by friction on textured grip surfaces. Rigid design
-(no flex parts). Mounts with two M4 screws on 32 mm vertical pitch (MEASURED, standard spacing).
+Spec: a wall plate with two arms. Push the handle in between the arms from the front, just below the head, and let go: the
+head rests on the arms and the handle hangs down. The arm tips rise, so it cannot slide off. No friction, no moving parts.
+Two countersunk wood screws, one above the arms and one in the gap between them.
 
 Dimensions:
-  - Handle diameter: 22-28 mm (MEASURED, common broom/mop handles)
-  - M4 screw spacing: 32 mm vertical (MEASURED, 32 mm is standard increment)
-  - Entry slot: 32 mm wide tapers to 24 mm at grip (MEASURED, calculated for 25±3 mm handles)
-  - Grip depth: 40 mm (MEASURED, 1.6× handle diameter provides adequate contact length)
-  
-Assumptions:
-  - Broom/mop weight ≤ 500g (typical household cleaning tool)
-  - Friction on PLA against wood handle sufficient (wedge taper provides grip)
-  - User lifts handle upward to release (against friction, not locked)
-  
-Risks:
-  - If handle is very smooth/polished or < 22 mm diameter, may slip out; user can wrap tape on handle to increase diameter.
-  - Screw holes may crack if overtightened or under heavy lateral loads; specified 3 mm wall thickness around holes.
-  - Grip ridges may wear smooth over many insertions; PETG or higher material would last longer in heavy use.
+  Gap between the arms 31 mm: handle 22-28 mm  UNVERIFIED (common handles; measure the thickest place below the head)
+  Broom or mop head wider than 50 mm, parallel to the wall  UNVERIFIED (typical is 200 mm or more)
+  Arms 40 mm deep, 12 mm wide, tips 8 mm above the seat  DESIGN
+  Screws 2x 4 mm countersunk wood screw  STANDARD (DIN 7505), 52 mm apart  DESIGN
+  Plate 55 x 85 x 5 mm  DESIGN
+
+Assumptions: broom or mop up to 1.5 kg (a wet mop head). The handle hangs 15-25 mm from the wall.
+Loads: 1.5 kg, permanent, on the two arms (declared at the end of the seat, the worst place).
+Risks: a head narrower than the fork slips through. The arms are printed standing up: a hard knock from the side splits
+them at the root (white line).
+Accept: screw heads sit flush; the handle goes in without force; the broom stays when bumped.
+
+Print: back of the plate on the bed, arms up, no supports (the tips rise at 45 degrees).
 """
 
 from build123d import *
 
 from cadlib import *
 
-# Coordinates = in-use orientation, Z up, mm. The audit picks the print orientation.
+# Coordinates = in-use orientation, Z up, mm. Wall at y=0, room at +Y.
+PLATE_W = 55.0
+PLATE_H = 85.0
+PLATE_T = 5.0
+PLATE_R = 5.0
+HANDLE_GAP = 31.0           # clear width between the arms
+ARM_W = 12.0
+ARM_LEN = 40.0              # from the plate front to the tip
+SEAT_Z = 55.0               # top of the arms
+ARM_ROOT_H = 28.0           # arm height at the plate
+ARM_TIP_H = 10.0            # arm height below the seat at the tip
+TIP_RISE = 8.0              # tip above the seat (45 degree slope)
+TIP_FLAT = 4.0
+EDGE = 1.0                  # softened arm edges
+SCREW_LOW_Z = 20.0
+SCREW_TOP_Z = 72.0
+
+END = PLATE_T + ARM_LEN
+SEAT_END = END - TIP_FLAT - TIP_RISE
+ARM_X = (HANDLE_GAP + ARM_W) / 2
+SCREW_LOW = ("W4", (0, PLATE_T, SCREW_LOW_Z), "-Y", PLATE_T)
+SCREW_TOP = ("W4", (0, PLATE_T, SCREW_TOP_Z), "-Y", PLATE_T)
+
 META = dict(
-    material="PLA",
+    material="PETG",        # permanent load
     quality="standard",
     standing=False,
-    loads=[dict(at=(0, 20, 50), grams=500)],  # broom weight at handle grip
-    force=[],
-    print_orientation="auto",
-    supports="on",  # tapered grip slot creates internal overhang; supports needed for function
+    loads=[dict(at=(0, SEAT_END, SEAT_Z), grams=1500, root=((ARM_X, PLATE_T + 1, SEAT_Z - ARM_ROOT_H / 2), (0, 1, 0)))],
+    print_orientation=(90, 0, 0),   # back of the plate on the bed
+    supports="off",
     brim="auto",
+    probes=[
+        *screw_probes(*SCREW_LOW, what="lower screw"),
+        *screw_probes(*SCREW_TOP, what="upper screw"),
+        *[dict(kind="solid", a=(s * ARM_X, 0.5, SEAT_Z - 6), b=(s * ARM_X, END - 1, SEAT_Z - 6), d=5.0,
+               what="arm joined to the plate") for s in (-1, 1)],
+        *[dict(kind="solid", a=(s * ARM_X, END - 2, SEAT_Z - 4), b=(s * ARM_X, END - 2, SEAT_Z + TIP_RISE - 1.5), d=2.0,
+               what="raised tip") for s in (-1, 1)],
+        dict(kind="free", a=(0, PLATE_T + 16, -30), b=(0, PLATE_T + 16, PLATE_H + 30), d=29.0, what="handle hanging in the fork"),
+        dict(kind="free", a=(0, PLATE_T + 16, SEAT_Z - 10), b=(0, END + 40, SEAT_Z - 10), d=29.0, what="handle going in from the front"),
+    ],
 )
-
-# Wall mount
-BACK_W = 55.0              # backplate width
-BACK_H = 85.0              # backplate height (vertical)
-BACK_T = 3.0               # backplate thickness (enough for M4 countersink + floor)
-SCREW_SPACING = 32.0       # MEASURED: M4 vertical spacing
-SCREW_SIZE = "M4"          # MEASURED: common wall mount screw
-
-# Grip geometry  
-HANDLE_D = 25.0            # MEASURED: target handle diameter (common size)
-ENTRY_W = 32.0             # entry slot width (top opening)
-GRIP_W = 24.0              # grip slot width at bottom (taper creates friction)
-GRIP_H = 50.0              # grip cavity height (vertical)
-GRIP_DEPTH = 40.0          # forward projection from wall
-WALL_T = 3.0               # grip sidewall thickness
 
 
 def build() -> Part:
-    # Backplate
-    backplate = Box(BACK_W, BACK_T, BACK_H, align=ON_BED)
-    backplate = chamfer(backplate.edges().group_by(Axis.Z)[0], 0.4)
-    
-    # Countersunk M4 screw holes
-    hole_z_top = BACK_H / 2 - 15.0
-    hole_z_bot = hole_z_top - SCREW_SPACING
-    for hole_z in [hole_z_top, hole_z_bot]:
-        backplate -= Pos(0, 0, hole_z) * Rot(90, 0, 0) * bolt_hole(SCREW_SIZE, BACK_T + 2, head="csk")
-    
-    # Grip body position (centered vertically on backplate)
-    grip_z_base = (BACK_H - GRIP_H) / 2
-    
-    # Main grip body (solid block to carve grip slot from)
-    grip_body = Pos(0, GRIP_DEPTH / 2 + BACK_T / 2, grip_z_base + GRIP_H / 2) * Box(
-        BACK_W, GRIP_DEPTH, GRIP_H, align=(Align.CENTER, Align.CENTER, Align.CENTER)
-    )
-    grip_body = chamfer(grip_body.edges().filter_by(Axis.Z).sort_by(Axis.Z)[0], 0.4)
-    
-    # Tapered grip slot (wide at top, narrow at bottom)
-    # Create as a lofted slot from top to bottom
-    slot_top_z = grip_z_base + GRIP_H - 2  # leave 2mm rim at top
-    slot_bot_z = grip_z_base + 5           # leave 5mm floor at bottom
-    slot_h = slot_top_z - slot_bot_z
-    
-    # Top profile (wide)
-    top_profile = Plane.XY.offset(slot_top_z) * RectangleRounded(ENTRY_W, GRIP_DEPTH - 6, 2)
-    # Bottom profile (narrow) 
-    bot_profile = Plane.XY.offset(slot_bot_z) * RectangleRounded(GRIP_W, GRIP_DEPTH - 6, 1.5)
-    
-    slot_cutter = loft([bot_profile, top_profile])
-    grip_body = grip_body - Pos(0, GRIP_DEPTH / 2 + BACK_T / 2, 0) * slot_cutter
-    
-    # 45-degree chamfer on top edges (printable without supports)
-    top_edges = grip_body.edges().group_by(Axis.Z)[-1]
-    # Only chamfer the front top edges (not the back against the wall)
-    front_top_edges = [e for e in top_edges if e.center().Y > BACK_T + 2]
-    if front_top_edges:
-        grip_body = chamfer(front_top_edges, 2.0)
-    
-    # Union everything into a single part
-    part = backplate + grip_body
-    
+    plate = Pos(0, PLATE_T / 2, 0) * Box(PLATE_W, PLATE_T, PLATE_H, align=ON_BED)
+    plate = fillet(plate.edges().filter_by(Axis.Y), PLATE_R)
+    plate = chamfer(plate.faces().sort_by(Axis.Y)[0].edges(), 0.4)
+
+    side = Polygon(
+        (PLATE_T - 1, SEAT_Z - ARM_ROOT_H), (END, SEAT_Z - ARM_TIP_H), (END, SEAT_Z + TIP_RISE),
+        (END - TIP_FLAT, SEAT_Z + TIP_RISE), (SEAT_END, SEAT_Z), (PLATE_T - 1, SEAT_Z), align=None)
+    arm = extrude(Plane.YZ * side, ARM_W / 2, both=True)
+    arm = chamfer(arm.edges().filter_by(lambda e: abs(e.tangent_at(0.5).X) < 0.01 and e.center().Y > PLATE_T), EDGE)
+
+    part = plate + Pos(-ARM_X, 0, 0) * arm + Pos(ARM_X, 0, 0) * arm
+    for screw in (SCREW_LOW, SCREW_TOP):
+        part -= wall_screw(*screw)
     return part
