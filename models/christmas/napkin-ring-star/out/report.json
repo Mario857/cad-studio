@@ -1,6 +1,12 @@
 {
  "model": "napkin-ring-star",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec"
+ ],
+ "audit_version": 2,
+ "source": "b4739bc58e6b21c4",
  "checks": [
   {
    "name": "build",
@@ -16,6 +22,8 @@
     "watertight": true,
     "winding_ok": true,
     "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
     "volume_cm3": 9.87,
     "triangles": 2400,
     "bbox_mm": [
@@ -23,6 +31,14 @@
      51.0,
      25.0
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -35,6 +51,21 @@
     "area_pct_below_fail": 0.0,
     "area_pct_below_warn": 0.0
    }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "probe",
+   "status": "SKIP",
+   "summary": "no META probes declared",
+   "facts": {}
   },
   {
    "name": "use",
@@ -61,21 +92,40 @@
    }
   },
   {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "nobody said what this part carries: declare META force/loads with root=, or write a `Loads:` line in the docstring (\"Loads: none\" is an answer)",
+   "facts": {}
+  },
+  {
    "name": "slice",
    "status": "OK",
-   "summary": "1h56m, 39.3 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
+   "summary": "2h19m, 47.1 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 6941,
-    "grams": 39.3,
+    "seconds": 8350,
+    "grams": 47.1,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "objects": 6,
+    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~47 g, 139 min, ~EUR 1.04; first print risk: HIGH; offer a test piece of the critical feature first",
+   "facts": {
+    "grams": 47.1,
+    "minutes": 139,
+    "price": 1.04,
+    "risk": "HIGH"
    }
   }
  ],
  "files": {
-  "stl": "models/napkin-ring-star/out/napkin-ring-star.stl",
-  "step": "models/napkin-ring-star/out/napkin-ring-star.step",
-  "print": "models/napkin-ring-star/out/napkin-ring-star.3mf",
-  "preview": "models/napkin-ring-star/out/preview.png"
+  "stl": "models/christmas/napkin-ring-star/out/napkin-ring-star.stl",
+  "step": "models/christmas/napkin-ring-star/out/napkin-ring-star.step",
+  "print": "models/christmas/napkin-ring-star/out/napkin-ring-star.3mf",
+  "preview": "models/christmas/napkin-ring-star/out/preview.png"
  }
 }

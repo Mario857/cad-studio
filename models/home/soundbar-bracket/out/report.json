@@ -1,6 +1,13 @@
 {
  "model": "soundbar-bracket",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec",
+  "probe"
+ ],
+ "audit_version": 2,
+ "source": "59de385034187bca",
  "checks": [
   {
    "name": "build",
@@ -16,6 +23,8 @@
     "watertight": true,
     "winding_ok": true,
     "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
     "volume_cm3": 80.83,
     "triangles": 1426,
     "bbox_mm": [
@@ -23,6 +32,14 @@
      103.0,
      110.0
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -34,6 +51,23 @@
     "median_mm": 7.27,
     "area_pct_below_fail": 0.0,
     "area_pct_below_warn": 0.0
+   }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Assumptions + Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "probe",
+   "status": "WARN",
+   "summary": "has screw/pin holes but no META probes: nothing proves they are open; add one `hole` (insert: `blind`, keyhole: `slot`) probe per screw",
+   "facts": {
+    "missing": true
    }
   },
   {
@@ -61,21 +95,49 @@
    }
   },
   {
+   "name": "strength",
+   "status": "OK",
+   "summary": "~10.4 MPa peak vs 38 MPa XY (along layers), safety factor ~3.6 near [-0.0, 1.6, 1.5] [rough beam estimate, solid section]",
+   "facts": {
+    "stress_mpa": 10.43,
+    "allowed_mpa": 38.0,
+    "safety_factor": 3.64,
+    "at_xyz": [
+     -0.0,
+     1.6,
+     1.5
+    ]
+   }
+  },
+  {
    "name": "slice",
    "status": "OK",
-   "summary": "1h22m, 48.4 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
+   "summary": "2h43m, 96.8 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 4913,
-    "grams": 48.4,
+    "seconds": 9803,
+    "grams": 96.8,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "objects": 2,
+    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~97 g, 163 min, ~EUR 2.13; first print risk: HIGH; offer a test piece of the critical feature first",
+   "facts": {
+    "grams": 96.8,
+    "minutes": 163,
+    "price": 2.13,
+    "risk": "HIGH"
    }
   }
  ],
  "files": {
-  "stl": "models/soundbar-bracket/out/soundbar-bracket.stl",
-  "step": "models/soundbar-bracket/out/soundbar-bracket.step",
-  "print": "models/soundbar-bracket/out/soundbar-bracket.3mf",
-  "preview": "models/soundbar-bracket/out/preview.png"
+  "stl": "models/home/soundbar-bracket/out/soundbar-bracket.stl",
+  "step": "models/home/soundbar-bracket/out/soundbar-bracket.step",
+  "print": "models/home/soundbar-bracket/out/soundbar-bracket.3mf",
+  "preview": "models/home/soundbar-bracket/out/preview.png"
  }
 }

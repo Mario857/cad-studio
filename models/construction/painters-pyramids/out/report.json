@@ -1,6 +1,12 @@
 {
  "model": "painters-pyramids",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "probe"
+ ],
+ "audit_version": 2,
+ "source": "e85d30ee900b09ad",
  "checks": [
   {
    "name": "build",
@@ -49,23 +55,32 @@
   {
    "name": "spec",
    "status": "OK",
-   "summary": "all dims MEASURED, assumptions+risks stated",
+   "summary": "no UNVERIFIED dims, assumptions+risks stated",
    "facts": {
-    "unverified": 0
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "probe",
+   "status": "WARN",
+   "summary": "has screw/pin holes but no META probes: nothing proves they are open; add one `hole` (insert: `blind`, keyhole: `slot`) probe per screw",
+   "facts": {
+    "missing": true
    }
   },
   {
    "name": "use",
    "status": "OK",
-   "summary": "tips at 31.6 deg toward -Y incl. 3000 g load (COM margin 19.6 mm)",
+   "summary": "tips at 31.7 deg toward -Y incl. 3000 g load (COM margin 19.6 mm)",
    "facts": {
-    "part_g": 21.9,
+    "part_g": 26.3,
     "com_mm": [
      0.0,
      -0.0,
      31.8
     ],
-    "tip_deg": 31.6,
+    "tip_deg": 31.7,
     "margin_mm": 19.6,
     "weak_side": "-Y"
    }
@@ -106,23 +121,25 @@
   {
    "name": "slice",
    "status": "OK",
-   "summary": "56m, 21.9 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "summary": "1h04m, 26.3 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
    "facts": {
-    "seconds": 3349,
-    "grams": 21.9,
+    "seconds": 3843,
+    "grams": 26.3,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+    "objects": 6,
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C",
+    "printer": "h2c"
    }
   },
   {
    "name": "cost",
-   "status": "OK",
-   "summary": "cost: ~22 g, 56 min, ~EUR 0.48; first print risk: MEDIUM",
+   "status": "WARN",
+   "summary": "cost: ~26 g, 64 min, ~EUR 0.58; first print risk: HIGH; offer a test piece of the critical feature first",
    "facts": {
-    "grams": 21.9,
-    "minutes": 56,
-    "price": 0.48,
-    "risk": "MEDIUM"
+    "grams": 26.3,
+    "minutes": 64,
+    "price": 0.58,
+    "risk": "HIGH"
    }
   }
  ],

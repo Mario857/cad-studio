@@ -1,6 +1,12 @@
 {
  "model": "gutter-light-clips",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec"
+ ],
+ "audit_version": 2,
+ "source": "58fcb4407116896c",
  "checks": [
   {
    "name": "build",
@@ -10,12 +16,14 @@
   },
   {
    "name": "mesh",
-   "status": "WARN",
-   "summary": "2.91 cm3, bbox 63x10x30 mm, 2 body, 1060 tris \u2014 2 separate bodies (intended?)",
+   "status": "OK",
+   "summary": "2.91 cm3, bbox 63x10x30 mm, 2 body, 1060 tris",
    "facts": {
     "watertight": true,
     "winding_ok": true,
     "bodies": 2,
+    "declared": 2,
+    "cavities": 0,
     "volume_cm3": 2.91,
     "triangles": 1060,
     "bbox_mm": [
@@ -23,6 +31,14 @@
      10.0,
      30.0
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -40,6 +56,27 @@
      16.4
     ]
    }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "2 parts print separately, all > 0.2 mm apart",
+   "facts": {}
+  },
+  {
+   "name": "probe",
+   "status": "SKIP",
+   "summary": "no META probes declared",
+   "facts": {}
   },
   {
    "name": "use",
@@ -66,21 +103,40 @@
    }
   },
   {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "nobody said what this part carries: declare META force/loads with root=, or write a `Loads:` line in the docstring (\"Loads: none\" is an answer)",
+   "facts": {}
+  },
+  {
    "name": "slice",
    "status": "OK",
-   "summary": "1h20m, 25.1 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
+   "summary": "1h28m, 27.9 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 4790,
-    "grams": 25.1,
+    "seconds": 5309,
+    "grams": 27.9,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "objects": 10,
+    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~28 g, 88 min, ~EUR 0.61; first print risk: HIGH; offer a test piece of the critical feature first",
+   "facts": {
+    "grams": 27.9,
+    "minutes": 88,
+    "price": 0.61,
+    "risk": "HIGH"
    }
   }
  ],
  "files": {
-  "stl": "models/gutter-light-clips/out/gutter-light-clips.stl",
-  "step": "models/gutter-light-clips/out/gutter-light-clips.step",
-  "print": "models/gutter-light-clips/out/gutter-light-clips.3mf",
-  "preview": "models/gutter-light-clips/out/preview.png"
+  "stl": "models/christmas/gutter-light-clips/out/gutter-light-clips.stl",
+  "step": "models/christmas/gutter-light-clips/out/gutter-light-clips.step",
+  "print": "models/christmas/gutter-light-clips/out/gutter-light-clips.3mf",
+  "preview": "models/christmas/gutter-light-clips/out/preview.png"
  }
 }

@@ -1,6 +1,12 @@
 {
  "model": "price-tag-holder",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec"
+ ],
+ "audit_version": 2,
+ "source": "97499e0de2038ec2",
  "checks": [
   {
    "name": "build",
@@ -16,6 +22,8 @@
     "watertight": true,
     "winding_ok": true,
     "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
     "volume_cm3": 15.84,
     "triangles": 108,
     "bbox_mm": [
@@ -23,6 +31,14 @@
      29.8,
      44.0
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -35,6 +51,21 @@
     "area_pct_below_fail": 0.0,
     "area_pct_below_warn": 0.0
    }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "probe",
+   "status": "SKIP",
+   "summary": "no META probes declared",
+   "facts": {}
   },
   {
    "name": "use",
@@ -61,21 +92,40 @@
    }
   },
   {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "nobody said what this part carries: declare META force/loads with root=, or write a `Loads:` line in the docstring (\"Loads: none\" is an answer)",
+   "facts": {}
+  },
+  {
    "name": "slice",
    "status": "OK",
-   "summary": "11h50m, 126.1 g (0.12mm High Quality @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
+   "summary": "13h08m, 140.1 g (0.12mm High Quality @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 42575,
-    "grams": 126.1,
+    "seconds": 47287,
+    "grams": 140.1,
     "warnings": [],
-    "preset": "0.12mm High Quality @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "objects": 10,
+    "preset": "0.12mm High Quality @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~140 g, 788 min, ~EUR 3.08; first print risk: HIGH; offer a test piece of the critical feature first",
+   "facts": {
+    "grams": 140.1,
+    "minutes": 788,
+    "price": 3.08,
+    "risk": "HIGH"
    }
   }
  ],
  "files": {
-  "stl": "models/price-tag-holder/out/price-tag-holder.stl",
-  "step": "models/price-tag-holder/out/price-tag-holder.step",
-  "print": "models/price-tag-holder/out/price-tag-holder.3mf",
-  "preview": "models/price-tag-holder/out/preview.png"
+  "stl": "models/office/price-tag-holder/out/price-tag-holder.stl",
+  "step": "models/office/price-tag-holder/out/price-tag-holder.step",
+  "print": "models/office/price-tag-holder/out/price-tag-holder.3mf",
+  "preview": "models/office/price-tag-holder/out/preview.png"
  }
 }

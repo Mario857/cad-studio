@@ -1,6 +1,12 @@
 {
  "model": "curtain-hook-peg",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec"
+ ],
+ "audit_version": 2,
+ "source": "a843d167fee368eb",
  "checks": [
   {
    "name": "build",
@@ -16,6 +22,8 @@
     "watertight": true,
     "winding_ok": true,
     "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
     "volume_cm3": 5.83,
     "triangles": 980,
     "bbox_mm": [
@@ -23,6 +31,14 @@
      20.0,
      30.1
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -40,6 +56,21 @@
      -21.4
     ]
    }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Assumptions + Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "probe",
+   "status": "SKIP",
+   "summary": "no META probes declared",
+   "facts": {}
   },
   {
    "name": "use",
@@ -66,14 +97,33 @@
    }
   },
   {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "nobody said what this part carries: declare META force/loads with root=, or write a `Loads:` line in the docstring (\"Loads: none\" is an answer)",
+   "facts": {}
+  },
+  {
    "name": "slice",
    "status": "OK",
-   "summary": "24m, 4.6 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
+   "summary": "32m, 9.1 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 1469,
-    "grams": 4.6,
+    "seconds": 1935,
+    "grams": 9.1,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "objects": 2,
+    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~9 g, 32 min, ~EUR 0.20; first print risk: MEDIUM",
+   "facts": {
+    "grams": 9.1,
+    "minutes": 32,
+    "price": 0.2,
+    "risk": "MEDIUM"
    }
   }
  ],

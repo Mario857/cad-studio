@@ -123,11 +123,12 @@
   {
    "name": "slice",
    "status": "OK",
-   "summary": "25m, 6.0 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
+   "summary": "34m, 11.9 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 1519,
-    "grams": 6.0,
+    "seconds": 2048,
+    "grams": 11.9,
     "warnings": [],
+    "objects": 2,
     "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
     "printer": "h2c"
    }
@@ -135,11 +136,11 @@
   {
    "name": "cost",
    "status": "OK",
-   "summary": "cost: ~6 g, 25 min, ~EUR 0.13; first print risk: MEDIUM",
+   "summary": "cost: ~12 g, 34 min, ~EUR 0.26; first print risk: MEDIUM",
    "facts": {
-    "grams": 6.0,
-    "minutes": 25,
-    "price": 0.13,
+    "grams": 11.9,
+    "minutes": 34,
+    "price": 0.26,
     "risk": "MEDIUM"
    }
   }

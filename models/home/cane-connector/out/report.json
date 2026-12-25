@@ -1,6 +1,12 @@
 {
  "model": "cane-connector",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec"
+ ],
+ "audit_version": 2,
+ "source": "abda2ee77a536e6f",
  "checks": [
   {
    "name": "build",
@@ -10,12 +16,14 @@
   },
   {
    "name": "mesh",
-   "status": "WARN",
-   "summary": "176.32 cm3, bbox 269.6x194x70.7 mm, 6 body, 24896 tris \u2014 6 separate bodies (intended?)",
+   "status": "OK",
+   "summary": "176.32 cm3, bbox 269.6x194x70.7 mm, 6 body, 24896 tris",
    "facts": {
     "watertight": true,
     "winding_ok": true,
     "bodies": 6,
+    "declared": 6,
+    "cavities": 0,
     "volume_cm3": 176.32,
     "triangles": 24896,
     "bbox_mm": [
@@ -23,6 +31,14 @@
      194.0,
      70.7
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -42,6 +58,27 @@
    }
   },
   {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "6 parts print separately, all > 0.2 mm apart",
+   "facts": {}
+  },
+  {
+   "name": "probe",
+   "status": "SKIP",
+   "summary": "no META probes declared",
+   "facts": {}
+  },
+  {
    "name": "use",
    "status": "SKIP",
    "summary": "not free-standing (META standing=False)",
@@ -59,28 +96,47 @@
   {
    "name": "support",
    "status": "WARN",
-   "summary": "supports off, brim off; 1.4 cm2 needs support but supports=off",
+   "summary": "supports off, brim off; 1.4 cm2 needs support but supports=off; 12 region(s) start in mid-air with supports off, first at bed (208, -9, 40)",
    "facts": {
     "supports": false,
     "brim": false
    }
   },
   {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "nobody said what this part carries: declare META force/loads with root=, or write a `Loads:` line in the docstring (\"Loads: none\" is an answer)",
+   "facts": {}
+  },
+  {
    "name": "slice",
    "status": "OK",
-   "summary": "6h14m, 148.2 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
+   "summary": "12h27m, 296.5 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 22423,
-    "grams": 148.2,
+    "seconds": 44829,
+    "grams": 296.5,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "objects": 2,
+    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~296 g, 747 min, ~EUR 6.52; first print risk: HIGH; offer a test piece of the critical feature first",
+   "facts": {
+    "grams": 296.5,
+    "minutes": 747,
+    "price": 6.52,
+    "risk": "HIGH"
    }
   }
  ],
  "files": {
-  "stl": "models/cane-connector/out/cane-connector.stl",
-  "step": "models/cane-connector/out/cane-connector.step",
-  "print": "models/cane-connector/out/cane-connector.3mf",
-  "preview": "models/cane-connector/out/preview.png"
+  "stl": "models/home/cane-connector/out/cane-connector.stl",
+  "step": "models/home/cane-connector/out/cane-connector.step",
+  "print": "models/home/cane-connector/out/cane-connector.3mf",
+  "preview": "models/home/cane-connector/out/preview.png"
  }
 }

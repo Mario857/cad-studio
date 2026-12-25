@@ -1,6 +1,13 @@
 {
  "model": "band-clamp-corners",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec",
+  "strength"
+ ],
+ "audit_version": 2,
+ "source": "6ba1dcb939d06c2f",
  "checks": [
   {
    "name": "build",
@@ -48,18 +55,25 @@
   },
   {
    "name": "spec",
-   "status": "OK",
-   "summary": "all dims MEASURED, assumptions+risks stated",
+   "status": "WARN",
+   "summary": "5 dim(s) tagged MEASURED but described as chosen/typical (e.g. 'channel width 27, depth 3.0    MEASURED (free design choice,'): retag DESIGN if nothing mates with it, else UNVERIFIED",
    "facts": {
-    "unverified": 0
+    "unverified": 0,
+    "mistagged": 5
    }
+  },
+  {
+   "name": "probe",
+   "status": "SKIP",
+   "summary": "no META probes declared",
+   "facts": {}
   },
   {
    "name": "use",
    "status": "OK",
    "summary": "tips at 36.3 deg toward +X (COM margin 12.9 mm)",
    "facts": {
-    "part_g": 31.6,
+    "part_g": 42.0,
     "com_mm": [
      0.2,
      0.2,
@@ -91,7 +105,7 @@
   {
    "name": "strength",
    "status": "WARN",
-   "summary": "~29.0 MPa peak vs 45 MPa XY (along layers), safety factor ~1.6 near [9.3, 9.3, 8.7] [rough beam estimate, solid section] \u2014 below target 3",
+   "summary": "~29.0 MPa peak vs 45 MPa XY (along layers), safety factor ~1.6 near [9.3, 9.3, 8.7] [rough beam estimate, solid section] \u2014 a guess at where it breaks: declare root= on the load, or justify by hand calculation",
    "facts": {
     "stress_mpa": 28.99,
     "allowed_mpa": 45.0,
@@ -106,23 +120,25 @@
   {
    "name": "slice",
    "status": "OK",
-   "summary": "53m, 31.6 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "summary": "1h05m, 42.0 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
    "facts": {
-    "seconds": 3158,
-    "grams": 31.6,
+    "seconds": 3890,
+    "grams": 42.0,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+    "objects": 4,
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C",
+    "printer": "h2c"
    }
   },
   {
    "name": "cost",
-   "status": "OK",
-   "summary": "cost: ~32 g, 53 min, ~EUR 0.70; first print risk: MEDIUM",
+   "status": "WARN",
+   "summary": "cost: ~42 g, 65 min, ~EUR 0.92; first print risk: HIGH; offer a test piece of the critical feature first",
    "facts": {
-    "grams": 31.6,
-    "minutes": 53,
-    "price": 0.7,
-    "risk": "MEDIUM"
+    "grams": 42.0,
+    "minutes": 65,
+    "price": 0.92,
+    "risk": "HIGH"
    }
   }
  ],

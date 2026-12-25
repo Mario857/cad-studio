@@ -1,6 +1,12 @@
 {
  "model": "closet-shelf-divider",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec"
+ ],
+ "audit_version": 2,
+ "source": "7d83dfc1c7708013",
  "checks": [
   {
    "name": "build",
@@ -16,6 +22,8 @@
     "watertight": true,
     "winding_ok": true,
     "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
     "volume_cm3": 140.47,
     "triangles": 228,
     "bbox_mm": [
@@ -23,6 +31,14 @@
      134.0,
      222.3
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -35,6 +51,21 @@
     "area_pct_below_fail": 0.0,
     "area_pct_below_warn": 0.0
    }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "probe",
+   "status": "SKIP",
+   "summary": "no META probes declared",
+   "facts": {}
   },
   {
    "name": "use",
@@ -61,21 +92,40 @@
    }
   },
   {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "nobody said what this part carries: declare META force/loads with root=, or write a `Loads:` line in the docstring (\"Loads: none\" is an answer)",
+   "facts": {}
+  },
+  {
    "name": "slice",
    "status": "OK",
-   "summary": "2h16m, 76.3 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
+   "summary": "4h18m, 152.6 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 8184,
-    "grams": 76.3,
+    "seconds": 15495,
+    "grams": 152.6,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "objects": 2,
+    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~153 g, 258 min, ~EUR 3.36; first print risk: HIGH; offer a test piece of the critical feature first",
+   "facts": {
+    "grams": 152.6,
+    "minutes": 258,
+    "price": 3.36,
+    "risk": "HIGH"
    }
   }
  ],
  "files": {
-  "stl": "models/closet-shelf-divider/out/closet-shelf-divider.stl",
-  "step": "models/closet-shelf-divider/out/closet-shelf-divider.step",
-  "print": "models/closet-shelf-divider/out/closet-shelf-divider.3mf",
-  "preview": "models/closet-shelf-divider/out/preview.png"
+  "stl": "models/home/closet-shelf-divider/out/closet-shelf-divider.stl",
+  "step": "models/home/closet-shelf-divider/out/closet-shelf-divider.step",
+  "print": "models/home/closet-shelf-divider/out/closet-shelf-divider.3mf",
+  "preview": "models/home/closet-shelf-divider/out/preview.png"
  }
 }

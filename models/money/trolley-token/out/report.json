@@ -1,6 +1,12 @@
 {
  "model": "trolley-token",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec"
+ ],
+ "audit_version": 2,
+ "source": "7d2c80fbe00fb857",
  "checks": [
   {
    "name": "build",
@@ -16,6 +22,8 @@
     "watertight": true,
     "winding_ok": true,
     "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
     "volume_cm3": 0.95,
     "triangles": 2456,
     "bbox_mm": [
@@ -23,6 +31,14 @@
      23.2,
      2.3
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -40,6 +56,21 @@
      2.1
     ]
    }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "probe",
+   "status": "SKIP",
+   "summary": "no META probes declared",
+   "facts": {}
   },
   {
    "name": "use",
@@ -66,21 +97,40 @@
    }
   },
   {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "nobody said what this part carries: declare META force/loads with root=, or write a `Loads:` line in the docstring (\"Loads: none\" is an answer)",
+   "facts": {}
+  },
+  {
    "name": "slice",
    "status": "OK",
-   "summary": "14m, 3.0 g (0.12mm High Quality @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
+   "summary": "18m, 4.0 g (0.12mm High Quality @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 819,
-    "grams": 3.0,
+    "seconds": 1080,
+    "grams": 4.0,
     "warnings": [],
-    "preset": "0.12mm High Quality @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "objects": 4,
+    "preset": "0.12mm High Quality @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~4 g, 18 min, ~EUR 0.09; first print risk: MEDIUM",
+   "facts": {
+    "grams": 4.0,
+    "minutes": 18,
+    "price": 0.09,
+    "risk": "MEDIUM"
    }
   }
  ],
  "files": {
-  "stl": "models/trolley-token/out/trolley-token.stl",
-  "step": "models/trolley-token/out/trolley-token.step",
-  "print": "models/trolley-token/out/trolley-token.3mf",
-  "preview": "models/trolley-token/out/preview.png"
+  "stl": "models/money/trolley-token/out/trolley-token.stl",
+  "step": "models/money/trolley-token/out/trolley-token.step",
+  "print": "models/money/trolley-token/out/trolley-token.3mf",
+  "preview": "models/money/trolley-token/out/preview.png"
  }
 }

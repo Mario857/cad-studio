@@ -1,6 +1,14 @@
 {
  "model": "bed-slat-holder",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec",
+  "probe",
+  "strength"
+ ],
+ "audit_version": 2,
+ "source": "4660b57a0a7a9425",
  "checks": [
   {
    "name": "build",
@@ -16,6 +24,8 @@
     "watertight": true,
     "winding_ok": true,
     "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
     "volume_cm3": 23.79,
     "triangles": 2212,
     "bbox_mm": [
@@ -23,6 +33,14 @@
      41.0,
      14.0
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -34,6 +52,23 @@
     "median_mm": 6.55,
     "area_pct_below_fail": 0.0,
     "area_pct_below_warn": 0.0
+   }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "probe",
+   "status": "WARN",
+   "summary": "has screw/pin holes but no META probes: nothing proves they are open; add one `hole` (insert: `blind`, keyhole: `slot`) probe per screw",
+   "facts": {
+    "missing": true
    }
   },
   {
@@ -61,21 +96,49 @@
    }
   },
   {
+   "name": "strength",
+   "status": "WARN",
+   "summary": "~16.3 MPa peak vs 38 MPa XY (along layers), safety factor ~2.3 near [0.0, 6.7, 3.6] [rough beam estimate, solid section] \u2014 a guess at where it breaks: declare root= on the load, or justify by hand calculation",
+   "facts": {
+    "stress_mpa": 16.28,
+    "allowed_mpa": 38.0,
+    "safety_factor": 2.33,
+    "at_xyz": [
+     0.0,
+     6.7,
+     3.6
+    ]
+   }
+  },
+  {
    "name": "slice",
    "status": "OK",
-   "summary": "1h42m, 55.7 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
+   "summary": "2h15m, 74.3 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 6093,
-    "grams": 55.7,
+    "seconds": 8103,
+    "grams": 74.3,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "objects": 4,
+    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~74 g, 135 min, ~EUR 1.63; first print risk: HIGH; offer a test piece of the critical feature first",
+   "facts": {
+    "grams": 74.3,
+    "minutes": 135,
+    "price": 1.63,
+    "risk": "HIGH"
    }
   }
  ],
  "files": {
-  "stl": "models/bed-slat-holder/out/bed-slat-holder.stl",
-  "step": "models/bed-slat-holder/out/bed-slat-holder.step",
-  "print": "models/bed-slat-holder/out/bed-slat-holder.3mf",
-  "preview": "models/bed-slat-holder/out/preview.png"
+  "stl": "models/home/bed-slat-holder/out/bed-slat-holder.stl",
+  "step": "models/home/bed-slat-holder/out/bed-slat-holder.step",
+  "print": "models/home/bed-slat-holder/out/bed-slat-holder.3mf",
+  "preview": "models/home/bed-slat-holder/out/preview.png"
  }
 }

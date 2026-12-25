@@ -1,6 +1,12 @@
 {
  "model": "gear-clip",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec"
+ ],
+ "audit_version": 2,
+ "source": "adc06ab63d41c1a2",
  "checks": [
   {
    "name": "build",
@@ -16,6 +22,8 @@
     "watertight": true,
     "winding_ok": true,
     "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
     "volume_cm3": 4.98,
     "triangles": 1074,
     "bbox_mm": [
@@ -23,6 +31,14 @@
      60.0,
      7.0
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -35,6 +51,21 @@
     "area_pct_below_fail": 0.0,
     "area_pct_below_warn": 0.0
    }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "probe",
+   "status": "SKIP",
+   "summary": "no META probes declared",
+   "facts": {}
   },
   {
    "name": "use",
@@ -61,21 +92,40 @@
    }
   },
   {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "nobody said what this part carries: declare META force/loads with root=, or write a `Loads:` line in the docstring (\"Loads: none\" is an answer)",
+   "facts": {}
+  },
+  {
    "name": "slice",
    "status": "OK",
-   "summary": "26m, 13.0 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
+   "summary": "35m, 17.3 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 1569,
-    "grams": 13.0,
+    "seconds": 2084,
+    "grams": 17.3,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "objects": 4,
+    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~17 g, 35 min, ~EUR 0.38; first print risk: MEDIUM",
+   "facts": {
+    "grams": 17.3,
+    "minutes": 35,
+    "price": 0.38,
+    "risk": "MEDIUM"
    }
   }
  ],
  "files": {
-  "stl": "models/gear-clip/out/gear-clip.stl",
-  "step": "models/gear-clip/out/gear-clip.step",
-  "print": "models/gear-clip/out/gear-clip.3mf",
-  "preview": "models/gear-clip/out/preview.png"
+  "stl": "models/outdoor/gear-clip/out/gear-clip.stl",
+  "step": "models/outdoor/gear-clip/out/gear-clip.step",
+  "print": "models/outdoor/gear-clip/out/gear-clip.3mf",
+  "preview": "models/outdoor/gear-clip/out/preview.png"
  }
 }

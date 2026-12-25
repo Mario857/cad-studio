@@ -1,6 +1,12 @@
 {
  "model": "drip-line-stake",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec"
+ ],
+ "audit_version": 2,
+ "source": "a22ea5c170399b8d",
  "checks": [
   {
    "name": "build",
@@ -10,12 +16,14 @@
   },
   {
    "name": "mesh",
-   "status": "WARN",
-   "summary": "14.24 cm3, bbox 66x8x148.7 mm, 2 body, 2556 tris \u2014 2 separate bodies (intended?)",
+   "status": "OK",
+   "summary": "14.24 cm3, bbox 66x8x148.7 mm, 2 body, 2556 tris",
    "facts": {
     "watertight": true,
     "winding_ok": true,
     "bodies": 2,
+    "declared": 2,
+    "cavities": 0,
     "volume_cm3": 14.24,
     "triangles": 2556,
     "bbox_mm": [
@@ -23,6 +31,14 @@
      8.0,
      148.7
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -40,6 +56,27 @@
      129.9
     ]
    }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "2 parts print separately, all > 0.2 mm apart",
+   "facts": {}
+  },
+  {
+   "name": "probe",
+   "status": "SKIP",
+   "summary": "no META probes declared",
+   "facts": {}
   },
   {
    "name": "use",
@@ -66,21 +103,40 @@
    }
   },
   {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "nobody said what this part carries: declare META force/loads with root=, or write a `Loads:` line in the docstring (\"Loads: none\" is an answer)",
+   "facts": {}
+  },
+  {
    "name": "slice",
    "status": "OK",
-   "summary": "4h06m, 107.1 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
+   "summary": "4h31m, 119.0 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 14732,
-    "grams": 107.1,
+    "seconds": 16246,
+    "grams": 119.0,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "objects": 10,
+    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~119 g, 271 min, ~EUR 2.62; first print risk: HIGH; offer a test piece of the critical feature first",
+   "facts": {
+    "grams": 119.0,
+    "minutes": 271,
+    "price": 2.62,
+    "risk": "HIGH"
    }
   }
  ],
  "files": {
-  "stl": "models/drip-line-stake/out/drip-line-stake.stl",
-  "step": "models/drip-line-stake/out/drip-line-stake.step",
-  "print": "models/drip-line-stake/out/drip-line-stake.3mf",
-  "preview": "models/drip-line-stake/out/preview.png"
+  "stl": "models/garden/drip-line-stake/out/drip-line-stake.stl",
+  "step": "models/garden/drip-line-stake/out/drip-line-stake.step",
+  "print": "models/garden/drip-line-stake/out/drip-line-stake.3mf",
+  "preview": "models/garden/drip-line-stake/out/preview.png"
  }
 }

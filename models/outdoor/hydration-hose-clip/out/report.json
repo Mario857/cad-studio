@@ -1,6 +1,12 @@
 {
  "model": "hydration-hose-clip",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec"
+ ],
+ "audit_version": 2,
+ "source": "d412f2ec8775b565",
  "checks": [
   {
    "name": "build",
@@ -16,6 +22,8 @@
     "watertight": true,
     "winding_ok": true,
     "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
     "volume_cm3": 4.7,
     "triangles": 1444,
     "bbox_mm": [
@@ -23,6 +31,14 @@
      18.5,
      20.0
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -35,6 +51,21 @@
     "area_pct_below_fail": 0.0,
     "area_pct_below_warn": 0.0
    }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "probe",
+   "status": "SKIP",
+   "summary": "no META probes declared",
+   "facts": {}
   },
   {
    "name": "use",
@@ -61,21 +92,40 @@
    }
   },
   {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "nobody said what this part carries: declare META force/loads with root=, or write a `Loads:` line in the docstring (\"Loads: none\" is an answer)",
+   "facts": {}
+  },
+  {
    "name": "slice",
    "status": "OK",
-   "summary": "24m, 4.5 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
+   "summary": "30m, 8.8 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 1438,
-    "grams": 4.5,
+    "seconds": 1780,
+    "grams": 8.8,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "objects": 2,
+    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~9 g, 30 min, ~EUR 0.19; first print risk: MEDIUM",
+   "facts": {
+    "grams": 8.8,
+    "minutes": 30,
+    "price": 0.19,
+    "risk": "MEDIUM"
    }
   }
  ],
  "files": {
-  "stl": "models/hydration-hose-clip/out/hydration-hose-clip.stl",
-  "step": "models/hydration-hose-clip/out/hydration-hose-clip.step",
-  "print": "models/hydration-hose-clip/out/hydration-hose-clip.3mf",
-  "preview": "models/hydration-hose-clip/out/preview.png"
+  "stl": "models/outdoor/hydration-hose-clip/out/hydration-hose-clip.stl",
+  "step": "models/outdoor/hydration-hose-clip/out/hydration-hose-clip.step",
+  "print": "models/outdoor/hydration-hose-clip/out/hydration-hose-clip.3mf",
+  "preview": "models/outdoor/hydration-hose-clip/out/preview.png"
  }
 }

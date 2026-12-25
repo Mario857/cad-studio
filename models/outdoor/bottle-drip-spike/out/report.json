@@ -1,6 +1,13 @@
 {
  "model": "bottle-drip-spike",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec",
+  "probe"
+ ],
+ "audit_version": 2,
+ "source": "81480c8aa5c7580d",
  "checks": [
   {
    "name": "build",
@@ -10,12 +17,14 @@
   },
   {
    "name": "mesh",
-   "status": "WARN",
-   "summary": "32.12 cm3, bbox 91.2x34.4x151.4 mm, 5 body, 13718 tris \u2014 5 separate bodies (intended?)",
+   "status": "OK",
+   "summary": "32.12 cm3, bbox 91.2x34.4x151.4 mm, 5 body, 13718 tris",
    "facts": {
     "watertight": true,
     "winding_ok": true,
     "bodies": 5,
+    "declared": 5,
+    "cavities": 0,
     "volume_cm3": 32.12,
     "triangles": 13718,
     "bbox_mm": [
@@ -23,6 +32,14 @@
      34.4,
      151.4
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -39,6 +56,29 @@
      -4.3,
      150.3
     ]
+   }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "5 parts print separately, all > 0.2 mm apart",
+   "facts": {}
+  },
+  {
+   "name": "probe",
+   "status": "WARN",
+   "summary": "has screw/pin holes but no META probes: nothing proves they are open; add one `hole` (insert: `blind`, keyhole: `slot`) probe per screw",
+   "facts": {
+    "missing": true
    }
   },
   {
@@ -66,21 +106,40 @@
    }
   },
   {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "nobody said what this part carries: declare META force/loads with root=, or write a `Loads:` line in the docstring (\"Loads: none\" is an answer)",
+   "facts": {}
+  },
+  {
    "name": "slice",
    "status": "OK",
-   "summary": "3h34m, 47.7 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
+   "summary": "4h16m, 63.6 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 12849,
-    "grams": 47.7,
+    "seconds": 15380,
+    "grams": 63.6,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "objects": 4,
+    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~64 g, 256 min, ~EUR 1.40; first print risk: HIGH; offer a test piece of the critical feature first",
+   "facts": {
+    "grams": 63.6,
+    "minutes": 256,
+    "price": 1.4,
+    "risk": "HIGH"
    }
   }
  ],
  "files": {
-  "stl": "models/bottle-drip-spike/out/bottle-drip-spike.stl",
-  "step": "models/bottle-drip-spike/out/bottle-drip-spike.step",
-  "print": "models/bottle-drip-spike/out/bottle-drip-spike.3mf",
-  "preview": "models/bottle-drip-spike/out/preview.png"
+  "stl": "models/outdoor/bottle-drip-spike/out/bottle-drip-spike.stl",
+  "step": "models/outdoor/bottle-drip-spike/out/bottle-drip-spike.step",
+  "print": "models/outdoor/bottle-drip-spike/out/bottle-drip-spike.3mf",
+  "preview": "models/outdoor/bottle-drip-spike/out/preview.png"
  }
 }

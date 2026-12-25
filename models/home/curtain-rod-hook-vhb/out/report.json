@@ -1,6 +1,12 @@
 {
  "model": "curtain-rod-hook-vhb",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec"
+ ],
+ "audit_version": 2,
+ "source": "315cb7b18ebc7e18",
  "checks": [
   {
    "name": "build",
@@ -16,6 +22,8 @@
     "watertight": true,
     "winding_ok": true,
     "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
     "volume_cm3": 6.1,
     "triangles": 330,
     "bbox_mm": [
@@ -23,6 +31,14 @@
      29.9,
      50.0
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -35,6 +51,21 @@
     "area_pct_below_fail": 0.0,
     "area_pct_below_warn": 0.0
    }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "probe",
+   "status": "SKIP",
+   "summary": "no META probes declared",
+   "facts": {}
   },
   {
    "name": "use",
@@ -61,14 +92,33 @@
    }
   },
   {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "nobody said what this part carries: declare META force/loads with root=, or write a `Loads:` line in the docstring (\"Loads: none\" is an answer)",
+   "facts": {}
+  },
+  {
    "name": "slice",
    "status": "OK",
-   "summary": "23m, 3.8 g (0.20mm Standard @BBL H2C + Bambu ASA @BBL H2C)",
+   "summary": "27m, 7.6 g (0.20mm Standard @BBL H2C + Bambu ASA @BBL H2C)",
    "facts": {
-    "seconds": 1375,
-    "grams": 3.8,
+    "seconds": 1625,
+    "grams": 7.6,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + Bambu ASA @BBL H2C"
+    "objects": 2,
+    "preset": "0.20mm Standard @BBL H2C + Bambu ASA @BBL H2C",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~8 g, 27 min, ~EUR 0.21; first print risk: MEDIUM",
+   "facts": {
+    "grams": 7.6,
+    "minutes": 27,
+    "price": 0.21,
+    "risk": "MEDIUM"
    }
   }
  ],

@@ -15,8 +15,8 @@ ready to print: no — spec (audit v2)
 | orient | OK | fixed rot (0, 0, 0): support 0.8 cm2, overhang 0.9 cm2, contact 5.7 cm2, h 20 mm |
 | support | WARN | supports off, brim off; 0.8 cm2 needs support but supports=off |
 | strength | OK | ~0.2 MPa peak vs 38 MPa XY (along layers), safety factor ~168.2 near [4.2, 2.9, 10.0] [beam at declared root, solid section] |
-| slice | OK | 25m, 6.0 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle) |
-| cost | OK | cost: ~6 g, 25 min, ~EUR 0.13; first print risk: MEDIUM |
+| slice | OK | 34m, 11.9 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle) |
+| cost | OK | cost: ~12 g, 34 min, ~EUR 0.26; first print risk: MEDIUM |
 
 ## Files
 

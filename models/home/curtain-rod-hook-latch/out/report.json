@@ -1,6 +1,13 @@
 {
  "model": "curtain-rod-hook-latch",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec",
+  "probe"
+ ],
+ "audit_version": 2,
+ "source": "b6666ecfca124906",
  "checks": [
   {
    "name": "build",
@@ -10,12 +17,14 @@
   },
   {
    "name": "mesh",
-   "status": "WARN",
-   "summary": "5.01 cm3, bbox 14x53.5x39 mm, 2 body, 3510 tris \u2014 2 separate bodies (intended?)",
+   "status": "OK",
+   "summary": "5.01 cm3, bbox 14x53.5x39 mm, 2 body, 3510 tris",
    "facts": {
     "watertight": true,
     "winding_ok": true,
     "bodies": 2,
+    "declared": 2,
+    "cavities": 0,
     "volume_cm3": 5.01,
     "triangles": 3510,
     "bbox_mm": [
@@ -23,6 +32,14 @@
      53.5,
      39.0
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -39,6 +56,29 @@
      49.1,
      15.4
     ]
+   }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "2 parts print separately, all > 0.2 mm apart",
+   "facts": {}
+  },
+  {
+   "name": "probe",
+   "status": "WARN",
+   "summary": "has screw/pin holes but no META probes: nothing proves they are open; add one `hole` (insert: `blind`, keyhole: `slot`) probe per screw",
+   "facts": {
+    "missing": true
    }
   },
   {
@@ -66,14 +106,33 @@
    }
   },
   {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "nobody said what this part carries: declare META force/loads with root=, or write a `Loads:` line in the docstring (\"Loads: none\" is an answer)",
+   "facts": {}
+  },
+  {
    "name": "slice",
    "status": "OK",
-   "summary": "19m, 4.6 g (0.20mm Standard @BBL H2C + Bambu ASA @BBL H2C)",
+   "summary": "27m, 9.2 g (0.20mm Standard @BBL H2C + Bambu ASA @BBL H2C)",
    "facts": {
-    "seconds": 1135,
-    "grams": 4.6,
+    "seconds": 1632,
+    "grams": 9.2,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + Bambu ASA @BBL H2C"
+    "objects": 2,
+    "preset": "0.20mm Standard @BBL H2C + Bambu ASA @BBL H2C",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~9 g, 27 min, ~EUR 0.26; first print risk: MEDIUM",
+   "facts": {
+    "grams": 9.2,
+    "minutes": 27,
+    "price": 0.26,
+    "risk": "MEDIUM"
    }
   }
  ],

@@ -1,6 +1,14 @@
 {
  "model": "wine-bottle-wall-rack",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec",
+  "probe",
+  "strength"
+ ],
+ "audit_version": 2,
+ "source": "9c16587fb0610f0e",
  "checks": [
   {
    "name": "build",
@@ -16,6 +24,8 @@
     "watertight": true,
     "winding_ok": true,
     "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
     "volume_cm3": 96.37,
     "triangles": 3904,
     "bbox_mm": [
@@ -23,6 +33,14 @@
      105.0,
      270.0
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -34,6 +52,23 @@
     "median_mm": 6.39,
     "area_pct_below_fail": 0.0,
     "area_pct_below_warn": 0.0
+   }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "probe",
+   "status": "WARN",
+   "summary": "has screw/pin holes but no META probes: nothing proves they are open; add one `hole` (insert: `blind`, keyhole: `slot`) probe per screw",
+   "facts": {
+    "missing": true
    }
   },
   {
@@ -61,21 +96,49 @@
    }
   },
   {
+   "name": "strength",
+   "status": "WARN",
+   "summary": "~24.8 MPa peak vs 38 MPa XY (along layers), safety factor ~1.5 near [-34.5, 1.0, 1.7] [rough beam estimate, solid section] \u2014 a guess at where it breaks: declare root= on the load, or justify by hand calculation",
+   "facts": {
+    "stress_mpa": 24.76,
+    "allowed_mpa": 38.0,
+    "safety_factor": 1.53,
+    "at_xyz": [
+     -34.5,
+     1.0,
+     1.7
+    ]
+   }
+  },
+  {
    "name": "slice",
    "status": "OK",
-   "summary": "2h18m, 76.2 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
+   "summary": "4h35m, 152.4 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 8287,
-    "grams": 76.2,
+    "seconds": 16496,
+    "grams": 152.4,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "objects": 2,
+    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~152 g, 275 min, ~EUR 3.35; first print risk: HIGH; offer a test piece of the critical feature first",
+   "facts": {
+    "grams": 152.4,
+    "minutes": 275,
+    "price": 3.35,
+    "risk": "HIGH"
    }
   }
  ],
  "files": {
-  "stl": "models/wine-bottle-wall-rack/out/wine-bottle-wall-rack.stl",
-  "step": "models/wine-bottle-wall-rack/out/wine-bottle-wall-rack.step",
-  "print": "models/wine-bottle-wall-rack/out/wine-bottle-wall-rack.3mf",
-  "preview": "models/wine-bottle-wall-rack/out/preview.png"
+  "stl": "models/kitchen/wine-bottle-wall-rack/out/wine-bottle-wall-rack.stl",
+  "step": "models/kitchen/wine-bottle-wall-rack/out/wine-bottle-wall-rack.step",
+  "print": "models/kitchen/wine-bottle-wall-rack/out/wine-bottle-wall-rack.3mf",
+  "preview": "models/kitchen/wine-bottle-wall-rack/out/preview.png"
  }
 }

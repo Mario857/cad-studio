@@ -1,6 +1,12 @@
 {
  "model": "plant-label-stakes",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec"
+ ],
+ "audit_version": 2,
+ "source": "e8575c9ec043a39d",
  "checks": [
   {
    "name": "build",
@@ -48,11 +54,18 @@
   },
   {
    "name": "spec",
-   "status": "OK",
-   "summary": "all dims MEASURED, assumptions+risks stated",
+   "status": "WARN",
+   "summary": "7 dim(s) tagged MEASURED but described as chosen/typical (e.g. 'plate (writing area) 60 x 22            MEASURED (design cho'): retag DESIGN if nothing mates with it, else UNVERIFIED",
    "facts": {
-    "unverified": 0
+    "unverified": 0,
+    "mistagged": 7
    }
+  },
+  {
+   "name": "probe",
+   "status": "SKIP",
+   "summary": "no META probes declared",
+   "facts": {}
   },
   {
    "name": "use",
@@ -81,11 +94,11 @@
   {
    "name": "strength",
    "status": "OK",
-   "summary": "~6.0 MPa peak vs 45 MPa XY (along layers), safety factor ~7.6 near [-0.0, -0.9, 2.1] [rough beam estimate, solid section]",
+   "summary": "~5.9 MPa peak vs 45 MPa XY (along layers), safety factor ~7.6 near [-0.0, -0.9, 2.1] [rough beam estimate, solid section]",
    "facts": {
-    "stress_mpa": 5.95,
+    "stress_mpa": 5.94,
     "allowed_mpa": 45.0,
-    "safety_factor": 7.56,
+    "safety_factor": 7.57,
     "at_xyz": [
      -0.0,
      -0.9,
@@ -96,22 +109,24 @@
   {
    "name": "slice",
    "status": "OK",
-   "summary": "39m, 23.6 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "summary": "47m, 28.3 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
    "facts": {
-    "seconds": 2333,
-    "grams": 23.6,
+    "seconds": 2807,
+    "grams": 28.3,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+    "objects": 6,
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C",
+    "printer": "h2c"
    }
   },
   {
    "name": "cost",
    "status": "OK",
-   "summary": "cost: ~24 g, 39 min, ~EUR 0.52; first print risk: MEDIUM",
+   "summary": "cost: ~28 g, 47 min, ~EUR 0.62; first print risk: MEDIUM",
    "facts": {
-    "grams": 23.6,
-    "minutes": 39,
-    "price": 0.52,
+    "grams": 28.3,
+    "minutes": 47,
+    "price": 0.62,
     "risk": "MEDIUM"
    }
   }

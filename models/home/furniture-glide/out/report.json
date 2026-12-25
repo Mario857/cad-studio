@@ -1,6 +1,12 @@
 {
  "model": "furniture-glide",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec"
+ ],
+ "audit_version": 2,
+ "source": "4eca0f7c02e8c613",
  "checks": [
   {
    "name": "build",
@@ -16,6 +22,8 @@
     "watertight": true,
     "winding_ok": true,
     "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
     "volume_cm3": 5.45,
     "triangles": 4868,
     "bbox_mm": [
@@ -23,6 +31,14 @@
      35.0,
      16.0
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -35,6 +51,21 @@
     "area_pct_below_fail": 0.0,
     "area_pct_below_warn": 0.0
    }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "probe",
+   "status": "SKIP",
+   "summary": "no META probes declared",
+   "facts": {}
   },
   {
    "name": "use",
@@ -61,21 +92,40 @@
    }
   },
   {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "nobody said what this part carries: declare META force/loads with root=, or write a `Loads:` line in the docstring (\"Loads: none\" is an answer)",
+   "facts": {}
+  },
+  {
    "name": "slice",
    "status": "OK",
-   "summary": "35m, 14.1 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
+   "summary": "44m, 18.7 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 2072,
-    "grams": 14.1,
+    "seconds": 2628,
+    "grams": 18.7,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "objects": 4,
+    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~19 g, 44 min, ~EUR 0.41; first print risk: MEDIUM",
+   "facts": {
+    "grams": 18.7,
+    "minutes": 44,
+    "price": 0.41,
+    "risk": "MEDIUM"
    }
   }
  ],
  "files": {
-  "stl": "models/furniture-glide/out/furniture-glide.stl",
-  "step": "models/furniture-glide/out/furniture-glide.step",
-  "print": "models/furniture-glide/out/furniture-glide.3mf",
-  "preview": "models/furniture-glide/out/preview.png"
+  "stl": "models/home/furniture-glide/out/furniture-glide.stl",
+  "step": "models/home/furniture-glide/out/furniture-glide.step",
+  "print": "models/home/furniture-glide/out/furniture-glide.3mf",
+  "preview": "models/home/furniture-glide/out/preview.png"
  }
 }

@@ -1,6 +1,12 @@
 {
  "model": "ornament-hooks",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec"
+ ],
+ "audit_version": 2,
+ "source": "311d391acee0e281",
  "checks": [
   {
    "name": "build",
@@ -16,6 +22,8 @@
     "watertight": true,
     "winding_ok": true,
     "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
     "volume_cm3": 0.29,
     "triangles": 2668,
     "bbox_mm": [
@@ -23,6 +31,14 @@
      2.0,
      40.0
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -35,6 +51,21 @@
     "area_pct_below_fail": 0.0,
     "area_pct_below_warn": 0.0
    }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "probe",
+   "status": "SKIP",
+   "summary": "no META probes declared",
+   "facts": {}
   },
   {
    "name": "use",
@@ -61,21 +92,40 @@
    }
   },
   {
+   "name": "strength",
+   "status": "SKIP",
+   "summary": "nobody said what this part carries: declare META force/loads with root=, or write a `Loads:` line in the docstring (\"Loads: none\" is an answer)",
+   "facts": {}
+  },
+  {
    "name": "slice",
    "status": "OK",
-   "summary": "25m, 7.8 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
+   "summary": "27m, 8.2 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 1526,
-    "grams": 7.8,
+    "seconds": 1597,
+    "grams": 8.2,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "objects": 20,
+    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "OK",
+   "summary": "cost: ~8 g, 27 min, ~EUR 0.18; first print risk: MEDIUM",
+   "facts": {
+    "grams": 8.2,
+    "minutes": 27,
+    "price": 0.18,
+    "risk": "MEDIUM"
    }
   }
  ],
  "files": {
-  "stl": "models/ornament-hooks/out/ornament-hooks.stl",
-  "step": "models/ornament-hooks/out/ornament-hooks.step",
-  "print": "models/ornament-hooks/out/ornament-hooks.3mf",
-  "preview": "models/ornament-hooks/out/preview.png"
+  "stl": "models/christmas/ornament-hooks/out/ornament-hooks.stl",
+  "step": "models/christmas/ornament-hooks/out/ornament-hooks.step",
+  "print": "models/christmas/ornament-hooks/out/ornament-hooks.3mf",
+  "preview": "models/christmas/ornament-hooks/out/preview.png"
  }
 }
