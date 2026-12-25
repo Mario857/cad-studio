@@ -14,16 +14,19 @@ STATUSES = ("draft", "proto", "validated")
 PRINTLOG = "PRINTLOG.md"
 
 
-def log_ok(directory: Path) -> bool:
-    """True when the last PRINTLOG.md entry is an `ok` (`- <date> ok <note>`, or a bare line ending in ok)."""
+LOG_ENTRY = re.compile(r"^- (\d{4}-\d{2}-\d{2}) (ok|fail|tweak)\b", re.M | re.I)
+
+
+def last_print(directory: Path) -> tuple[str, str] | None:
+    """(date, result) of the last `- <date> <result>` entry in PRINTLOG.md; free text around entries never counts."""
     log = directory / PRINTLOG
-    if not log.exists():
-        return False
-    lines = [l.strip().lower().rstrip(".!") for l in log.read_text().splitlines() if l.strip()]
-    entry = re.match(r"- \d{4}-\d{2}-\d{2} (ok|fail|tweak)\b", lines[-1]) if lines else None
-    if entry:
-        return entry.group(1) == "ok"
-    return bool(lines) and (lines[-1] == "ok" or lines[-1].endswith(" ok") or lines[-1].endswith(": ok"))
+    entries = LOG_ENTRY.findall(log.read_text()) if log.exists() else []
+    return (entries[-1][0], entries[-1][1].lower()) if entries else None
+
+
+def log_ok(directory: Path) -> bool:
+    entry = last_print(directory)
+    return entry is not None and entry[1] == "ok"
 
 
 def declared_status(directory: Path) -> str | None:
@@ -56,10 +59,10 @@ def _git_date(directory: Path, filename: str) -> date | None:
 
 
 def _log_date(directory: Path) -> date | None:
-    dates = re.findall(r"\d{4}-\d{2}-\d{2}", (directory / PRINTLOG).read_text())
-    if dates:
+    entry = last_print(directory)
+    if entry:
         try:
-            return date.fromisoformat(dates[-1])
+            return date.fromisoformat(entry[0])
         except ValueError:
             pass
     return _git_date(directory, PRINTLOG)
@@ -92,7 +95,7 @@ def early_cost_check(name: str, meta: dict, estimated_grams: float) -> Check:
     facts = {"estimated_grams": round(estimated_grams)}
     if estimated_grams >= limit and not validated:
         return Check("cost", "WARN", f"~{estimated_grams:.0f} g estimated, first print risk: HIGH (>= {limit:g} g, never "
-                     "printed): offer a test piece of the critical feature first", facts)
+                     "printed); not ready: print a test piece of the critical feature first", facts)
     return Check("cost", "OK", f"~{estimated_grams:.0f} g estimated (time and exact mass after slicing)", facts)
 
 
@@ -113,5 +116,5 @@ def cost_check(name: str, meta: dict, checks: list[Check], sliced: Check) -> Che
     summary = f"cost: ~{grams:.0f} g, {minutes} min, ~{cfg.get('currency', 'EUR')} {euros:.2f}; first print risk: {risk}"
     facts = {"grams": grams, "minutes": minutes, "price": round(euros, 2), "risk": risk}
     if risk == "HIGH":
-        return Check("cost", "WARN", summary + "; print a small prototype coupon of the critical features first", facts)
+        return Check("cost", "WARN", summary + "; not ready: print a test piece of the critical feature first", facts)
     return Check("cost", "OK", summary, facts)
