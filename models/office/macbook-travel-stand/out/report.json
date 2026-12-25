@@ -1,0 +1,152 @@
+{
+ "model": "macbook-travel-stand",
+ "verdict": "PASS",
+ "ready": true,
+ "open": [],
+ "audit_version": 3,
+ "source": "f94b006b806439d9",
+ "checks": [
+  {
+   "name": "build",
+   "status": "OK",
+   "summary": "B-rep valid",
+   "facts": {}
+  },
+  {
+   "name": "mesh",
+   "status": "OK",
+   "summary": "244.28 cm3, bbox 244.2x182x60 mm, 8 body, 16700 tris",
+   "facts": {
+    "watertight": true,
+    "winding_ok": true,
+    "bodies": 8,
+    "declared": 8,
+    "cavities": 0,
+    "volume_cm3": 244.28,
+    "triangles": 16700,
+    "bbox_mm": [
+     244.2,
+     182.0,
+     60.0
+    ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
+   "name": "walls",
+   "status": "OK",
+   "summary": "thinnest ~2.40 mm (p2), median 10.0 mm",
+   "facts": {
+    "p2_mm": 2.4,
+    "median_mm": 10.0,
+    "area_pct_below_fail": 0.0,
+    "area_pct_below_warn": 0.0,
+    "thin_example_xyz": [
+     49.2,
+     3.5,
+     3.6
+    ]
+   }
+  },
+  {
+   "name": "spec",
+   "status": "OK",
+   "summary": "no UNVERIFIED dims, assumptions+risks stated",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "8 parts print separately, all > 0.2 mm apart",
+   "facts": {}
+  },
+  {
+   "name": "probe",
+   "status": "OK",
+   "summary": "16 passed: rail 1 pivot, rail 1 lock 1, rail 1 lock 2, rail 1 lock 3, rail 1 lip root, rail 1 laptop seat, ...",
+   "facts": {
+    "probes": 16,
+    "failed": 0
+   }
+  },
+  {
+   "name": "use",
+   "status": "SKIP",
+   "summary": "not free-standing (META standing=False)",
+   "facts": {}
+  },
+  {
+   "name": "orient",
+   "status": "OK",
+   "summary": "fixed rot (0, 0, 0): support 3.1 cm2, overhang 6.7 cm2, contact 143.9 cm2, h 60 mm",
+   "facts": {
+    "chosen": "fixed rot (0, 0, 0)",
+    "score": 0.0
+   }
+  },
+  {
+   "name": "support",
+   "status": "WARN",
+   "summary": "supports ON (tree), brim on for 3.1 cm2 \u2014 redesign (chamfers <=45 deg, teardrops) to avoid",
+   "facts": {
+    "supports": true,
+    "brim": true
+   }
+  },
+  {
+   "name": "strength",
+   "status": "OK",
+   "summary": "~0.9 MPa peak vs 45 MPa XY (along layers), safety factor ~47.9 near [-113.1, 36.0, 5.0] [beam at declared root, solid section]",
+   "facts": {
+    "stress_mpa": 0.94,
+    "allowed_mpa": 45.0,
+    "safety_factor": 47.86,
+    "at_xyz": [
+     -113.1,
+     36.0,
+     5.0
+    ]
+   }
+  },
+  {
+   "name": "slice",
+   "status": "OK",
+   "summary": "2h46m, 106.2 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "facts": {
+    "seconds": 9967,
+    "grams": 106.2,
+    "warnings": [],
+    "objects": 0,
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~106 g, 166 min, ~EUR 2.34; first print risk: HIGH; offer a test piece of the critical feature first",
+   "facts": {
+    "grams": 106.2,
+    "minutes": 166,
+    "price": 2.34,
+    "risk": "HIGH"
+   }
+  }
+ ],
+ "files": {
+  "stl": "models/office/macbook-travel-stand/out/macbook-travel-stand.stl",
+  "step": "models/office/macbook-travel-stand/out/macbook-travel-stand.step",
+  "print": "models/office/macbook-travel-stand/out/macbook-travel-stand.3mf",
+  "preview": "models/office/macbook-travel-stand/out/preview.png"
+ }
+}
