@@ -122,7 +122,7 @@ def build():
     turret = Pos(xt, 0, 0) * (turret + bead)
     body = body + turret
     body = body - Pos(xt, 0, zc + 2) * Cylinder(SEAT_ID / 2, z_top - zc, align=ON_BED)
-    body = body - Pos(xt, 0, zc) * Cylinder(SEAT_ID / 2 - 2, 3, align=ON_BED)
+    body = body - Pos(xt, 0, zc) * Cylinder(SEAT_ID / 2 - 2, 3, align=ON_BED)  # cut: optional (inside bore and seat)
 
     # cap (in use: flange on top of the membrane)
     ri = clearance(TURRET_OD, "snug") / 2

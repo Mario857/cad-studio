@@ -260,7 +260,7 @@ def shell():
     # arm joints: bolts from the arm front, nut traps in the stub back (bed face)
     for s in (-1, 1):
         for c in joint_cutters(s * ARM_X, (BOX_H + 18, BOX_H + 52), Y_ARM[1], Y_STUB[0], None):
-            body -= c
+            body -= c  # cut: optional (bolt heads sit in the arm)
         body -= through_y(s * ARM_X, BOX_H + 35, PIN_D + 0.1, Y_STUB[1] - PIN_DEPTH, Y_STUB[1] + 1)
     # elephant-foot chamfer on the print bed face (back, Y=0)
     try:
@@ -356,7 +356,7 @@ def yoke():
     for s, top in ((-1, foot_l), (1, foot_r)):
         z1, z2 = top + 12, top + 12 + 28
         for c in joint_cutters(s * ARM_X, (z1, z2), Y_YOKE[1], Y_ARM[0], None):
-            yk -= c
+            yk -= c  # cut: optional (nuts sit in the arm)
         yk -= through_y(s * ARM_X, (z1 + z2) / 2, PIN_D + 0.1, Y_YOKE[0] - 1, Y_YOKE[0] + PIN_DEPTH)
     return yk, foot_l, foot_r, hi_l, hi_r
 

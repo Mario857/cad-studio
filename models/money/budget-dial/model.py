@@ -97,7 +97,7 @@ def build_base():
             base += Pos(cx + ex, cy + ey, top) * (Rot(0, 0, a - 90) * flat_text(txt))
         base -= Pos(cx, cy, -1) * Cylinder((PIN_D + PIN_FIT) / 2, BASE_T + 2, align=ON_BED)
         base -= Pos(cx, cy, 0) * Cone(CSK_D / 2, (PIN_D + PIN_FIT) / 2 - 0.01, csk_h, align=ON_BED)
-        base -= Pos(cx, cy, -1) * Cylinder(CSK_D / 2, 1, align=ON_BED)
+        base -= Pos(cx, cy, -1) * Cylinder(CSK_D / 2, 1, align=ON_BED)  # cut: optional (below the base)
     base += Pos(0, 0, top) * flat_text("BUDGET")
     return base
 

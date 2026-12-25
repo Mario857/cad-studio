@@ -112,7 +112,7 @@ def _crank() -> Part:
     arm = chamfer(arm.edges().group_by(Axis.Z)[-1], BED_CHAMFER)
     arm = fillet(arm.edges().group_by(Axis.Z)[0], ARM_EDGE_FILLET)
 
-    crank = arm + cup - slot_cut  # keep slot clear
+    crank = arm + cup - slot_cut  # keep slot clear  # cut: optional (already clear)
     crank = crank - Pos(ARM_L, 0, TOP_Z) * Cylinder(PIN_HOLE / 2, ARM_T + 1,
                                                     align=(Align.CENTER, Align.CENTER, Align.MAX))
     return crank

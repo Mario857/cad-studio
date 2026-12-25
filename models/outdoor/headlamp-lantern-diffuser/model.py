@@ -141,7 +141,7 @@ def bail() -> Part:
     inner = Polygon((-ri, z0 - 1), (ri, z0 - 1), (ri, zl), (0, zl + ri), (-ri, zl), align=None)
     b = extrude(Plane.YZ * outer, BAIL_WIDTH / 2, both=True) - extrude(Plane.YZ * inner, BAIL_WIDTH, both=True)
     # keep the sleeve cavity free
-    b -= extrude(rr(SL_IN_L, SL_IN_W, BODY_CORNER_R, Z_LEDGE - 10), Z_SLEEVE_TOP - Z_LEDGE + 10)
+    b -= extrude(rr(SL_IN_L, SL_IN_W, BODY_CORNER_R, Z_LEDGE - 10), Z_SLEEVE_TOP - Z_LEDGE + 10)  # cut: optional (bail is wider than the sleeve)
     return b
 
 

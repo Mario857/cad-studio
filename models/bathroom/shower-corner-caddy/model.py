@@ -147,7 +147,7 @@ def build() -> Part:
     inner = loft([Plane.XY * offset(ol, -(LIP_T + LIP_H)),
                   Plane.XY.offset(LIP_H) * offset(ol, -LIP_T)])
     flat = Pos(0, 0, zb) * outer - inner
-    flat -= extrude(offset(ol, -(LIP_T + LIP_H)), LIP_H + 1)
+    flat -= extrude(offset(ol, -(LIP_T + LIP_H)), LIP_H + 1)  # cut: optional (already empty)
     axis = Axis((0, 0, 0), (1, -1, 0))
     lip = Pos(0, 0, Z_F) * flat.rotate(axis, -SLOPE_DEG)  # far corner down
     lip &= prism(ol, 0, Z_F + LIP_H + 5)
