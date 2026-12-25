@@ -1,6 +1,12 @@
 {
  "model": "router-wall-shelf",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec"
+ ],
+ "audit_version": 2,
+ "source": "4f6ee43db14beae9",
  "checks": [
   {
    "name": "build",
@@ -11,18 +17,18 @@
   {
    "name": "mesh",
    "status": "OK",
-   "summary": "115.27 cm3, bbox 180x153x70 mm, 1 body, 228 tris",
+   "summary": "160.79 cm3, bbox 180x156x70 mm, 1 body, 3304 tris",
    "facts": {
     "watertight": true,
     "winding_ok": true,
     "bodies": 1,
     "declared": 1,
     "cavities": 0,
-    "volume_cm3": 115.27,
-    "triangles": 228,
+    "volume_cm3": 160.79,
+    "triangles": 3304,
     "bbox_mm": [
      180.0,
-     153.0,
+     156.0,
      70.0
     ]
    }
@@ -38,25 +44,30 @@
   {
    "name": "walls",
    "status": "OK",
-   "summary": "thinnest ~0.97 mm (p2), median 3.63 mm",
+   "summary": "thinnest ~3.02 mm (p2), median 5.0 mm",
    "facts": {
-    "p2_mm": 0.97,
-    "median_mm": 3.63,
+    "p2_mm": 3.02,
+    "median_mm": 5.0,
     "area_pct_below_fail": 0.0,
-    "area_pct_below_warn": 0.0,
-    "thin_example_xyz": [
-     -1.5,
-     2.9,
-     45.0
-    ]
+    "area_pct_below_warn": 0.0
    }
   },
   {
    "name": "spec",
-   "status": "OK",
-   "summary": "all dims MEASURED, assumptions+risks stated",
+   "status": "WARN",
+   "summary": "1 UNVERIFIED dim(s): print a fit gauge/coupon first, ask user to confirm",
    "facts": {
-    "unverified": 0
+    "unverified": 1,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "probe",
+   "status": "OK",
+   "summary": "19 passed: left screw, left screw head, left screw driver, right screw, right screw head, right screw driver, ...",
+   "facts": {
+    "probes": 19,
+    "failed": 0
    }
   },
   {
@@ -68,10 +79,10 @@
   {
    "name": "orient",
    "status": "OK",
-   "summary": "as modeled: support 0.3 cm2, overhang 0.3 cm2, contact 227.4 cm2, h 70 mm [next: -Y down 225.6; +X down 274.9]",
+   "summary": "fixed rot (0, 0, 0): support 0.1 cm2, overhang 1.6 cm2, contact 230.6 cm2, h 70 mm",
    "facts": {
-    "chosen": "as modeled",
-    "score": -2.6
+    "chosen": "fixed rot (0, 0, 0)",
+    "score": 0.0
    }
   },
   {
@@ -86,37 +97,38 @@
   {
    "name": "strength",
    "status": "OK",
-   "summary": "~2.0 MPa peak vs 22 MPa Z (across layers), safety factor ~10.8 near [0.0, 151.8, 14.3] [rough beam estimate, solid section]",
+   "summary": "~14.0 MPa peak vs 45 MPa XY (along layers), safety factor ~3.2 near [-0.0, 13.0, 2.0] [beam at declared root, 2 loads together, solid section]",
    "facts": {
-    "stress_mpa": 2.03,
-    "allowed_mpa": 22.0,
-    "safety_factor": 10.84,
+    "stress_mpa": 13.97,
+    "allowed_mpa": 45.0,
+    "safety_factor": 3.22,
     "at_xyz": [
-     0.0,
-     151.8,
-     14.3
+     -0.0,
+     13.0,
+     2.0
     ]
    }
   },
   {
    "name": "slice",
    "status": "OK",
-   "summary": "2h28m, 95.9 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "summary": "2h31m, 104.3 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
    "facts": {
-    "seconds": 8889,
-    "grams": 95.9,
+    "seconds": 9040,
+    "grams": 104.3,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C",
+    "printer": "h2c"
    }
   },
   {
    "name": "cost",
    "status": "WARN",
-   "summary": "cost: ~96 g, 148 min, ~EUR 2.11; first print risk: HIGH; print a small prototype coupon of the critical features first",
+   "summary": "cost: ~104 g, 151 min, ~EUR 2.29; first print risk: HIGH; offer a test piece of the critical feature first",
    "facts": {
-    "grams": 95.9,
-    "minutes": 148,
-    "price": 2.11,
+    "grams": 104.3,
+    "minutes": 151,
+    "price": 2.29,
     "risk": "HIGH"
    }
   }
