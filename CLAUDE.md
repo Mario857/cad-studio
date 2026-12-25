@@ -1,7 +1,7 @@
 # cad-studio
 
 Code-first design of FDM parts for Bambu Lab printers: default **H2C** (0.4 mm nozzle, 300x320x320 mm usable); for another one
-add `--printer p1s|x1c|a1|a1-mini` to `./cad check`. One part = one parametric build123d script,
+add `--printer p1s|p2s|x1c|a1|a1-mini` to `./cad check`. One part = one parametric build123d script,
 `models/<category>/<name>/model.py`. `./cad check <name>` builds, audits, orients and slices it; commands take `<name>` or
 `<category>/<name>`. New part: `design` skill. Change: `tweak` skill.
 
@@ -62,11 +62,11 @@ Many models → `./cad recheck [names|--all|--stale]` (one process, no slicing),
   `assembly=True`: parts are in use positions, overlap FAILs. `mates=[dict(a=0, b=1, clearance=(min, max))]` (part indices).
 - `loads=[dict(at=(x,y,z), grams=g)]`, `force=[dict(at=(x,y,z), newtons=N, dir=(dx,dy,dz))]` → `strength`. Give each
   `root=((x,y,z),(nx,ny,nz))`: a point inside the section that carries it (arm meets plate) + its normal; without it the result is
-  a guess. Needed safety factor: 3, permanent loads 5 (creep). Entries are not added up; notches and infill are ignored.
+  a guess. Needed safety factor: 3, permanent loads 5 (creep). Entries with the same root add up; notches and infill are ignored.
 - `probes=[dict(kind="hole", a=(x,y,z), b=(x,y,z), d=4.0, what="hinge pin")]`: a cylinder from a to b, tested on the exact
   geometry; optional `part=i`. Build a/b from the parameters.
   `hole`: open at both ends, surrounded by material (start and end outside the part). `blind`: open at a, material beyond b
-  (inserts; b 0.1 mm above the floor). `free`: nothing in the way. `solid`: all material.
+  (inserts; b 0.1 mm above the floor). `slot`: like hole, for keyholes and adjustment slots. `free`: nothing in the way. `solid`: all material.
   Ad hoc: `./cad probe <name> "hole:0,-1,20>0,9,20:4"`.
 - `cuts` WARN = a subtraction removed nothing: the cutter misses the part. Fix it; harmless → `# cut: optional` on that line.
 

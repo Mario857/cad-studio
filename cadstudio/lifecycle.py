@@ -95,7 +95,7 @@ def early_cost_check(name: str, meta: dict, estimated_grams: float) -> Check:
     facts = {"estimated_grams": round(estimated_grams)}
     if estimated_grams >= limit and not validated:
         return Check("cost", "WARN", f"~{estimated_grams:.0f} g estimated, first print risk: HIGH (>= {limit:g} g, never "
-                     "printed); not ready: print a test piece of the critical feature first", facts)
+                     "printed); offer a test piece of the critical feature first", facts)
     return Check("cost", "OK", f"~{estimated_grams:.0f} g estimated (time and exact mass after slicing)", facts)
 
 
@@ -116,5 +116,5 @@ def cost_check(name: str, meta: dict, checks: list[Check], sliced: Check) -> Che
     summary = f"cost: ~{grams:.0f} g, {minutes} min, ~{cfg.get('currency', 'EUR')} {euros:.2f}; first print risk: {risk}"
     facts = {"grams": grams, "minutes": minutes, "price": round(euros, 2), "risk": risk}
     if risk == "HIGH":
-        return Check("cost", "WARN", summary + "; not ready: print a test piece of the critical feature first", facts)
+        return Check("cost", "WARN", summary + "; offer a test piece of the critical feature first", facts)
     return Check("cost", "OK", summary, facts)

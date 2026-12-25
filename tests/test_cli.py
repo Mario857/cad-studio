@@ -134,14 +134,6 @@ def test_cuts_are_reported():
     assert (check.name, check.status) == ("cuts", "WARN") and check.summary.endswith("a; b; c (+1 more)")
 
 
-def test_strength_gets_source_only_if_it_wants_it(monkeypatch):
-    from cadstudio import strength
-
-    monkeypatch.setattr(strength, "strength_check", lambda mesh, meta, plan: "old")
-    assert cli.run_strength(None, {}, None, "text") == "old"
-    monkeypatch.setattr(strength, "strength_check", lambda mesh, meta, plan, source="": source)
-    assert cli.run_strength(None, {}, None, "text") == "text"
-
 
 def test_recheck(repo, monkeypatch, capsys):
     good = repo.add("home/good")
@@ -257,3 +249,8 @@ def test_check_changed_summary(git_repo):
     done = git_repo.script("HEAD~1")
     assert done.returncode == 1 and "cad check home/good --no-slice" in done.stdout
     assert "2 model(s) checked against HEAD~1, 1 not ready\n  pet/bad" in done.stdout
+
+
+def test_big_first_print_is_advice_not_a_blocker():
+    report = Report("x", [Check("cost", "WARN", "56 g"), Check("slice", "OK", "")])
+    assert report.readiness().startswith("ready to print: yes") and "test piece" in report.readiness()

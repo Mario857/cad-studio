@@ -9,7 +9,7 @@ from pathlib import Path
 RANK = {"OK": 0, "SKIP": 0, "WARN": 1, "FAIL": 2}
 AUDIT_VERSION = 2  # raise it when checks change enough that old results no longer count (see ./cad recheck)
 # A WARN from one of these means the part may be trash although it prints: PASS, but not ready.
-BLOCKING_WARNS = {"spec", "probe", "cuts", "mesh", "strength", "cost"}
+BLOCKING_WARNS = {"spec", "probe", "cuts", "mesh", "strength"}  # cost only adds advice, a big part can be ready
 NOT_SLICED = "not sliced"
 
 
@@ -47,7 +47,10 @@ class Report:
 
     def readiness(self) -> str:
         items = self.open_items()
-        return "ready to print: " + (f"no — {', '.join(items)}" if items else "yes")
+        if items:
+            return f"ready to print: no — {', '.join(items)}"
+        costly = any(c.name == "cost" and c.status == "WARN" for c in self.checks)
+        return "ready to print: yes" + (", but it is a big first print: offer a test piece" if costly else "")
 
     def counts(self) -> str:
         warns = sum(c.status == "WARN" for c in self.checks)

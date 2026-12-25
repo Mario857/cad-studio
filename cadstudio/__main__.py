@@ -13,6 +13,7 @@ from pathlib import Path
 
 from .config import (MODELS_DIR, REPO, audit_cfg, model_dir, out_dir, settings, slicer_install, slug, use_printer,
                      work_dir)
+from .config import print_file as print_file_name
 from .report import AUDIT_VERSION, NOT_SLICED, Check, Report
 
 TEMPLATE = REPO / "templates" / "model.py"
@@ -99,15 +100,6 @@ def cuts_check(result) -> Check | None:
                  {"cuts": len(notes)})
 
 
-def run_strength(mesh, meta: dict, plan, source: str) -> Check:
-    import inspect
-
-    from .strength import strength_check
-
-    takes_source = "source" in inspect.signature(strength_check).parameters
-    return strength_check(mesh, meta, plan, **({"source": source} if takes_source else {}))
-
-
 def run_check(name: str, do_slice: bool, do_preview: bool, do_sweep: bool = False) -> Report:
     from .build import BuildError, build
     from .gravity import plan_print, use_stability
@@ -117,7 +109,7 @@ def run_check(name: str, do_slice: bool, do_preview: bool, do_sweep: bool = Fals
     report = Report(name)
     script = model_dir(name) / "model.py"
     out = script.parent / "out"
-    print_file = out / f"{slug(name)}.3mf"
+    print_file = out / print_file_name(name)
     if do_slice:  # whatever happens next, an older print file must not pass for this version
         print_file.unlink(missing_ok=True)
     try:
@@ -153,7 +145,9 @@ def run_check(name: str, do_slice: bool, do_preview: bool, do_sweep: bool = Fals
 
     plan, checks = plan_print(mesh, result.meta)
     report.checks += checks
-    report.add(run_strength(mesh, result.meta, plan, source))
+    from .strength import strength_check
+
+    report.add(strength_check(mesh, result.meta, plan, source))
 
     blocked = any(c.status == "FAIL" for c in report.checks)
     if do_slice and plan.chosen.fits and not blocked:
@@ -178,6 +172,10 @@ def run_check(name: str, do_slice: bool, do_preview: bool, do_sweep: bool = Fals
                 report.files["print"] = rel(print_file)
         report.add(Check("slice", "SKIP", reason))
         report.add(early_cost_check(name, result.meta, estimated_grams))
+        from .slicer import enclosure_check
+
+        if (unsuitable := enclosure_check(result.meta["material"])):
+            report.add(unsuitable)
 
     if do_sweep:
         from .sweep import sweep_check
@@ -328,9 +326,6 @@ def cmd_probe(args) -> int:
         probes = [parse(text) for text in args.probes]
         module, _ = load_module(args.name)
         meta = resolve_meta(module)
-        from cadlib.fit import set_material
-
-        set_material(meta["material"])
         shape = module.build()
         parts = list(shape) if isinstance(shape, (list, tuple)) else [shape]
         probes = probes or meta["probes"]
@@ -435,7 +430,7 @@ def cmd_log(args) -> int:
 
 
 def cmd_materials(_args) -> int:
-    from .profiles import PresetError, compatible, flatten, user_index
+    from .profiles import PresetError, compatible, flatten, resolve_material, user_index
 
     cfg = settings()
     machine = cfg["printer"]["machine"]
@@ -450,8 +445,14 @@ def cmd_materials(_args) -> int:
                 names.append(name)
         return "; ".join(names)
 
+    def filament(family: str) -> str:
+        try:
+            return resolve_material(family)[1]
+        except PresetError:
+            return "none for this printer"
+
     print("materials (META material=):")
-    print("  aliases: " + ", ".join(f"{k}={v['filament']}" for k, v in cfg["materials"].items()))
+    print("  aliases: " + ", ".join(f"{k}={filament(k)}" for k in cfg["materials"]))
     print("  user presets: " + usable("filament"))
     print("qualities (META quality=):")
     print("  aliases: " + ", ".join(f"{k}={v}" for k, v in cfg["qualities"].items()))
