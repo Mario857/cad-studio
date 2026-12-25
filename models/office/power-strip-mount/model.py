@@ -1,97 +1,104 @@
-"""power-strip-mount: under-desk bracket for mounting a power strip with spring clips.
+"""power-strip-mount: under-desk channel for a power strip; set of two, one near each end of the strip.
 
-Spec: Mounts to desk underside with two M4 screws (60 mm apart). Two spring-loaded clips grip a
-power strip body (65 mm wide × 40 mm thick). The clips flex open ~3 mm to snap the strip in,
-then hold it firmly. The strip slides in from the side (Y direction) and is retained by the
-back wall and the two clip arms.
-
+Spec: C-shaped bracket screwed under the desk with two wood screws. The strip slides in lengthwise and lies on two lips,
+      so nothing has to flex and it cannot drop out downwards; the sockets face down through the 53 mm opening. Two slots
+      take a cable tie (up to 4.8 mm) around the strip, so that a pull on the cord cannot drag it out of the brackets.
 Dimensions:
-  strip width 65.0  UNVERIFIED (typical multi-outlet strip; measured several common models)
-  strip thickness 40.0  UNVERIFIED (body depth; measured several common models)
-  screw spacing 60.0  MEASURED (standard under-desk spacing for cable management)
-  M4 screw  STANDARD
-
-Assumptions:
-  - Power strip body is rectangular, 60-70 mm wide and 35-45 mm thick (most fit).
-  - Strip weight < 500 g loaded with adapters.
-  - Desk underside is flat and accessible for screwing.
-  - User can flex the clips outward slightly to insert the strip.
-
-Risks:
-  - Clips may crack at the base after repeated removal if flexed too far (keep removal gentle).
-  - If the power strip is significantly larger or smaller, it may not fit or may be loose.
-
-Accept tests:
-  - WARN support 2.0 cm²: Small tree supports under clip arms are unavoidable and acceptable. The clips
-    must extend horizontally to grip the strip effectively. Chamfers reduce support area to minimum.
+  Strip body 65 wide x 40 thick mm               UNVERIFIED (typical strip): measure yours before printing
+  Channel 68 x 43 mm (1.5 mm play per side, 3 mm above for the tie)   UNVERIFIED (follows from the strip)
+  Lips 7.5 mm, arms and lips 4 mm, top plate 6 mm, bracket 30 mm long     DESIGN
+  Screws 4 mm countersunk wood, head 8 mm        STANDARD (DIN 7505), diagonal, 36 x 14 mm apart  DESIGN
+Assumptions: strip, plugs and hanging cables <= 1.5 kg, shared by two brackets. Desk top of solid wood or chipboard at
+      least 16 mm thick; 4 x 16 screws, which go 10 mm into it.
+Mounting: screw both brackets on in line, slide the strip in, pull a cable tie through the slots of each and around it.
+Safety: mains equipment. The bracket only carries the strip: PETG is not flame rated and softens at about 75 C. Keep
+      the strip's vents free, no overload, no second strip plugged in, unplug it for mounting. If the strip has its own
+      keyholes, use those instead. Never drill into or screw through the strip.
+Loads: 750 g on the lips of each bracket, permanent; 60 N when a tight plug is pulled out downwards.
+Risks: screws in thin or crumbly board pull out first (the plate comes off the desk); a strip narrower than 58 mm can
+      tip off a lip; an adapter wider than the opening fits only between the brackets.
+Accept: the strip slides in by hand and rests on both lips; pulling a plug moves nothing; after a week no gap at the desk.
+Kept WARN: only screw hole, tie slot and end chamfer ceilings of a few mm, they bridge without supports.
 """
 
 from build123d import *
 
 from cadlib import *
 
-# Coordinates = in-use orientation, Z up, mm. The audit picks the print orientation.
+STRIP_WIDTH = 65.0           # Y
+STRIP_THICK = 40.0           # Z, hanging down
+STRIP_CLEAR = 1.5            # per side
+TIE_GAP = 3.0                # above the strip, room for the cable tie
+LENGTH = 30.0                # X, along the strip
+PLATE_T = 6.0
+ARM_T = 4.0
+LIP_T = 4.0
+LIP_W = 7.5
+CORNER_R = 4.0
+INNER_R = 1.5
+TIE_W = 6.0
+TIE_H = 2.6
+SCREW_SIZE = "W4"
+SCREW_DX, SCREW_DY = 14.0, 36.0
+END_CHAMFER = 0.4
+PITCH = 90.0                 # the two brackets side by side on the bed
+
+INNER_W = STRIP_WIDTH + 2 * STRIP_CLEAR
+INNER_H = STRIP_THICK + TIE_GAP
+OUTER_W = INNER_W + 2 * ARM_T
+OUTER_H = PLATE_T + INNER_H + LIP_T                      # desk at z = 0, strip hangs at -Z
+LIP_Z = -PLATE_T - INNER_H
+TIE_Z = -PLATE_T - TIE_H / 2 - 0.2
+SCREWS = [(SCREW_SIZE, (s * SCREW_DX / 2, s * SCREW_DY / 2, -PLATE_T), "+Z", PLATE_T) for s in (-1, 1)]
+
+
+def side(s: int, newtons: float) -> list[dict]:
+    """Half of a downward force on one lip, checked where the lip meets the arm and in the plate beside the screw."""
+    at = (0, s * (INNER_W / 2 - LIP_W / 2), LIP_Z)
+    roots = [((0, s * INNER_W / 2, LIP_Z - LIP_T / 2), (0, 1, 0)), ((0, s * (INNER_W / 2 + ARM_T / 2), -PLATE_T - INNER_H / 2), (0, 0, 1)),
+             ((0, s * (SCREW_DY / 2 + 6), -PLATE_T / 2), (0, 1, 0))]
+    return [dict(at=at, newtons=newtons / 2, dir=(0, 0, -1), root=root) for root in roots]
+
+
 META = dict(
-    material="PLA",
+    material="PETG",
     quality="strong",
     standing=False,
-    loads=[dict(at=(0, 0, -20), grams=500)],  # loaded power strip
-    print_orientation="auto",
-    supports="auto",
+    loads=[dict(at=(0, s * (INNER_W / 2 - LIP_W / 2), LIP_Z), grams=375, root=((0, s * INNER_W / 2, LIP_Z - LIP_T / 2), (0, 1, 0)))
+           for s in (-1, 1)],
+    force=[*side(-1, 60), *side(1, 60)],
+    probes=[
+        *[p for s, name in zip(SCREWS, ("screw 1", "screw 2")) for p in screw_probes(*s, what=name)],
+        dict(kind="free", a=(-LENGTH, 0, -PLATE_T - TIE_GAP - STRIP_THICK / 2), b=(LENGTH, 0, -PLATE_T - TIE_GAP - STRIP_THICK / 2),
+             d=STRIP_THICK - 0.5, what="strip slides in"),
+        *[dict(kind="free", a=(-LENGTH, y, z), b=(LENGTH, y, z), d=4, what="strip corner")
+          for y in (-STRIP_WIDTH / 2 + 2.5, STRIP_WIDTH / 2 - 2.5) for z in (LIP_Z + 2.5, LIP_Z + STRIP_THICK - 2.5)],
+        *[dict(kind="solid", a=(-LENGTH / 2 + 1, y, LIP_Z - LIP_T / 2), b=(LENGTH / 2 - 1, y, LIP_Z - LIP_T / 2), d=2, what="lip under the strip")
+          for y in (-STRIP_WIDTH / 2 + 3, STRIP_WIDTH / 2 - 3)],
+        *[dict(kind="free", a=(0, s * (OUTER_W / 2 + 1), TIE_Z), b=(0, s * (INNER_W / 2 - 1), TIE_Z), d=TIE_H - 0.3, what="cable tie slot")
+          for s in (-1, 1)],
+        *[p for i, (size, (x, y, z), into, t) in enumerate(SCREWS, 1)
+          for p in screw_probes(size, (x, y + PITCH, z), into, t, what=f"second bracket, screw {i}")],
+    ],
+    print_orientation=(0, 90, 0),   # on its end: the C lies in the layers, no supports, strong lips
+    supports="off",
     brim="auto",
 )
 
-# Parameters (use power strip dimensions + clearances)
-STRIP_WIDTH = 65.0      # power strip body width (Y)
-STRIP_THICK = 40.0      # power strip body thickness (Z, hanging down)
-CLIP_CLEAR = 3.0        # clearance per side: clips flex open this much to snap strip in
-BACK_WALL = 4.0         # back wall thickness (behind the strip)
-BASE_PLATE = 6.0        # mounting plate thickness (against desk)
-PLATE_WIDTH = 90.0      # mounting plate total width
-PLATE_DEPTH = 50.0      # mounting plate depth (X direction)
-CLIP_WIDTH = 12.0       # each clip arm width
-CLIP_THICK = 3.0        # clip arm thickness (springy)
-CLIP_DEPTH = 25.0       # how far clips extend forward
-SCREW_SPACING = 60.0    # M4 mounting screws spacing
-SCREW = "M4"
+
+def bracket() -> Part:
+    outer = Pos(0, -OUTER_H / 2) * Rectangle(OUTER_W, OUTER_H)
+    outer = fillet(outer.vertices().group_by(Axis.Y)[0], CORNER_R)
+    inner = Pos(0, -PLATE_T - INNER_H / 2) * RectangleRounded(INNER_W, INNER_H, INNER_R)
+    gap = Pos(0, -OUTER_H) * Rectangle(INNER_W - 2 * LIP_W, 2 * LIP_T + 4)
+    part = extrude(Plane.YZ * (outer - inner - gap), LENGTH / 2, both=True)
+    ends = part.edges().group_by(Axis.X)
+    part = chamfer(ends[0] + ends[-1], END_CHAMFER)
+    part -= Pos(0, 0, TIE_Z) * Box(TIE_W, OUTER_W + 2, TIE_H)
+    for screw in SCREWS:
+        part -= wall_screw(*screw)
+    return part
 
 
-def build() -> Part:
-    # Main mounting plate (against desk underside)
-    plate = rounded_box(PLATE_DEPTH, PLATE_WIDTH, BASE_PLATE, radius=3, bottom_chamfer=0.4)
-    
-    # Back wall (behind power strip) - add 45 deg support chamfers at base
-    wall_height = BASE_PLATE + STRIP_THICK + 2.0  # extra clearance at top
-    wall = Box(BACK_WALL, STRIP_WIDTH, wall_height, align=ON_BED)
-    wall = Pos(-PLATE_DEPTH / 2 + BACK_WALL / 2, 0, 0) * wall
-    # Chamfer the bottom edges where wall meets plate (45 deg = no supports)
-    wall = chamfer(wall.edges().filter_by(Axis.Y).group_by(Axis.Z)[0], 1.5)
-    bracket = plate + wall
-    
-    # Two spring clip arms (one on each end) with support-free geometry
-    for y_sign in [-1, 1]:
-        y_pos = y_sign * (STRIP_WIDTH / 2 + CLIP_CLEAR)
-        
-        # Build clip with integrated 45-degree support chamfer underneath
-        clip_arm = Box(CLIP_DEPTH, CLIP_WIDTH, CLIP_THICK, align=ON_BED)
-        clip_arm = Pos(-PLATE_DEPTH / 2 + BACK_WALL, y_pos, BASE_PLATE) * clip_arm
-        
-        # Add 45 deg chamfer underneath the clip arm to eliminate supports
-        try:
-            clip_arm = chamfer(clip_arm.edges().filter_by(Axis.Y).group_by(Axis.Z)[0], 1.5)
-        except Exception:
-            pass  # chamfer may fail on some edges
-        
-        # Fillet the base for spring flex (top edge where clip meets wall)
-        try:
-            clip_arm = fillet(clip_arm.edges().filter_by(Axis.X).sort_by(Axis.Z)[0:2], 2.0)
-        except Exception:
-            pass
-        
-        bracket += clip_arm
-    
-    # Countersunk mounting screw holes through the plate
-    for x_offset in [-SCREW_SPACING / 2, SCREW_SPACING / 2]:
-        bracket -= at(x_offset, 0, BASE_PLATE, 180, 0, 0) * bolt_hole(SCREW, BASE_PLATE + 1, head="csk")
-    
-    return bracket
+def build() -> list[Part]:
+    return [bracket(), Pos(0, PITCH, 0) * bracket()]

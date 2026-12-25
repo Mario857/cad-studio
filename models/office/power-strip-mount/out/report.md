@@ -1,18 +1,22 @@
-# power-strip-mount — PASS (2 warn)
+# power-strip-mount — PASS (3 warn)
+
+ready to print: no — spec (audit v2)
 
 | check | status | result |
 |---|---|---|
 | build | OK | B-rep valid |
-| mesh | OK | 39.45 cm3, bbox 58.5x90x48 mm, 1 body, 1240 tris |
+| mesh | OK | 52.31 cm3, bbox 30x166x53 mm, 2 body, 5528 tris |
 | status | OK | draft |
-| walls | OK | thinnest ~3.00 mm (p2), median 6.0 mm |
+| walls | OK | thinnest ~4.00 mm (p2), median 6.0 mm |
 | spec | WARN | 2 UNVERIFIED dim(s): print a fit gauge/coupon first, ask user to confirm |
+| fit | OK | 2 parts print separately, all > 0.2 mm apart |
+| probe | OK | 21 passed: screw 1, screw 1 head, screw 1 driver, screw 2, screw 2 head, screw 2 driver, ... |
 | use | SKIP | not free-standing (META standing=False) |
-| orient | OK | as modeled: support 2.0 cm2, overhang 2.7 cm2, contact 43.8 cm2, h 48 mm [next: +Y down 32.5; -Y down 32.5] |
-| support | WARN | supports ON (tree), brim off for 2.0 cm2 — redesign (chamfers <=45 deg, teardrops) to avoid |
-| strength | OK | ~0.6 MPa peak vs 25 MPa Z (across layers), safety factor ~39.5 near [-23.0, -0.0, 47.0] [rough beam estimate, solid section] |
-| slice | OK | 48m, 37.5 g (0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C) |
-| cost | OK | cost: ~38 g, 48 min, ~EUR 0.75; first print risk: MEDIUM |
+| orient | OK | fixed rot (0, 90, 0): support 0.8 cm2, overhang 3.0 cm2, contact 14.7 cm2, h 30 mm |
+| support | WARN | supports off, brim off; 0.8 cm2 needs support but supports=off |
+| strength | OK | ~2.4 MPa peak vs 45 MPa XY (along layers), safety factor ~18.6 near [-0.0, 36.0, -27.5] [beam at declared root, solid section] |
+| slice | OK | 1h17m, 55.2 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C) |
+| cost | WARN | cost: ~55 g, 77 min, ~EUR 1.21; first print risk: HIGH; offer a test piece of the critical feature first |
 
 ## Files
 
