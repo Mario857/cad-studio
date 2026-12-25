@@ -17,6 +17,11 @@ Spec
   the shared rx=90 orientation stands them upright. They are not drawn in their assembled positions.
 - 3 separate bodies on purpose (frame, pad, knob), printed together.
 
+Sizes
+- Neck 43-56 mm wide, 20-25 mm deep, strings 3 mm above the fretboard: UNVERIFIED (typical 6-string necks)
+- M5 nut 8 x 4 mm (DIN 934), M5 hex head 8 x 3.5 mm (ISO 4017): STANDARD
+- Frame, gussets, knob, pad diameter: DESIGN
+
 Hardware: 1x M5x40 hex-head bolt (ISO 4017, fully threaded), 1x M5 hex nut (DIN 934),
 self-adhesive felt 3 mm (bar strip about 60x12 mm, pad disc about 17 mm), optional drop of CA glue
 to hold the bolt head in the knob.
@@ -32,6 +37,13 @@ Assumptions
   up. Fully threaded bolt so the nut engages over the whole travel.
 - The edges of the C on the bed side get a 1 mm 45-degree chamfer instead of a fillet (fillets can't
   print on the bed). Only felt touches the strings and neck.
+- Known WARN "needs support 0.5 cm2": the 2.5 mm flat over the nut pocket and the 5 mm roof of the pad's bolt
+  bore; both are short bridges, print without supports.
+Risks: too little pressure buzzes, too much bends notes sharp; the frame creeps open if left clamped for weeks;
+the bolt head spins in the knob when its press fit is loose (glue it).
+Accept: the nut drops into the pocket and does not turn; the bolt runs through by hand; on the guitar every
+string rings clean and stays in tune; no mark on the neck after an hour.
+Loads: 15 kg clamping force on bar and arm, only while playing (not permanent): take it off after use.
 """
 
 from build123d import *
@@ -48,7 +60,7 @@ CLAMP_KG = 15.0
 
 # C-frame
 T = 16.0                  # frame thickness (along strings); vertical when printed
-SPINE = 14.0              # spine thickness (X)
+SPINE = 15.0              # spine thickness (X)
 BAR_H = 14.0              # top bar thickness (Z)
 ARM_H = 12.0              # bottom arm thickness (Z)
 GUSSET = 10.0             # 45-degree gusset leg in both inner corners
@@ -69,10 +81,10 @@ PAD_FELT_RIM = 1.5
 
 # Swivel pad
 PAD_D = 20.0
-PAD_H = 7.0
+PAD_H = 9.5               # keeps 2.2 mm of floor between the bolt tip and the felt
 PAD_CONCAVE_R = 30.0      # matches back-of-neck curvature
 PAD_BORE_D = 4.9          # grips M5 threads, bolt turns inside
-PAD_BORE_DEPTH = 5.0
+PAD_BORE_DEPTH = 4.0
 
 # Hardware fits
 BOLT = "M5"
@@ -96,33 +108,60 @@ Z_TOP = Z_BAR + BAR_H
 BAR_END = NECK_OFFSET + NECK_W_MAX + BAR_OVERHANG
 ARM_END = SCREW_X + ARM_TIP
 
+CLAMP_N = CLAMP_KG * 9.81
+NUT_ROOF = 5.3                # flat top of the nut pocket roof (print up): 2.5 mm bridge, leaves 2.7 mm of wall
+PAD_X, PAD_Z = BAR_END - 10, ARM_H + 12     # print positions of the loose parts
+KNOB_X, KNOB_Z = BAR_END - 5, ARM_H - 24
+
 META = dict(
     material="ABS",
-    quality="Guitar Core ABS+ 0.20mm @BBL H2C",
+    quality="strong",
     standing=False,
-    # clamping reaction: 15 kg on the pad and on the bar
-    loads=[dict(at=(SCREW_X, 0, ARM_H + 2), grams=CLAMP_KG * 1000),
-           dict(at=(SCREW_X, 0, Z_BAR), grams=CLAMP_KG * 1000)],
+    loads=[],
+    # clamping: the strings push the bar up, the nut pushes the arm down; not permanent
+    force=[dict(at=(SCREW_X, 0, Z_BAR), newtons=CLAMP_N, dir=(0, 0, 1), root=((-SPINE / 2, 0, Z_BAR / 2), (0, 0, 1))),
+           dict(at=(SCREW_X, 0, Z_BAR), newtons=CLAMP_N, dir=(0, 0, 1), root=((GUSSET, 0, Z_BAR + BAR_H / 2), (1, 0, 0))),
+           dict(at=(SCREW_X, 0, ARM_H), newtons=CLAMP_N, dir=(0, 0, -1), root=((GUSSET, 0, ARM_H / 2), (1, 0, 0)))],
     print_orientation=(90, 0, 0),   # C flat on its side: bending runs along the layers
     supports="off",
     brim="auto",
+    probes=[
+        dict(kind="hole", part=0, a=(SCREW_X, 0, -1), b=(SCREW_X, 0, ARM_H + 1), d=5.0, what="M5 bolt through the arm"),
+        dict(kind="blind", part=0, a=(SCREW_X, 0, ARM_H + 1), b=(SCREW_X, 0, ARM_H - NUT_DEPTH + 0.1), d=8.0,
+             what="M5 nut pocket (across flats), open to the inside of the C"),
+        # across the corners the pocket must be open too, and narrow enough across the flats to hold the nut
+        *[dict(kind="free", part=0, a=(SCREW_X, s * 4.3, ARM_H + 1), b=(SCREW_X, s * 4.3, ARM_H - NUT_DEPTH + 0.1), d=0.4,
+               what="nut corner") for s in (1, -1)],
+        *[dict(kind="solid", part=0, a=(SCREW_X + s * 4.6, 0, ARM_H - NUT_DEPTH + 0.2), b=(SCREW_X + s * 4.6, 0, ARM_H - 0.5),
+               d=0.5, what="flat that stops the nut turning") for s in (1, -1)],
+        dict(kind="solid", part=0, a=(SCREW_X + 3.4, 0, 1.5), b=(SCREW_X + 3.4, 0, ARM_H - NUT_DEPTH - 0.1), d=1.0,
+             what="floor under the nut"),
+        dict(kind="hole", part=2, a=(KNOB_X, -T / 2 - 1, KNOB_Z), b=(KNOB_X, -T / 2 + KNOB_H + 1, KNOB_Z), d=5.0,
+             what="bolt through the knob"),
+        dict(kind="blind", part=2, a=(KNOB_X, -T / 2 + KNOB_H + 1, KNOB_Z),
+             b=(KNOB_X, -T / 2 + KNOB_H - HEAD_DEPTH + 0.1, KNOB_Z), d=8.0, what="bolt head pocket"),
+        dict(kind="blind", part=1, a=(PAD_X, -T / 2 - 1, PAD_Z), b=(PAD_X, -T / 2 + PAD_BORE_DEPTH - 0.1, PAD_Z),
+             d=PAD_BORE_D, what="bolt tip bore in the pad"),
+    ],
 )
 
 
 def _teardrop_z(d: float, z0: float, z1: float) -> Part:
     """Hole along Z with a 45-degree tip toward +Y (= print up)."""
     r = d / 2
-    tip = Polygon((-r * 0.7071, r * 0.7071), (0, r * 1.4142), (r * 0.7071, r * 0.7071),
-                  (0, 0), align=None)
+    tip = Polygon((0, 0), (r * 0.7071, r * 0.7071), (0, r * 1.4142), (-r * 0.7071, r * 0.7071),
+                  align=None)                  # counter-clockwise, else the tip is lost
     sk = Circle(r) + tip
     return Pos(0, 0, z0) * extrude(sk, z1 - z0)
 
 
 def _hex_roof_z(af: float, depth: float) -> Part:
-    """Hex pocket (vertex toward +Y) with a 45-degree roof, cutting down from z=0."""
+    """Hex pocket (vertex toward +Y) with a 45-degree roof cut flat at NUT_ROOF, cutting down from z=0."""
     R = af / 3 ** 0.5
     c = R * 0.8660
-    pts = [(c, -R / 2), (0, -R), (-c, -R / 2), (-c, R / 2), (0, R / 2 + c), (c, R / 2)]
+    top = R / 2 + c - NUT_ROOF                 # half width of the flat
+    pts = [(-c, -R / 2), (0, -R), (c, -R / 2), (c, R / 2), (top, NUT_ROOF), (-top, NUT_ROOF), (-c, R / 2)]
+    # counter-clockwise, else the pocket is cut upward into thin air
     return extrude(Polygon(*pts, align=None), -depth)
 
 
@@ -186,6 +225,6 @@ def build():
     frame = c_frame()
     # parts in print pose: rotate (-90 about X) so that the global rx=90 stands them upright
     y0 = -T / 2
-    pad = Pos(BAR_END - 10, y0, ARM_H + 12) * Rot(-90, 0, 0) * swivel_pad()
-    kn = Pos(BAR_END - 5, y0, ARM_H - 24) * Rot(-90, 0, 0) * knob()
+    pad = Pos(PAD_X, y0, PAD_Z) * Rot(-90, 0, 0) * swivel_pad()
+    kn = Pos(KNOB_X, y0, KNOB_Z) * Rot(-90, 0, 0) * knob()
     return [frame, pad, kn]
