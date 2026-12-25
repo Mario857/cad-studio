@@ -1,4 +1,4 @@
-"""Tolerance sweep: rebuild with CLEAR/GAP/TOL parameters perturbed by +-0.1 mm; mesh + wall checks per variant.
+"""Tolerance sweep: rebuild with CLEAR/GAP/TOL parameters perturbed by +-0.1 mm; mesh, wall and fit checks per variant.
 
 Variants are built in memory from a patched copy of model.py (so derived module constants follow); nothing is
 written to out/.
@@ -33,10 +33,12 @@ def literal_floats(tree: ast.Module) -> dict[str, float]:
 
 
 def build_variant(name: str, path: Path, overrides: dict[str, float]):
-    """Exec the model with literal overrides; return (mesh, brep_valid, declared part count)."""
+    """Exec the model with literal overrides; return (mesh, BuildResult without files)."""
     from build123d import Compound, Shape, export_stl
 
-    from .build import BuildError, short_traceback
+    from cadlib.fit import set_material
+
+    from .build import BuildError, BuildResult, resolve_meta, short_traceback
     from .mesh_check import load_mesh
 
     patched = ast.parse(path.read_text())
@@ -48,12 +50,15 @@ def build_variant(name: str, path: Path, overrides: dict[str, float]):
     module = importlib.util.module_from_spec(spec)
     try:
         exec(compile(patched, str(path), "exec"), module.__dict__)
+        meta = resolve_meta(module)
+        set_material(meta["material"])  # same calibrated clearances as the real build
         shape = module.build()
+    except BuildError:
+        raise
     except Exception as error:
         raise BuildError(short_traceback(error, path)) from None
-    declared = 1
-    if isinstance(shape, (list, tuple)):
-        declared = len(shape) or 1
+    parts = list(shape) if isinstance(shape, (list, tuple)) else []
+    if parts:
         shape = Compound(children=list(shape))
     if hasattr(shape, "part") and not isinstance(shape, Shape):
         shape = shape.part
@@ -62,23 +67,31 @@ def build_variant(name: str, path: Path, overrides: dict[str, float]):
     with tempfile.TemporaryDirectory() as tmp:
         stl = Path(tmp) / "variant.stl"
         export_stl(shape, str(stl), tolerance=0.01, angular_tolerance=0.15)
-        return load_mesh(stl), bool(shape.is_valid), declared
+        mesh = load_mesh(stl)
+    solids = list(shape.solids())
+    pieces = parts or (solids if len(solids) > 1 else [])
+    return mesh, BuildResult(name, meta, stl, stl, bool(shape.is_valid), float(shape.volume),
+                             parts=parts, pieces=pieces, shape=shape)
 
 
-def evaluate(name: str, path: Path, overrides: dict[str, float]) -> tuple[int, str]:
-    """(worst rank, text) over mesh integrity + walls; build failure = FAIL."""
+def evaluate(name: str, path: Path, overrides: dict[str, float]) -> dict[str, Check]:
+    """Checks by name: mesh integrity, walls, fit; a failed build is a FAIL called `build`."""
     from .build import BuildError
+    from .interference import check_fit
     from .mesh_check import integrity, wall_thickness
 
     try:
-        mesh, valid, declared = build_variant(name, path, overrides)
+        mesh, result = build_variant(name, path, overrides)
     except BuildError as error:
-        return 2, f"build error: {str(error).splitlines()[0]}"
-    checks = [integrity(mesh, valid, declared=declared)]
+        return {"build": Check("build", "FAIL", str(error).splitlines()[0])}
+    checks = [integrity(mesh, result.brep_valid, declared=len(result.parts) or 1)]
     if checks[0].status != "FAIL":
-        checks.append(wall_thickness(mesh))
-    worst = max(checks, key=lambda c: RANK[c.status])
-    return RANK[worst.status], f"{worst.name} {worst.status}: {worst.summary}"
+        checks += [wall_thickness(mesh), check_fit(result)]
+    return {check.name: check for check in checks if check}
+
+
+def describe(check: Check) -> str:
+    return f"{check.name} {check.status}: {check.summary}"
 
 
 def sweep_check(name: str) -> Check:
@@ -90,18 +103,22 @@ def sweep_check(name: str) -> Check:
     params = dict(list(literal_floats(ast.parse(path.read_text())).items())[:MAX_PARAMS])
     if not params:
         return Check("sweep", "SKIP", "no UPPER_CASE float parameter with CLEAR/GAP/TOL in its name")
-    base_rank, base_text = evaluate(name, path, {})
-    problems, worst, runs = [], base_rank, 0
+    base = evaluate(name, path, {})
+    base_text = describe(max(base.values(), key=lambda c: RANK[c.status]))
+    problems, worst, runs = [], 0, 0
     for param, value in params.items():
         for sign in (-1, 1):
             variant = round(value + sign * DELTA_MM, 6)
             if variant < 0:
                 continue
             runs += 1
-            rank, text = evaluate(name, path, {param: variant})
-            if rank > base_rank:
-                worst = max(worst, rank)
-                problems.append(f"{param}={variant:g}: {text}")
+            # Compare check by check: a nominal walls WARN must not hide a fit that breaks.
+            worse = [c for c in evaluate(name, path, {param: variant}).values()
+                     if RANK[c.status] > (RANK[base[c.name].status] if c.name in base else 0)]
+            if worse:
+                check = max(worse, key=lambda c: RANK[c.status])
+                worst = max(worst, RANK[check.status])
+                problems.append(f"{param}={variant:g}: {describe(check)}")
     summary = f"{runs} variants of {', '.join(params)} at +-{DELTA_MM} mm"
     facts = {"params": params, "baseline": base_text}
     if problems:

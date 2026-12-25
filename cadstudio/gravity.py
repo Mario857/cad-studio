@@ -7,17 +7,28 @@ from dataclasses import dataclass, field
 
 import numpy as np
 import trimesh
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 from shapely.geometry import MultiPoint, Point
 from shapely.ops import nearest_points
 
 from .config import audit_cfg, printer_cfg
-from .report import Check
+from .mesh_check import split_bodies
+from .report import RANK, Check
 
 CONTACT_TOL_MM = 0.05
 FIRST_LAYER_MM = 0.2
 SAME_DIRECTION_DOT = 0.996
 AS_MODELED_BONUS = 0.5
 MAX_STABLE_POSES = 8
+STABLE_TIP_DEG = 4.0  # a pose tipping below this is only a last resort
+FALLS_TIP_DEG = 1.0
+ZERO_CONTACT_CM2 = 0.01
+# Penalties far above any support/height score, worst problem first.
+FLOATING_PENALTY = 1e5
+TIPPING_PENALTY = 1e4
+ISLAND_DEPTH_MM = 0.4  # shallower dips under a surface print as slight droop
+SAME_HEIGHT_MM = 1e-3
 
 
 @dataclass
@@ -38,6 +49,7 @@ class Orientation:
     height_mm: float
     tip_deg: float
     fits: bool
+    floating: int = 0  # bodies that do not reach the bed
     score: float = 0.0
 
     def describe(self) -> str:
@@ -132,7 +144,65 @@ def candidate_directions(mesh: trimesh.Trimesh) -> list[tuple[str, np.ndarray]]:
     return unique
 
 
-def evaluate(mesh: trimesh.Trimesh, label: str, down: np.ndarray) -> Orientation:
+def floating_count(bodies: list[trimesh.Trimesh], transform: np.ndarray) -> int:
+    if len(bodies) < 2:
+        return 0
+    lowest = [float((body.vertices @ transform[2, :3]).min()) + transform[2, 3] for body in bodies]
+    return sum(z > CONTACT_TOL_MM for z in lowest)
+
+
+def midair_starts(mesh: trimesh.Trimesh) -> list[np.ndarray]:
+    """Points where material begins above the bed with nothing under it (a peg hanging from an arm).
+
+    These are the local minima of the surface height that face down; a hole ceiling is not one (it joins its walls), nor
+    is the floor of a pocket or sealed void (it faces up)."""
+    heights = mesh.vertices[:, 2]
+    edges = mesh.edges_unique
+    count = len(heights)
+
+    def regions(kept: np.ndarray) -> np.ndarray:
+        graph = coo_matrix((np.ones(len(kept)), (kept[:, 0], kept[:, 1])), shape=(count, count))
+        return connected_components(graph, directed=False)[1]
+
+    rise = heights[edges[:, 1]] - heights[edges[:, 0]]
+    level = regions(edges[np.abs(rise) < SAME_HEIGHT_MM])
+    upper = np.where(rise > 0, edges[:, 1], edges[:, 0])[np.abs(rise) >= SAME_HEIGHT_MM]
+    lowest = np.ones(level.max() + 1, dtype=bool)
+    lowest[level[upper]] = False
+    lowest[level[heights < mesh.bounds[0][2] + FIRST_LAYER_MM]] = False
+    facing = np.zeros(len(lowest))
+    np.add.at(facing, level[mesh.faces], mesh.face_normals[:, 2:3])
+    starts = []
+    for region in np.flatnonzero(lowest & (facing < 0)):
+        vertex = int(np.flatnonzero(level == region)[0])
+        limit = heights[vertex] + ISLAND_DEPTH_MM
+        near = regions(edges[(heights[edges] < limit).all(axis=1)])
+        joined = heights[near == near[vertex]]
+        if joined.min() > heights[vertex] - SAME_HEIGHT_MM:
+            starts.append(mesh.vertices[vertex])
+    return starts
+
+
+def held_tip_deg(mesh: trimesh.Trimesh, supports: bool, brim: bool) -> float:
+    """Tip angle on the bed when the brim and the supported faces widen the footprint."""
+    from .slicer import BRIM_WIDTH_MM
+
+    zmin = mesh.bounds[0][2]
+    base = MultiPoint(mesh.vertices[mesh.vertices[:, 2] < zmin + CONTACT_TOL_MM][:, :2]).convex_hull
+    if brim:
+        base = base.buffer(float(BRIM_WIDTH_MM))
+    if supports:
+        steep = -mesh.face_normals[:, 2] > math.cos(math.radians(audit_cfg()["support_deg"]))
+        propped = mesh.triangles[steep & (mesh.triangles_center[:, 2] > zmin + FIRST_LAYER_MM)].reshape(-1, 3)
+        base = base.union(MultiPoint(propped[:, :2])).convex_hull
+    com = mesh.center_mass
+    point = Point(com[0], com[1])
+    if base.geom_type != "Polygon" or not base.contains(point):
+        return 0.0
+    return math.degrees(math.atan2(base.exterior.distance(point), max(com[2] - zmin, 1e-6)))
+
+
+def evaluate(mesh: trimesh.Trimesh, label: str, down: np.ndarray, bodies: list | None = None) -> Orientation:
     cfg, printer = audit_cfg(), printer_cfg()
     rotation = trimesh.geometry.align_vectors(down, [0, 0, -1.0])
     placed = mesh.copy()
@@ -162,6 +232,7 @@ def evaluate(mesh: trimesh.Trimesh, label: str, down: np.ndarray) -> Orientation
         height_mm=float(z),
         tip_deg=foot.tip_deg if foot else 0.0,
         fits=bool(fits),
+        floating=floating_count(bodies or [], transform),
     )
 
 
@@ -169,6 +240,10 @@ def score(option: Orientation) -> float:
     value = option.support_cm2 * 8 + option.overhang_cm2 * 1.5 + option.height_mm / 25 - min(option.contact_cm2, 25) * 0.3
     if option.tip_deg < 10:
         value += 5
+    if option.tip_deg < STABLE_TIP_DEG or option.contact_cm2 < ZERO_CONTACT_CM2:
+        value += TIPPING_PENALTY
+    if option.floating:
+        value += FLOATING_PENALTY
     if option.contact_cm2 < 0.5:
         value += 50
     if not option.fits:
@@ -188,16 +263,33 @@ def fixed_orientation(mesh: trimesh.Trimesh, angles_deg) -> Orientation:
     return option
 
 
+def pose_check(placed: trimesh.Trimesh, chosen: Orientation, supports: bool, brim: bool) -> tuple[str, str]:
+    """(status, note) for how the part stands on the bed while it prints."""
+    grounded = chosen.contact_cm2 >= ZERO_CONTACT_CM2
+    if not chosen.fits or (grounded and chosen.tip_deg >= 10):
+        return "OK", ""
+    note = f"wobbly on bed (tips at {chosen.tip_deg:.0f} deg)" if grounded else "no flat contact with the bed"
+    if chosen.tip_deg >= FALLS_TIP_DEG and grounded:
+        return "WARN", note
+    # A brim only holds a part that has a first layer to attach it to.
+    if held_tip_deg(placed, supports, brim and grounded) >= STABLE_TIP_DEG:
+        return "WARN", f"{note}, held only by {'supports' if supports else 'the brim'}"
+    cause = f"tips at {chosen.tip_deg:.0f} deg" if grounded else "rests on a point/edge"
+    return "FAIL", f"falls over on the bed ({cause}): add a flat base or set another print_orientation"
+
+
 def plan_print(mesh: trimesh.Trimesh, meta: dict) -> tuple[PrintPlan, list[Check]]:
     cfg = audit_cfg()
+    bodies, _ = split_bodies(mesh)
     if meta["print_orientation"] == "auto":
-        candidates = [evaluate(mesh, label, down) for label, down in candidate_directions(mesh)]
+        candidates = [evaluate(mesh, label, down, bodies) for label, down in candidate_directions(mesh)]
         for option in candidates:
             option.score = score(option)
         candidates.sort(key=lambda o: o.score)
         chosen = candidates[0]
     else:
         chosen = fixed_orientation(mesh, meta["print_orientation"])
+        chosen.floating = floating_count(bodies, chosen.transform)
         candidates = [chosen]
 
     placed = mesh.copy()
@@ -209,7 +301,9 @@ def plan_print(mesh: trimesh.Trimesh, meta: dict) -> tuple[PrintPlan, list[Check
 
     checks = []
     status = "OK" if chosen.fits else "FAIL"
-    detail = "" if chosen.fits else " — does not fit the H2C build volume"
+    printer = printer_cfg()
+    volume = "x".join(f"{printer[key]:g}" for key in ("bed_x_mm", "bed_y_mm", "bed_z_mm"))
+    detail = "" if chosen.fits else f" — does not fit the {printer['machine']} build volume ({volume} mm)"
     alternatives = "; ".join(f"{o.label} {o.score:.1f}" for o in candidates[1:3])
     checks.append(Check(
         "orient", status,
@@ -217,19 +311,26 @@ def plan_print(mesh: trimesh.Trimesh, meta: dict) -> tuple[PrintPlan, list[Check
         {"chosen": chosen.label, "score": round(chosen.score, 2)},
     ))
 
-    floating = [b for b in placed.split(only_watertight=False) if b.bounds[0][2] > CONTACT_TOL_MM]
     support_status = "OK"
     support_note = f"supports {'ON (tree)' if supports else 'off'}, brim {'on' if brim else 'off'}"
-    if floating and not supports:
-        support_status, support_note = "FAIL", f"{len(floating)} body floats above the bed with supports off"
+    if chosen.floating and meta["supports"] != "on":
+        # Automatic supports would hide a loose piece; only an explicit "on" says it is meant to hang there.
+        support_status = "FAIL"
+        support_note = (f"{chosen.floating} of {len(bodies)} bodies float{'s' if chosen.floating == 1 else ''} above the bed "
+                        f"(supports {'auto-on' if supports else 'off'}): loose piece or missing union")
     elif chosen.support_cm2 > cfg["auto_support_cm2"] and not supports:
         support_status = "WARN"
         support_note += f"; {chosen.support_cm2:.1f} cm2 needs support but supports=off"
     elif supports:
         support_status = "WARN"
         support_note += f" for {chosen.support_cm2:.1f} cm2 — redesign (chamfers <=45 deg, teardrops) to avoid"
-    if chosen.tip_deg < 10 and chosen.fits:
-        support_note += f"; wobbly on bed (tips at {chosen.tip_deg:.0f} deg)"
-        support_status = "WARN" if support_status == "OK" else support_status
+    if not supports and not chosen.floating and (starts := midair_starts(placed)):
+        where = ", ".join(f"{v:.0f}" for v in starts[0])
+        support_note += f"; {len(starts)} region(s) start in mid-air with supports off, first at bed ({where})"
+        support_status = "WARN"
+    pose_status, pose_note = pose_check(placed, chosen, supports, brim)
+    if pose_note:
+        support_note += f"; {pose_note}"
+        support_status = max(support_status, pose_status, key=RANK.__getitem__)
     checks.append(Check("support", support_status, support_note, {"supports": supports, "brim": brim}))
     return PrintPlan(chosen, supports, brim, placed, candidates), checks
