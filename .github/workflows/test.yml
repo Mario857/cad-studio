@@ -7,7 +7,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
       - run: uv run pytest
-  # Every model a pull request adds or changes must be ready to print, apart from slicing (check --strict).
+  # New models must be ready to print, apart from slicing (check --strict); older ones that are touched must not FAIL.
   models:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest

@@ -225,10 +225,10 @@ def git_repo(tmp_path):
     git("add", ".")
     git("commit", "-qm", "base")
 
-    def change(*keys):
+    def change(*keys, text="x"):
         for key in keys:
-            (tmp_path / "models" / key).mkdir(parents=True)
-            (tmp_path / "models" / key / "model.py").write_text("x")
+            (tmp_path / "models" / key).mkdir(parents=True, exist_ok=True)
+            (tmp_path / "models" / key / "model.py").write_text(text)
         git("add", ".")
         git("commit", "-qm", "change")
 
@@ -249,6 +249,15 @@ def test_check_changed_summary(git_repo):
     done = git_repo.script("HEAD~1")
     assert done.returncode == 1 and "cad check home/good --no-slice" in done.stdout
     assert "2 model(s) checked against HEAD~1, 1 not ready\n  pet/bad" in done.stdout
+
+
+def test_check_changed_is_strict_for_new_and_probed_models_only(git_repo):
+    git_repo.change("home/old")
+    assert "--strict" in git_repo.script("HEAD~1").stdout  # new model
+    git_repo.change("home/old", text="y")
+    assert "--strict" not in git_repo.script("HEAD~1").stdout  # only touched
+    git_repo.change("home/old", text="META = dict(probes=[*screw_probes(*S)])")
+    assert "--strict" in git_repo.script("HEAD~1").stdout  # brought up to standard
 
 
 def test_big_first_print_is_advice_not_a_blocker():
