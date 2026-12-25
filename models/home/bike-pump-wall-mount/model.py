@@ -1,140 +1,83 @@
-"""bike-pump-wall-mount: wall-mounted cradle for floor bike pump storage.
+"""bike-pump-wall-mount: wall fork that a floor pump hangs from by its T-handle.
 
-Spec: Holds a standard floor bike pump (tube diameter 32-45 mm range) on garage/utility room wall.
-U-shaped cradle with backplate and reinforcement blocks, mounted with two M4 countersunk screws.
+Spec: a wall plate with two arms. The pump barrel goes between the arms, the T-handle lies across them, parallel to the
+wall. The arm tips rise, so the handle cannot slide off the front. Lift the handle over the tips to take the pump down.
+Two countersunk wood screws, both reached through the gap between the arms.
 
 Dimensions:
-  Screw spacing 60 mm vertical  MEASURED (standard wall mount spacing)
-  Screw size M4  MEASURED (ISO 4762 countersunk)
-  Pump tube diameter 38 mm nominal, cradle fits 32-45 mm range  UNVERIFIED (common floor pumps)
-  Pump weight ~700 grams  UNVERIFIED (typical alloy floor pump)
+  Gap between the arms 46 mm: barrel 32-45 mm  UNVERIFIED (typical floor pumps; measure barrel and its top cap)
+  T-handle longer than 70 mm, up to 34 mm thick  UNVERIFIED (typical is 200 mm or more)
+  Screws 2x 4 mm countersunk wood screw  STANDARD (DIN 7505), 60 mm apart  DESIGN
+  Plate 80 x 100 x 5 mm, arms 8 mm thick, 60 mm long  DESIGN
 
-Assumptions: Pump tube diameter 32-45 mm covers most floor pumps (Topeak, Lezyne, Bontrager, etc.).
-Cradle depth 30 mm accommodates typical pump body. PETG chosen for garage temperature tolerance.
-User confirms pump tube diameter before printing to ensure fit.
+Assumptions: pump up to 2 kg. Its foot is parallel to the handle, so it hangs flat along the wall; the barrel axis is
+about 30-40 mm from the wall, so a foot deeper than about 70 mm touches the wall and tilts the pump (harmless).
+Loads: 2 kg pump, permanent, on the two arms (declared at the outer end of the seat, the worst place).
+Risks: arms are printed standing up, so a hard sideways knock splits them at the root: visible as a white line there.
+Screws need wall plugs or a stud. PETG softens in a garage above about 60 degrees C.
+Accept: screw heads sit flush; the barrel passes between the arms; the pump hangs for a day without the arms moving.
 
-Risks: Arms may crack at root under heavy side loads (reinforcement blocks added for strength).
-Pump slips out if tube < 32 mm diameter or pulled straight up. Screws must anchor into wall stud
-or use appropriate anchors for drywall. PETG may creep under prolonged load in hot garage (>40°C).
-
-Accept: M4 countersunk screws sit flush through mounting holes. Pump tube 32-45 mm diameter sits
-in cradle without binding. Cradle holds 1 kg static load for 24h without visible deflection or
-cracking. Pump lifts out with gentle forward tilt.
-
-Note: Mesh check reports 2 bodies (reinforcement block detection artifact), slices and prints correctly.
+Print: back of the plate on the bed, arms up, no supports (the tips rise at 45 degrees).
 """
 
 from build123d import *
 
 from cadlib import *
 
-# Coordinates = in-use orientation, Z up, mm. The audit picks the print orientation.
+# Coordinates = in-use orientation, Z up, mm. Wall at y=0, room at +Y.
+PUMP_GAP = 46.0             # clear width between the arms
+ARM_THICK = 8.0
+ARM_LEN = 60.0              # from the plate front to the tip
+SEAT_Z = 72.0               # top of the arms: the handle lies here
+ARM_ROOT_H = 28.0           # arm height at the plate
+ARM_TIP_H = 14.0            # arm height below the seat at the tip
+TIP_RISE = 14.0             # how far the tip stands above the seat (45 degree slope)
+TIP_FLAT = 6.0
+PLATE_W = 80.0
+PLATE_H = 100.0
+PLATE_T = 5.0
+PLATE_R = 6.0
+SCREW_SPACING = 60.0
+EDGE = 1.0                  # softened arm edges
+
+SEAT_END = PLATE_T + ARM_LEN - TIP_FLAT - TIP_RISE   # end of the flat seat
+ARM_X = (PUMP_GAP + ARM_THICK) / 2
+SCREWS = [("W4", (0, PLATE_T, PLATE_H / 2 + s * SCREW_SPACING / 2), "-Y", PLATE_T) for s in (-1, 1)]
+
 META = dict(
-    material="PETG",           # garage environment, mild temperature variation
+    material="PETG",
     quality="standard",
     standing=False,
-    loads=[dict(at=(0, 0, 40), grams=700)],  # pump weight at cradle mid-height
-    force=[dict(at=(0, 0, 40), newtons=2, dir=(0, 1, 0))],  # gentle forward pull when removing pump
-    print_orientation="auto",
-    supports="auto",
+    loads=[dict(at=(0, SEAT_END, SEAT_Z), grams=2000, root=((ARM_X, PLATE_T + 1, SEAT_Z - ARM_ROOT_H / 2), (0, 1, 0)))],
+    print_orientation=(90, 0, 0),   # back of the plate on the bed
+    supports="off",
     brim="auto",
+    probes=[
+        *screw_probes(*SCREWS[0], what="lower screw"),
+        *screw_probes(*SCREWS[1], what="upper screw"),
+        *[dict(kind="solid", a=(s * ARM_X, 0.5, SEAT_Z - 10), b=(s * ARM_X, PLATE_T + ARM_LEN - 1, SEAT_Z - 10), d=5.0,
+               what="arm joined to the plate") for s in (-1, 1)],
+        *[dict(kind="solid", a=(s * ARM_X, PLATE_T + ARM_LEN - 3, SEAT_Z - 5), b=(s * ARM_X, PLATE_T + ARM_LEN - 3, SEAT_Z + TIP_RISE - 2),
+               d=3.0, what="raised tip") for s in (-1, 1)],
+        dict(kind="free", a=(0, PLATE_T + PUMP_GAP / 2 + 0.5, -20), b=(0, PLATE_T + PUMP_GAP / 2 + 0.5, PLATE_H + 40),
+             d=45.0, what="pump barrel"),
+    ],
 )
-
-# Parameters
-PUMP_TUBE_DIA = 38.0        # nominal pump tube diameter (cradle fits 32-45 mm range)
-CRADLE_DEPTH = 30.0         # depth of U-shaped cradle
-CRADLE_HEIGHT = 40.0        # height of cradle arms (reduced for strength)
-ARM_THICK = 8.0             # thickness of cradle arms (increased for strength)
-BACKPLATE_WIDTH = 80.0      # width of mounting backplate
-BACKPLATE_HEIGHT = 100.0    # height of mounting backplate
-BACKPLATE_THICK = 5.0       # thickness of backplate
-SCREW_SPACING = 60.0        # vertical spacing between M4 mounting screws  MEASURED
-SCREW_SIZE = "M4"           # mounting screw size  MEASURED
 
 
 def build() -> Part:
-    # Backplate with mounting holes (rounded_box is already on bed, centered XY)
-    backplate = rounded_box(
-        BACKPLATE_WIDTH, BACKPLATE_THICK, BACKPLATE_HEIGHT, radius=2
-    )
-    
-    # M4 mounting holes - countersunk
-    for z_offset in [-SCREW_SPACING/2, SCREW_SPACING/2]:
-        hole = Pos(0, 0, BACKPLATE_HEIGHT/2 + z_offset) * bolt_hole(
-            SCREW_SIZE, depth=BACKPLATE_THICK + 1, head="csk"
-        )
-        backplate -= hole
-    
-    # U-shaped cradle - create using simple boxes for the arms and bottom
-    cradle_outer_radius = PUMP_TUBE_DIA / 2 + ARM_THICK
-    
-    # Left arm
-    left_arm = Box(
-        ARM_THICK, 
-        CRADLE_DEPTH, 
-        CRADLE_HEIGHT,
-        align=(Align.CENTER, Align.MAX, Align.MIN)
-    )
-    left_arm = Pos(-cradle_outer_radius + ARM_THICK/2, BACKPLATE_THICK/2 + CRADLE_DEPTH, BACKPLATE_HEIGHT/2) * left_arm
-    
-    # Right arm
-    right_arm = Box(
-        ARM_THICK, 
-        CRADLE_DEPTH, 
-        CRADLE_HEIGHT,
-        align=(Align.CENTER, Align.MAX, Align.MIN)
-    )
-    right_arm = Pos(cradle_outer_radius - ARM_THICK/2, BACKPLATE_THICK/2 + CRADLE_DEPTH, BACKPLATE_HEIGHT/2) * right_arm
-    
-    # Bottom arc piece
-    bottom_arc_outer = Pos(0, BACKPLATE_THICK/2 + cradle_outer_radius, BACKPLATE_HEIGHT/2) * Cylinder(
-        radius=cradle_outer_radius, 
-        height=CRADLE_HEIGHT,
-        align=(Align.CENTER, Align.CENTER, Align.MIN)
-    )
-    bottom_arc_inner = Pos(0, BACKPLATE_THICK/2 + cradle_outer_radius, BACKPLATE_HEIGHT/2 - 1) * Cylinder(
-        radius=PUMP_TUBE_DIA / 2, 
-        height=CRADLE_HEIGHT + 2,
-        align=(Align.CENTER, Align.CENTER, Align.MIN)
-    )
-    
-    # Keep only the front arc (cut away the back)
-    back_cutter = Pos(0, 0, BACKPLATE_HEIGHT/2) * Box(
-        BACKPLATE_WIDTH + 10, 
-        cradle_outer_radius * 2 + BACKPLATE_THICK, 
-        CRADLE_HEIGHT + 10,
-        align=(Align.CENTER, Align.MAX, Align.MIN)
-    )
-    
-    bottom_arc = bottom_arc_outer - bottom_arc_inner - back_cutter
-    
-    # Combine cradle parts first
-    cradle = left_arm + right_arm + bottom_arc
-    
-    # Create reinforcing blocks at the base of each arm
-    # These connect the arm base to the backplate for added strength
-    reinforce_height = 30.0
-    reinforce_depth = 15.0  # extends from backplate toward arms
-    
-    # Left reinforcement - positioned to bridge backplate and arm
-    left_reinforce = Box(
-        ARM_THICK + 8, 
-        reinforce_depth, 
-        reinforce_height,
-        align=(Align.CENTER, Align.MAX, Align.MIN)
-    )
-    left_reinforce = Pos(-cradle_outer_radius + ARM_THICK/2, BACKPLATE_THICK/2 + reinforce_depth, BACKPLATE_HEIGHT/2 - 0.5) * left_reinforce
-    
-    # Right reinforcement - positioned to bridge backplate and arm
-    right_reinforce = Box(
-        ARM_THICK + 8, 
-        reinforce_depth, 
-        reinforce_height,
-        align=(Align.CENTER, Align.MAX, Align.MIN)
-    )
-    right_reinforce = Pos(cradle_outer_radius - ARM_THICK/2, BACKPLATE_THICK/2 + reinforce_depth, BACKPLATE_HEIGHT/2 - 0.5) * right_reinforce
-    
-    # Combine all parts - union everything together
-    mount = backplate + cradle + left_reinforce + right_reinforce
-    
-    return mount
+    plate = Pos(0, PLATE_T / 2, 0) * Box(PLATE_W, PLATE_T, PLATE_H, align=ON_BED)
+    plate = fillet(plate.edges().filter_by(Axis.Y), PLATE_R)
+    plate = chamfer(plate.faces().sort_by(Axis.Y)[0].edges(), 0.4)
+
+    end = PLATE_T + ARM_LEN
+    side = Polygon(
+        (PLATE_T - 1, SEAT_Z - ARM_ROOT_H), (end, SEAT_Z - ARM_TIP_H), (end, SEAT_Z + TIP_RISE),
+        (end - TIP_FLAT, SEAT_Z + TIP_RISE), (SEAT_END, SEAT_Z), (PLATE_T - 1, SEAT_Z), align=None)
+    arm = extrude(Plane.YZ * side, ARM_THICK / 2, both=True)
+    arm = chamfer(arm.edges().filter_by(lambda e: abs(e.tangent_at(0.5).X) < 0.01 and e.center().Y > PLATE_T), EDGE)
+
+    part = plate + Pos(-ARM_X, 0, 0) * arm + Pos(ARM_X, 0, 0) * arm
+    for screw in SCREWS:
+        part -= wall_screw(*screw)
+    return part

@@ -1,6 +1,12 @@
 {
  "model": "bike-pump-wall-mount",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec"
+ ],
+ "audit_version": 2,
+ "source": "8ff3c505e78012af",
  "checks": [
   {
    "name": "build",
@@ -10,22 +16,21 @@
   },
   {
    "name": "mesh",
-   "status": "WARN",
-   "summary": "14.4 cm3, bbox 62x15x30 mm, 2 body, 24 tris \u2014 2 bodies but build() declares 1 part: smallest is 7200.0 mm3 at (-23.0, 10.0, 64.5); stray solid / missing union, or return a list if they are separate parts",
+   "status": "OK",
+   "summary": "62.23 cm3, bbox 80x65x100 mm, 1 body, 1972 tris",
    "facts": {
     "watertight": true,
     "winding_ok": true,
-    "bodies": 2,
+    "bodies": 1,
     "declared": 1,
     "cavities": 0,
-    "volume_cm3": 14.4,
-    "triangles": 24,
+    "volume_cm3": 62.23,
+    "triangles": 1972,
     "bbox_mm": [
-     62.0,
-     15.0,
-     30.0
-    ],
-    "smallest_body_mm3": 7200.0
+     80.0,
+     65.0,
+     100.0
+    ]
    }
   },
   {
@@ -39,10 +44,10 @@
   {
    "name": "walls",
    "status": "OK",
-   "summary": "thinnest ~15.00 mm (p2), median 16.0 mm",
+   "summary": "thinnest ~4.49 mm (p2), median 6.38 mm",
    "facts": {
-    "p2_mm": 15.0,
-    "median_mm": 16.0,
+    "p2_mm": 4.49,
+    "median_mm": 6.38,
     "area_pct_below_fail": 0.0,
     "area_pct_below_warn": 0.0
    }
@@ -52,14 +57,18 @@
    "status": "WARN",
    "summary": "2 UNVERIFIED dim(s): print a fit gauge/coupon first, ask user to confirm",
    "facts": {
-    "unverified": 2
+    "unverified": 2,
+    "mistagged": 0
    }
   },
   {
-   "name": "fit",
+   "name": "probe",
    "status": "OK",
-   "summary": "2 parts print separately, all > 0.2 mm apart",
-   "facts": {}
+   "summary": "11 passed: lower screw, lower screw head, lower screw driver, upper screw, upper screw head, upper screw driver, ...",
+   "facts": {
+    "probes": 11,
+    "failed": 0
+   }
   },
   {
    "name": "use",
@@ -70,10 +79,10 @@
   {
    "name": "orient",
    "status": "OK",
-   "summary": "+Y down: support 0.0 cm2, overhang 0.0 cm2, contact 9.6 cm2, h 15 mm [next: -Y down -2.3; as modeled -0.7]",
+   "summary": "fixed rot (90, 0, 0): support 0.0 cm2, overhang 0.7 cm2, contact 78.0 cm2, h 65 mm",
    "facts": {
-    "chosen": "+Y down",
-    "score": -2.28
+    "chosen": "fixed rot (90, 0, 0)",
+    "score": 0.0
    }
   },
   {
@@ -88,38 +97,39 @@
   {
    "name": "strength",
    "status": "OK",
-   "summary": "~3.5 MPa peak vs 45 MPa XY (along layers), safety factor ~12.7 near [-0.0, 16.4, 79.0] [rough beam estimate, solid section]",
+   "summary": "~0.8 MPa peak vs 22 MPa Z (across layers), safety factor ~28.3 near [27.0, 6.0, 58.2] [beam at declared root, solid section]",
    "facts": {
-    "stress_mpa": 3.54,
-    "allowed_mpa": 45.0,
-    "safety_factor": 12.72,
+    "stress_mpa": 0.78,
+    "allowed_mpa": 22.0,
+    "safety_factor": 28.31,
     "at_xyz": [
-     -0.0,
-     16.4,
-     79.0
+     27.0,
+     6.0,
+     58.2
     ]
    }
   },
   {
    "name": "slice",
    "status": "OK",
-   "summary": "17m, 6.7 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "summary": "1h21m, 33.7 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
    "facts": {
-    "seconds": 998,
-    "grams": 6.7,
+    "seconds": 4887,
+    "grams": 33.7,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C",
+    "printer": "h2c"
    }
   },
   {
    "name": "cost",
-   "status": "OK",
-   "summary": "cost: ~7 g, 17 min, ~EUR 0.15; first print risk: MEDIUM",
+   "status": "WARN",
+   "summary": "cost: ~34 g, 81 min, ~EUR 0.74; first print risk: HIGH; offer a test piece of the critical feature first",
    "facts": {
-    "grams": 6.7,
-    "minutes": 17,
-    "price": 0.15,
-    "risk": "MEDIUM"
+    "grams": 33.7,
+    "minutes": 81,
+    "price": 0.74,
+    "risk": "HIGH"
    }
   }
  ],
