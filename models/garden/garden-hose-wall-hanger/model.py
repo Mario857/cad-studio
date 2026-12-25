@@ -1,93 +1,83 @@
-"""garden-hose-wall-hanger: wall-mounted J-hook for coiled garden hoses.
+"""garden-hose-wall-hanger: wall-mounted J-hook for a coiled garden hose.
 
-Spec: Holds standard 5/8" or 3/4" garden hoses (outer diameter 20-25 mm). Two M5 screw holes for
-      wall mounting (100 mm vertical spacing). Large hook prevents kinking. Fits coiled hoses
-      up to 15 m (50 ft) typical weight ~3-5 kg when dry. PETG for outdoor durability.
+Spec: a flat J-hook, one profile of constant width, with a 50 mm wide seat so the hose does not kink. The tip rises
+30 mm and holds the coil. One screw above the tip, one below the arm: both are reached straight from the front.
+
 Dimensions:
-  M5 mounting screws: STANDARD
-  Garden hose outer diameter 22 mm (5/8" hose): STANDARD (common US/UK size)
-  Hook opening 55 mm wide x 70 mm deep: accommodates coiled hose bundle
-  Hose weight 5000 g at hook tip: UNVERIFIED (conservative estimate for 15 m full hose)
-Assumptions: User mounts into studs or suitable wall anchors for the load (must hold 5+ kg).
-             Hose outer diameter 22 mm is typical for 5/8" reinforced hose; 3/4" hose fits too.
-             Design is for static hanging load, not dynamic yanking.
-Risks: May crack at arm-to-backplate junction under repeated harsh loading (safety factor 2.2).
-       Adequate for normal use with controlled loading/unloading. Wall screws critical (5 kg load).
-Warnings accepted: Supports needed (12 cm2) due to overhanging hook - acceptable for one-time print.
-                   Strength SF 2.2 (target 3) - adequate for static hose storage, reinforced with large gussets.
+  Seat 50 mm wide, 76 mm deep  DESIGN (about 9 turns of a 22 mm hose in a 3 x 3 bundle)
+  Tip 30 mm above the seat  DESIGN
+  Screws 2x 5 mm countersunk wood screw  STANDARD (DIN 7505), 100 mm apart  DESIGN
+  Plate 50 x 140 x 7 mm, arm 16 mm high at the wall, 9 mm at the tip  DESIGN
+
+Assumptions: 15 m of 1/2" or 5/8" hose, up to 5 kg with some water left in it. Masonry or a stud behind it, outdoor plugs, stainless screws.
+Loads: 5 kg hose, permanent, declared at the tip (worst place; the coil really sits about 45 mm from the wall).
+Risks: pulling the hose off while it is still on the hook adds a multiple of its weight: the upper screw pulls out first, or
+the arm whitens at the root. PETG slowly loses toughness in full sun: look for cracks once a year (ASA lasts longer).
+Accept: screw heads sit flush; the coiled hose hangs for a week and the tip has not dropped visibly.
+
+Print: on its side, so the load runs along the layers. No supports.
 """
 
 from build123d import *
-from math import cos, sin, radians
 
 from cadlib import *
 
-# Coordinates = in-use orientation, Z up, mm. The audit picks the print orientation.
+# Coordinates = in-use orientation, Z up, mm. Wall at y=0, room at +Y.
+WIDTH = 50.0
+PLATE_H = 140.0
+PLATE_T = 7.0
+ARM_LENGTH = 85.0           # from the plate front to the front of the tip
+SEAT_Z = 74.0               # top of the arm
+ARM_ROOT_H = 16.0           # arm height at the wall
+ARM_TIP_H = 9.0             # arm height at the tip
+TIP_RISE = 30.0             # above the seat
+TIP_T = 9.0
+GUSSET = 16.0               # 45 degree wedge under the arm
+SEAT_R = 12.0               # inner radii at both ends of the seat
+EDGE = 2.5                  # edges softened for the hose
+SCREW_LOW_Z = 20.0
+SCREW_TOP_Z = 120.0
+
+SCREW_LOW = ("W5", (0, PLATE_T, SCREW_LOW_Z), "-Y", PLATE_T)
+SCREW_TOP = ("W5", (0, PLATE_T, SCREW_TOP_Z), "-Y", PLATE_T)
+END = PLATE_T + ARM_LENGTH
+TIP_Y = END - TIP_T / 2
+
 META = dict(
-    material="PETG",           # better layer adhesion and strength for outdoor use
-    quality="strong",          # thicker layers for strength
+    material="PETG",        # outdoors, permanent load
+    quality="strong",
     standing=False,
-    loads=[dict(at=(0, 85, -40), grams=5000)],  # hose weight at hook tip
-    force=[],
-    print_orientation="auto",
-    supports="auto",
+    loads=[dict(at=(0, END - TIP_T, SEAT_Z), grams=5000, root=((0, PLATE_T + GUSSET + 1, SEAT_Z - ARM_ROOT_H / 2), (0, 1, 0)))],
+    print_orientation=(0, 90, 0),   # on its side: load along the layers
+    supports="off",
     brim="auto",
+    probes=[
+        *screw_probes(*SCREW_LOW, what="lower screw"),
+        *screw_probes(*SCREW_TOP, what="upper screw"),
+        dict(kind="solid", a=(0, 0.5, SEAT_Z - 5), b=(0, END - 5, SEAT_Z - 5), d=6.0, what="arm joined to the plate"),
+        dict(kind="solid", a=(0, TIP_Y, SEAT_Z - 5), b=(0, TIP_Y, SEAT_Z + TIP_RISE - 6), d=6.0, what="raised tip"),
+        dict(kind="free", a=(-60, PLATE_T + 37, SEAT_Z + 34), b=(60, PLATE_T + 37, SEAT_Z + 34), d=66.0, what="hose bundle"),
+    ],
 )
-
-# Parameters - hook geometry
-BACKPLATE_W = 75.0
-BACKPLATE_H = 140.0
-BACKPLATE_T = 10.0
-ARM_LENGTH = 85.0          # horizontal reach from wall
-ARM_WIDTH = 55.0           # width at base - wider for strength
-ARM_HEIGHT = 22.0          # vertical thickness of arm - thick for strength
-HOOK_HEIGHT = 70.0         # vertical drop of hook
-HOOK_WIDTH = 22.0          # hook bar width
-
-# Mounting
-SCREW_SPACING = 100.0      # vertical spacing between screws
-SCREW_SIZE = "M5"
 
 
 def build() -> Part:
-    # Start with the backplate
-    part = rounded_box(BACKPLATE_W, BACKPLATE_H, BACKPLATE_T, radius=4, bottom_chamfer=0.4)
-    
-    # Mounting screw holes
-    for y_pos in [-SCREW_SPACING/2, SCREW_SPACING/2]:
-        part -= Pos(0, y_pos, 0) * bolt_hole(SCREW_SIZE, BACKPLATE_T, head="socket")
-    
-    # Horizontal arm - thick and strong
-    arm_y_start = BACKPLATE_H/2 - 28
-    arm_y_center = arm_y_start + ARM_LENGTH/2
-    arm_z_center = BACKPLATE_T + ARM_HEIGHT/2 - 1
-    
-    arm = Pos(0, arm_y_center, arm_z_center) * Box(
-        ARM_WIDTH, ARM_LENGTH, ARM_HEIGHT, align=(Align.CENTER, Align.CENTER, Align.CENTER)
-    )
-    
-    # Vertical hook
-    hook_y_front = arm_y_start + ARM_LENGTH
-    hook_z_center = arm_z_center - HOOK_HEIGHT/2
-    
-    hook = Pos(0, hook_y_front - HOOK_WIDTH/2, hook_z_center) * Box(
-        HOOK_WIDTH, HOOK_WIDTH, HOOK_HEIGHT, align=(Align.CENTER, Align.CENTER, Align.CENTER)
-    )
-    
-    # Large solid gussets for maximum strength
-    gusset_height = 60
-    gusset_length = 60
-    gusset_thick = 10
-    
-    for x_sign in [-1, 1]:
-        gx = x_sign * (ARM_WIDTH/2 - 8)
-        gusset = Pos(gx, arm_y_start, 0) * rib(
-            length=gusset_length, height=gusset_height, thickness=gusset_thick
-        )
-        gusset = Rot(0, 0, 90 * x_sign) * gusset
-        part = part + gusset
-    
-    # Union arm and hook
-    part = part + arm + hook
-    
-    return part
+    root, front = SEAT_Z - ARM_ROOT_H, SEAT_Z - ARM_TIP_H
+    top = SEAT_Z + TIP_RISE
+    side = Polygon(
+        (0, 0), (PLATE_T, 0), (PLATE_T, root - GUSSET), (PLATE_T + GUSSET, root), (END, front),
+        (END, top), (END - TIP_T, top), (END - TIP_T, SEAT_Z),
+        (PLATE_T, SEAT_Z), (PLATE_T, PLATE_H), (0, PLATE_H), align=None)
+
+    def corners(y, z):
+        return side.vertices().filter_by(lambda v: abs(v.X - y) < 0.01 and abs(v.Y - z) < 0.01)
+
+    side = fillet(corners(END, front), 8)
+    side = fillet(corners(END - TIP_T, SEAT_Z) + corners(PLATE_T, SEAT_Z), SEAT_R)
+    side = fillet(corners(END, top) + corners(END - TIP_T, top), TIP_T / 2 - 0.2)
+    hook = extrude(Plane.YZ * side, WIDTH / 2, both=True)
+    faces = hook.faces().filter_by(Axis.X)
+    hook = chamfer(faces.sort_by(Axis.X)[0].edges() + faces.sort_by(Axis.X)[-1].edges(), EDGE)
+    for screw in (SCREW_LOW, SCREW_TOP):
+        hook -= wall_screw(*screw)
+    return hook
