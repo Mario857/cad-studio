@@ -6,7 +6,7 @@
   "spec"
  ],
  "audit_version": 2,
- "source": "55d806c44c439d37",
+ "source": "c1bee592a310cca5",
  "checks": [
   {
    "name": "build",
@@ -17,15 +17,15 @@
   {
    "name": "mesh",
    "status": "OK",
-   "summary": "2.28 cm3, bbox 60x16x3 mm, 1 body, 3978 tris",
+   "summary": "1.57 cm3, bbox 60x16x3 mm, 1 body, 4040 tris",
    "facts": {
     "watertight": true,
     "winding_ok": true,
     "bodies": 1,
     "declared": 1,
     "cavities": 0,
-    "volume_cm3": 2.28,
-    "triangles": 3978,
+    "volume_cm3": 1.57,
+    "triangles": 4040,
     "bbox_mm": [
      60.0,
      16.0,
@@ -43,17 +43,17 @@
   },
   {
    "name": "walls",
-   "status": "OK",
-   "summary": "thinnest ~0.77 mm (p2), median 3.0 mm",
+   "status": "WARN",
+   "summary": "thinnest ~0.59 mm (p2), median 3.0 mm; 24.1% of surface < 1.2 mm near [-25.6, 4.0, 0.0]",
    "facts": {
-    "p2_mm": 0.77,
+    "p2_mm": 0.59,
     "median_mm": 3.0,
     "area_pct_below_fail": 0.1,
-    "area_pct_below_warn": 0.4,
+    "area_pct_below_warn": 24.1,
     "thin_example_xyz": [
-     -29.5,
-     -5.5,
-     1.3
+     -25.6,
+     4.0,
+     0.0
     ]
    }
   },
@@ -69,9 +69,9 @@
   {
    "name": "probe",
    "status": "OK",
-   "summary": "9 passed: fine 0.5 slot, narrow end, fine 0.5 slot, way in from the edge, fine 0.5 prong, fine 0.5 prong, wide 1.2 slot, narrow end, wide 1.2 slot, way in from the edge, ...",
+   "summary": "13 passed: fine 0.5 slot, narrow end, fine 0.5 slot, way in from the edge, fine 0.5 prong, fine 0.5 prong, fine 0.5: room for the tick's body, mouth, fine 0.5: room for the tick's body, narrow end, ...",
    "facts": {
-    "probes": 9,
+    "probes": 13,
     "failed": 0
    }
   },
@@ -84,7 +84,7 @@
   {
    "name": "orient",
    "status": "OK",
-   "summary": "fixed rot (0, 0, 0): support 0.0 cm2, overhang 0.3 cm2, contact 8.2 cm2, h 3 mm",
+   "summary": "fixed rot (0, 0, 0): support 0.0 cm2, overhang 0.0 cm2, contact 8.5 cm2, h 3 mm",
    "facts": {
     "chosen": "fixed rot (0, 0, 0)",
     "score": 0.0
@@ -108,11 +108,12 @@
   {
    "name": "slice",
    "status": "OK",
-   "summary": "12m, 2.2 g (0.12mm High Quality @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
+   "summary": "9m, 1.6 g (0.12mm High Quality @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 711,
-    "grams": 2.2,
+    "seconds": 533,
+    "grams": 1.6,
     "warnings": [],
+    "objects": 0,
     "preset": "0.12mm High Quality @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
     "printer": "h2c"
    }
@@ -120,11 +121,11 @@
   {
    "name": "cost",
    "status": "OK",
-   "summary": "cost: ~2 g, 12 min, ~EUR 0.05; first print risk: MEDIUM",
+   "summary": "cost: ~2 g, 9 min, ~EUR 0.04; first print risk: MEDIUM",
    "facts": {
-    "grams": 2.2,
-    "minutes": 12,
-    "price": 0.05,
+    "grams": 1.6,
+    "minutes": 9,
+    "price": 0.04,
     "risk": "MEDIUM"
    }
   }
