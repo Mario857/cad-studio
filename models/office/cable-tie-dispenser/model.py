@@ -1,91 +1,71 @@
 """cable-tie-dispenser: wall-mounted 3-compartment organizer for bundled cable ties (zip ties).
 
-Spec: Holds small (100mm), medium (200mm), and large (300mm) cable-tie bundles in separate open-top bins.
+Spec: three bins side by side, open at the top, for small (100 mm), medium (200 mm) and large (300 mm) cable ties standing
+      upright. The back plate rises above the bins and takes two countersunk wood screws, open from the front.
 Dimensions:
-  Small slot: 20 mm wide × 20 mm deep (holds ~50 ties, 2.5 mm wide) MEASURED
-  Medium slot: 25 mm wide × 25 mm deep (holds ~40 ties, 3.5 mm wide) MEASURED
-  Large slot: 30 mm wide × 30 mm deep (holds ~30 ties, 4.5 mm wide) MEASURED
-  Wall mount holes: 4 mm (M4 or #8 wood screw clearance) STANDARD
-  Hole spacing: 100 mm horizontal MEASURED
-Assumptions: Bundled cable ties stored vertically with heads up for easy grabbing.
-Risks: Thin walls between compartments may crack if dropped; divider walls ≥ 2 mm to prevent this.
-Material: PLA suitable for indoor office/workshop use.
-Accept tests: All slots open to top, no sealed cavities, walls ≥ 1.2 mm, no supports needed.
+  Small bin 20 x 20, medium 25 x 25, large 30 x 30 mm inside, 58 mm deep   DESIGN (loose bundles; 30-50 ties each, not counted)
+  Bin walls and floor 2 mm, back plate 4 mm, 84 mm tall                    DESIGN
+  Screws 4 mm countersunk wood, head 8 mm        STANDARD (DIN 7505), holes 60 mm apart, 73 mm above the bottom  DESIGN
+Assumptions: ties stand with the heads up. The longer ones cover the screw heads: mount first, fill afterwards.
+Loads: 300 g of ties, permanent; a hand pressing 20 N on the front edge.
+Risks: 300 mm ties lean forward out of the 58 mm deep bin when only a few are left.
+Accept: a full bundle drops into each bin and a single tie can be pulled out; both screw heads end flush.
 """
 
 from build123d import *
 
 from cadlib import *
 
-META = dict(
-    material="PLA",
-    quality="standard",
-    standing=False,
-    loads=[],
-    print_orientation="auto",
-    supports="auto",
-    brim="auto",
-)
-
-# Compartment dimensions (internal)
-SMALL_WIDTH = 20.0
-SMALL_DEPTH = 20.0
-MEDIUM_WIDTH = 25.0
-MEDIUM_DEPTH = 25.0
-LARGE_WIDTH = 30.0
-LARGE_DEPTH = 30.0
+BINS = [(20.0, 20.0), (25.0, 25.0), (30.0, 30.0)]        # inside width, depth: small, medium, large
 HEIGHT = 60.0
 WALL_THICK = 2.0
 BOTTOM_THICK = 2.0
+BACK_THICK = 4.0
+BACK_HEIGHT = 84.0
+CORNER_R = 3.0
+BACK_R = 8.0
+SCREW_SIZE = "W4"
+SCREW_SPACING = 60.0
+SCREW_Z = 73.0
+BED_CHAMFER = 0.4
 
-# Mounting
-MOUNT_HOLE_D = 4.5
-MOUNT_HOLE_SPACING = 100.0
-MOUNT_BACK_THICK = 3.0
+TOTAL_WIDTH = sum(w for w, _ in BINS) + WALL_THICK * (len(BINS) + 1)
+BIN_X = [-TOTAL_WIDTH / 2 + WALL_THICK + sum(w + WALL_THICK for w, _ in BINS[:i]) + BINS[i][0] / 2 for i in range(len(BINS))]
+BIN_NAMES = list(zip(BIN_X, BINS, ("small", "medium", "large")))
+MAX_DEPTH = max(d for _, d in BINS)
+SCREWS = [(SCREW_SIZE, (s * SCREW_SPACING / 2, -BACK_THICK, SCREW_Z), "+Y", BACK_THICK) for s in (-1, 1)]   # wall at y = 0, room at -Y
+PLATE_ROOT = ((0, -BACK_THICK / 2, HEIGHT + 1), (0, 0, 1))
 
-# Overall dimensions
-TOTAL_WIDTH = SMALL_WIDTH + MEDIUM_WIDTH + LARGE_WIDTH + 4 * WALL_THICK
-TOTAL_DEPTH = max(SMALL_DEPTH, MEDIUM_DEPTH, LARGE_DEPTH) + WALL_THICK + MOUNT_BACK_THICK
+META = dict(
+    material="PETG",
+    quality="standard",
+    standing=False,
+    loads=[dict(at=(0, -BACK_THICK - MAX_DEPTH / 2, HEIGHT / 2), grams=300, root=PLATE_ROOT)],
+    force=[dict(at=(BIN_X[2], -BACK_THICK - MAX_DEPTH, HEIGHT), newtons=20, dir=(0, 0, -1), root=PLATE_ROOT)],
+    probes=[
+        *[p for s, name in zip(SCREWS, ("left screw", "right screw")) for p in screw_probes(*s, what=name)],
+        *[dict(kind="free", a=(x, -BACK_THICK - d / 2, HEIGHT + 1), b=(x, -BACK_THICK - d / 2, BOTTOM_THICK + 0.1), d=min(w, d) - 0.5,
+               what=f"{name} bin") for x, (w, d), name in BIN_NAMES],
+        *[dict(kind="solid", a=(x, -BACK_THICK - d / 2, BOTTOM_THICK - 0.1), b=(x, -BACK_THICK - d / 2, 0.1), d=min(w, d) - 0.5,
+               what=f"{name} bin floor") for x, (w, d), name in BIN_NAMES],
+        *[dict(kind="solid", a=(x, -BACK_THICK - d - WALL_THICK / 2, HEIGHT - 1), b=(x, -BACK_THICK - d - WALL_THICK / 2, 1), d=WALL_THICK - 0.4,
+               what=f"{name} bin front") for x, (w, d), name in BIN_NAMES],
+    ],
+    print_orientation=(0, 0, 0),
+    supports="off",
+    brim="auto",
+)
 
 
 def build() -> Part:
-    # Base: single box that will contain all compartments
-    base = rounded_box(
-        TOTAL_WIDTH,
-        TOTAL_DEPTH,
-        HEIGHT,
-        radius=3,
-        bottom_chamfer=0.4
-    )
-    
-    # Create three compartment cutouts
-    x_positions = [
-        -(MEDIUM_WIDTH + LARGE_WIDTH + 1.5 * WALL_THICK),
-        -(LARGE_WIDTH / 2 + WALL_THICK / 2),
-        (LARGE_WIDTH / 2 + WALL_THICK / 2)
-    ]
-    
-    widths = [SMALL_WIDTH, MEDIUM_WIDTH, LARGE_WIDTH]
-    depths = [SMALL_DEPTH, MEDIUM_DEPTH, LARGE_DEPTH]
-    
-    # Subtract compartments from base (open top design)
-    for x, w, d in zip(x_positions, widths, depths):
-        cavity = Box(
-            w,
-            d,
-            HEIGHT - BOTTOM_THICK + 0.1,
-            align=(Align.CENTER, Align.MAX, Align.MAX)
-        )
-        base = base - Pos(x, 0, HEIGHT) * cavity
-    
-    # Mounting holes
-    hole_y = TOTAL_DEPTH / 2
-    for x in [-MOUNT_HOLE_SPACING / 2, MOUNT_HOLE_SPACING / 2]:
-        hole = Cylinder(
-            MOUNT_HOLE_D / 2,
-            HEIGHT + 1,
-            align=ON_BED
-        )
-        base = base - Pos(x, hole_y, -0.5) * hole
-    
-    return base
+    part = Box(TOTAL_WIDTH, BACK_THICK, BACK_HEIGHT, align=(Align.CENTER, Align.MAX, Align.MIN))
+    part = fillet(part.edges().filter_by(Axis.Y).group_by(Axis.Z)[-1], BACK_R)
+    for x, (w, d) in zip(BIN_X, BINS):
+        shell = Box(w + 2 * WALL_THICK, BACK_THICK + d + WALL_THICK, HEIGHT, align=(Align.CENTER, Align.MAX, Align.MIN))
+        part += Pos(x, 0, 0) * fillet(shell.edges().filter_by(Axis.Z).group_by(Axis.Y)[0], CORNER_R)
+    part = chamfer(part.edges().group_by(Axis.Z)[0], BED_CHAMFER)
+    for x, (w, d) in zip(BIN_X, BINS):
+        part -= Pos(x, -BACK_THICK, BOTTOM_THICK) * Box(w, d, HEIGHT, align=(Align.CENTER, Align.MAX, Align.MIN))
+    for screw in SCREWS:
+        part -= wall_screw(*screw)
+    return part
