@@ -60,6 +60,8 @@ Many models → `./cad recheck [names|--all|--stale]` (one process, no slicing),
   `quality` draft | standard | strong | fine. `standing` (tip-over audit).
   `print_orientation` "auto" | `(rx, ry, rz)`. `supports`/`brim` "auto" | "on" | "off". `copies`.
   `assembly=True`: parts are in use positions, overlap FAILs. `mates=[dict(a=0, b=1, clearance=(min, max))]` (part indices).
+  If `build()` is the print layout, define `assembled()` returning the in-use solids. `./cad check` audits that pose:
+  desk contact, overlaps, tip with `assembled_loads()`, and `assembled_probes()`. A kit with no use pose FAILs.
 - `loads=[dict(at=(x,y,z), grams=g)]`, `force=[dict(at=(x,y,z), newtons=N, dir=(dx,dy,dz))]` → `strength`. Give each
   `root=((x,y,z),(nx,ny,nz))`: a point inside the section that carries it (arm meets plate) + its normal; without it the result is
   a guess. Needed safety factor: 3, permanent loads 5 (creep). Entries with the same root add up; notches and infill are ignored.

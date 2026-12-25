@@ -3,8 +3,8 @@
  "verdict": "PASS",
  "ready": true,
  "open": [],
- "audit_version": 3,
- "source": "f94b006b806439d9",
+ "audit_version": 4,
+ "source": "3d558c750b4524ae",
  "checks": [
   {
    "name": "build",
@@ -15,18 +15,18 @@
   {
    "name": "mesh",
    "status": "OK",
-   "summary": "244.28 cm3, bbox 244.2x182x60 mm, 8 body, 16700 tris",
+   "summary": "258.73 cm3, bbox 262.4x212x60 mm, 10 body, 20348 tris",
    "facts": {
     "watertight": true,
     "winding_ok": true,
-    "bodies": 8,
-    "declared": 8,
+    "bodies": 10,
+    "declared": 10,
     "cavities": 0,
-    "volume_cm3": 244.28,
-    "triangles": 16700,
+    "volume_cm3": 258.73,
+    "triangles": 20348,
     "bbox_mm": [
-     244.2,
-     182.0,
+     262.4,
+     212.0,
      60.0
     ]
    }
@@ -49,8 +49,8 @@
     "area_pct_below_fail": 0.0,
     "area_pct_below_warn": 0.0,
     "thin_example_xyz": [
-     49.2,
-     3.5,
+     33.3,
+     -88.8,
      3.6
     ]
    }
@@ -67,16 +67,27 @@
   {
    "name": "fit",
    "status": "OK",
-   "summary": "8 parts print separately, all > 0.2 mm apart",
+   "summary": "10 parts print separately, all > 0.2 mm apart",
    "facts": {}
   },
   {
    "name": "probe",
    "status": "OK",
-   "summary": "16 passed: rail 1 pivot, rail 1 lock 1, rail 1 lock 2, rail 1 lock 3, rail 1 lip root, rail 1 laptop seat, ...",
+   "summary": "20 passed: rail 1 pivot, rail 1 lock 1, rail 1 lock 2, rail 1 lock 3, rail 1 spreader, rail 1 lip root, ...",
    "facts": {
-    "probes": 16,
+    "probes": 20,
     "failed": 0
+   }
+  },
+  {
+   "name": "assembled",
+   "status": "OK",
+   "summary": "3 settings; setting 3, 10 parts, 10 probes, tips at 38.9 deg toward -Y incl. 1830 g load (COM margin 84.2 mm)",
+   "facts": {
+    "parts": 10,
+    "min_z": -0.0,
+    "probes": 10,
+    "tip": "tips at 38.9 deg toward -Y incl. 1830 g load (COM margin 84.2 mm)"
    }
   },
   {
@@ -88,7 +99,7 @@
   {
    "name": "orient",
    "status": "OK",
-   "summary": "fixed rot (0, 0, 0): support 3.1 cm2, overhang 6.7 cm2, contact 143.9 cm2, h 60 mm",
+   "summary": "fixed rot (0, 0, 0): support 21.1 cm2, overhang 28.2 cm2, contact 139.9 cm2, h 60 mm",
    "facts": {
     "chosen": "fixed rot (0, 0, 0)",
     "score": 0.0
@@ -97,7 +108,7 @@
   {
    "name": "support",
    "status": "WARN",
-   "summary": "supports ON (tree), brim on for 3.1 cm2 \u2014 redesign (chamfers <=45 deg, teardrops) to avoid",
+   "summary": "supports ON (tree), brim on for 21.1 cm2 \u2014 redesign (chamfers <=45 deg, teardrops) to avoid",
    "facts": {
     "supports": true,
     "brim": true
@@ -106,14 +117,14 @@
   {
    "name": "strength",
    "status": "OK",
-   "summary": "~0.9 MPa peak vs 45 MPa XY (along layers), safety factor ~47.9 near [-113.1, 36.0, 5.0] [beam at declared root, solid section]",
+   "summary": "~0.9 MPa peak vs 45 MPa XY (along layers), safety factor ~47.9 near [-122.2, -53.0, 5.0] [beam at declared root, solid section]",
    "facts": {
     "stress_mpa": 0.94,
     "allowed_mpa": 45.0,
     "safety_factor": 47.86,
     "at_xyz": [
-     -113.1,
-     36.0,
+     -122.2,
+     -53.0,
      5.0
     ]
    }
@@ -121,10 +132,10 @@
   {
    "name": "slice",
    "status": "OK",
-   "summary": "2h46m, 106.2 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "summary": "3h17m, 120.4 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
    "facts": {
-    "seconds": 9967,
-    "grams": 106.2,
+    "seconds": 11829,
+    "grams": 120.4,
     "warnings": [],
     "objects": 0,
     "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C",
@@ -134,11 +145,11 @@
   {
    "name": "cost",
    "status": "WARN",
-   "summary": "cost: ~106 g, 166 min, ~EUR 2.34; first print risk: HIGH; offer a test piece of the critical feature first",
+   "summary": "cost: ~120 g, 197 min, ~EUR 2.65; first print risk: HIGH; offer a test piece of the critical feature first",
    "facts": {
-    "grams": 106.2,
-    "minutes": 166,
-    "price": 2.34,
+    "grams": 120.4,
+    "minutes": 197,
+    "price": 2.65,
     "risk": "HIGH"
    }
   }

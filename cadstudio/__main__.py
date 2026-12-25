@@ -139,6 +139,14 @@ def run_check(name: str, do_slice: bool, do_preview: bool, do_sweep: bool = Fals
     from .probe import probe_check
 
     report.add(probe_check(result, source))
+    from .assembled import assembled_check, missing_assembled
+    from .build import load_module
+
+    module, _ = load_module(name)
+    if missing := missing_assembled(result.parts or result.pieces, result.meta, module):
+        report.add(missing)
+    elif assembled := assembled_check(module):
+        report.add(assembled)
     estimated_grams = mesh.volume / 1000 * density(result.meta["material"]) * audit_cfg()["fill_fraction"]
     use_index = len(report.checks)
     report.add(use_stability(mesh, result.meta, estimated_grams))

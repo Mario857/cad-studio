@@ -7,9 +7,9 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 RANK = {"OK": 0, "SKIP": 0, "WARN": 1, "FAIL": 2}
-AUDIT_VERSION = 3  # raise it when checks change enough that old results no longer count (see ./cad recheck)
+AUDIT_VERSION = 4  # raise it when checks change enough that old results no longer count (see ./cad recheck)
 # A WARN from one of these means the part may be trash although it prints: PASS, but not ready.
-BLOCKING_WARNS = {"spec", "probe", "cuts", "mesh", "strength"}  # cost only adds advice, a big part can be ready
+BLOCKING_WARNS = {"spec", "probe", "cuts", "mesh", "strength", "assembled"}  # cost only adds advice, a big part can be ready
 NOT_SLICED = "not sliced"
 
 
