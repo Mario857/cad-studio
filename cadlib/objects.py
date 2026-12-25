@@ -78,6 +78,10 @@ _add("macbook-pro-13", dict(w=304.1, d=212.4, t=15.6, grams=1400), "Apple tech s
      "STANDARD", "closed, lid shut; base-only front-edge thickness is not published: measure it")
 _add("macbook-pro-15", dict(w=349.3, d=240.7, t=15.5, grams=1830), "Apple tech specs, MacBook Pro 15-inch 2019",
      "STANDARD", "closed, lid shut; base-only front-edge thickness is not published: measure it")
+_add("macbook-air-13", dict(w=304.1, d=215.0, t=11.3, grams=1230), "Apple tech specs, MacBook Air 13-inch M5 2026",
+     "STANDARD", "closed, lid shut; base-only front-edge thickness is not published: measure it")
+_add("macbook-air-15", dict(w=340.4, d=237.6, t=11.5, grams=1510), "Apple tech specs, MacBook Air 15-inch M5 2026",
+     "STANDARD", "closed, lid shut; base-only front-edge thickness is not published: measure it")
 
 # --- home / hardware documented in existing models (not independently verified) ---
 _add("curtain-rod", dict(d=9.0), "models/home/curtain-hook-* docstrings (user's rod)", "UNVERIFIED",
