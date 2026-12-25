@@ -1,18 +1,21 @@
 # whiteboard-marker-tray — PASS (2 warn)
 
+ready to print: no — spec (audit v2)
+
 | check | status | result |
 |---|---|---|
 | build | OK | B-rep valid |
-| mesh | OK | 84.72 cm3, bbox 180x70x45 mm, 1 body, 2912 tris |
+| mesh | OK | 110.52 cm3, bbox 180x70x45 mm, 1 body, 2000 tris |
 | status | OK | draft |
-| walls | OK | thinnest ~1.97 mm (p2), median 3.0 mm |
+| walls | OK | thinnest ~2.00 mm (p2), median 4.05 mm |
 | spec | WARN | 2 UNVERIFIED dim(s): print a fit gauge/coupon first, ask user to confirm |
-| use | SKIP | not free-standing (META standing=False) |
-| orient | OK | as modeled: support 0.1 cm2, overhang 1.5 cm2, contact 111.2 cm2, h 45 mm [next: -X down 288.2; +X down 288.2] |
+| probe | OK | 14 passed: left wall screw, left wall screw head, left wall screw driver, right wall screw, right wall screw head, right wall screw driver, ... |
+| use | OK | tips at 55.2 deg toward +Y incl. 250 g load (COM margin 33.2 mm) |
+| orient | OK | fixed rot (0, 0, 0): support 0.1 cm2, overhang 1.5 cm2, contact 123.9 cm2, h 45 mm |
 | support | OK | supports off, brim off |
-| strength | SKIP | no META force/loads declared |
-| slice | OK | 1h35m, 78.8 g (0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C) |
-| cost | WARN | cost: ~79 g, 95 min, ~EUR 1.58; first print risk: HIGH; print a small prototype coupon of the critical features first |
+| strength | OK | ~0.0 MPa peak vs 45 MPa XY (along layers), safety factor ~2620.0 near [-10.2, 30.5, 10.8] [beam at declared root, 2 loads together, solid section] |
+| slice | OK | 2h02m, 96.6 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C) |
+| cost | WARN | cost: ~97 g, 122 min, ~EUR 2.13; first print risk: HIGH; offer a test piece of the critical feature first |
 
 ## Files
 
