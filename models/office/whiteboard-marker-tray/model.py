@@ -1,118 +1,85 @@
-"""whiteboard-marker-tray: Desktop or wall-mounted organizer for whiteboard markers and eraser.
+"""whiteboard-marker-tray: desk or wall tray for 6 whiteboard markers and an eraser.
 
-Spec: Open-top tray holds 5 markers in vertical through-holes plus eraser in shallow well. Markers rest 
-tip-down through bottom holes (caps keep upright). Can sit on desk or wall-mount via two M4 screws in back.
+Spec: 180 x 70 x 45 mm box. Left: 6 square pockets that keep markers upright. Right: open well for the eraser, its front
+wall lowered so that the eraser comes out easily and a screwdriver reaches the two screws in the back wall.
+Back (wall side) = +Y, room = -Y. Stands on a desk just as well: the floor is closed.
 Dimensions:
-  - Marker hole diameter 18.0 mm (UNVERIFIED but intentionally oversized - standard markers are 12-15mm)
-  - Eraser well 60 x 110 mm (UNVERIFIED but oversized - standard felt erasers ~50x100mm)
-  - Mounting holes M4, 150mm spacing (MEASURED - standard M4 clearance hole)
-Assumptions: Defensive design with generous clearances means exact marker/eraser size is non-critical.
-18mm holes accommodate any standard marker (12-15mm) plus wear/tolerance. 60x110mm well fits standard erasers.
-Accepts test: User can verify with a typical marker/eraser before printing - slots clearly visible, no hidden fit.
-Risks: Thin 2mm walls between marker holes could crack if dropped or struck hard. Open-top design means
-this is a cosmetic issue only (tray remains functional). No small parts or pinch points.
+  - Marker pocket 19.8 x 20 mm, 42 deep: markers taken as 12-18 mm thick  UNVERIFIED
+  - Eraser well 131 x 63.5 mm: eraser taken as 50 x 100 mm  UNVERIFIED
+  - Two countersunk wood screws 4 mm (4.5 mm hole, 8.6 mm head), 104 mm apart, heads inside the well  STANDARD DIN 97
+  - Walls 2.5, back wall 4, pocket ribs 2, floor 3 mm, front of the well 25 mm high  DESIGN
+Assumptions: indoor, wall plugs that suit the wall. Markers lean a little in the pockets: that is intended play.
+Loads: 6 markers (150 g) + eraser and cloth (100 g), permanent when it hangs on the wall -> PETG.
+Risks: a marker thicker than 19 mm does not go in (seen at once). Screws driven too hard crack the back wall around the head.
+Accept: marker drops in and stands; eraser lifts out with two fingers; on the wall no wobble after both screws are tight.
 """
 
 from build123d import *
 
 from cadlib import *
 
-# Coordinates = in-use orientation, Z up, mm. The audit picks the print orientation.
+# Outside
+TRAY_LENGTH = 180.0
+TRAY_WIDTH = 70.0
+TRAY_HEIGHT = 45.0
+WALL_T = 2.5
+BACK_T = 4.0             # screws sit in it: countersink 2.1 deep + 1.9 mm of plastic
+FLOOR_T = 3.0
+
+# Marker pockets (left)
+POCKET_COLS, POCKET_ROWS = 2, 3
+POCKET_L = 20.0          # along X
+RIB_T = 2.0
+
+# Eraser well (right)
+WELL_FRONT_H = 25.0      # lowered front wall
+WELL_LIP = 8.0           # front corner that keeps its full height
+
+# Wall screws
+SCREW_X = (-30.0, 74.0)
+SCREW_Z = 34.0
+
+INNER_X0 = -TRAY_LENGTH / 2 + WALL_T
+INNER_Y0 = -TRAY_WIDTH / 2 + WALL_T
+INNER_Y1 = TRAY_WIDTH / 2 - BACK_T
+INNER_W = INNER_Y1 - INNER_Y0
+POCKET_W = (INNER_W - (POCKET_ROWS - 1) * RIB_T) / POCKET_ROWS     # 19.8
+WELL_X0 = INNER_X0 + POCKET_COLS * (POCKET_L + RIB_T)
+WELL_X1 = TRAY_LENGTH / 2 - WALL_T
+POCKETS = [(INNER_X0 + POCKET_L / 2 + c * (POCKET_L + RIB_T), INNER_Y0 + POCKET_W / 2 + r * (POCKET_W + RIB_T))
+           for c in range(POCKET_COLS) for r in range(POCKET_ROWS)]
+SCREWS = [("W4", (x, INNER_Y1, SCREW_Z), "+Y", BACK_T) for x in SCREW_X]
+ROOT = ((0, INNER_Y1 - 0.5, FLOOR_T / 2), (0, 1, 0))               # tray meets the back wall
+
 META = dict(
-    material="PLA",            # indoor office use, no heat/UV exposure
+    material="PETG",
     quality="standard",
-    standing=False,            # desktop or wall-mounted tray
-    loads=[],                  # markers and eraser are negligible weight
-    force=[],
-    print_orientation="auto",
-    supports="auto",
+    standing=True,
+    loads=[dict(at=(POCKETS[0][0] + 11, 0, 30), grams=150, root=ROOT),
+           dict(at=((WELL_X0 + WELL_X1) / 2, 0, 20), grams=100, root=ROOT)],
+    print_orientation=(0, 0, 0),
+    supports="off",
     brim="auto",
+    probes=[
+        *[p for s, side in zip(SCREWS, ("left", "right")) for p in screw_probes(*s, what=f"{side} wall screw")],
+        *[dict(kind="blind", a=(x, y, TRAY_HEIGHT + 1), b=(x, y, FLOOR_T + 0.1), d=18.0, what=f"marker pocket {i + 1}")
+          for i, (x, y) in enumerate(POCKETS)],
+        dict(kind="free", a=((WELL_X0 + WELL_X1) / 2, INNER_Y0 + 32, TRAY_HEIGHT + 1),
+             b=((WELL_X0 + WELL_X1) / 2, INNER_Y0 + 32, FLOOR_T + 0.1), d=60.0, what="eraser well"),
+        dict(kind="solid", a=(WELL_X0 + 5, 0, 1), b=(WELL_X1 - 5, 0, 1), d=1.5, what="closed floor"),
+    ],
 )
-
-# Parameters - main dimensions
-TRAY_LENGTH = 180.0           # overall length to fit 5 markers + eraser section
-TRAY_WIDTH = 70.0             # width to accommodate marker slots and wall
-TRAY_HEIGHT = 45.0            # height for markers to sit vertically
-
-# Marker slots
-MARKER_SLOT_D = 18.0          # diameter - oversized for clearance (UNVERIFIED but generous)
-MARKER_SLOT_DEPTH = 40.0      # depth of slot for markers to sit in
-NUM_MARKERS = 5
-MARKER_SPACING = 22.0         # center-to-center spacing
-
-# Eraser tray
-ERASER_TRAY_W = 60.0          # eraser tray width (UNVERIFIED)
-ERASER_TRAY_L = 110.0         # eraser tray length (UNVERIFIED)
-ERASER_TRAY_DEPTH = 20.0      # shallow depth for eraser
-
-# Walls and structure
-WALL_THICKNESS = 2.5          # minimum structural wall
-BOTTOM_THICKNESS = 3.0        # base thickness
-BOTTOM_CHAMFER = 0.4          # elephant foot chamfer
-
-# Wall mounting
-MOUNT_HOLE_SIZE = "M4"        # standard mounting screw
-MOUNT_HOLE_SPACING = 150.0    # horizontal spacing between mounting holes (MEASURED)
-MOUNT_HOLE_INSET = 10.0       # distance from back wall
 
 
 def build() -> Part:
-    # Create base as a solid box first
-    base = rounded_box(
-        TRAY_LENGTH, 
-        TRAY_WIDTH, 
-        TRAY_HEIGHT,
-        radius=4,
-        bottom_chamfer=BOTTOM_CHAMFER
-    )
-    
-    # Hollow it out from the top to create an open tray
-    # Leave bottom and walls
-    hollow_depth = TRAY_HEIGHT - BOTTOM_THICKNESS
-    hollow = Pos(0, 0, BOTTOM_THICKNESS) * Box(
-        TRAY_LENGTH - 2*WALL_THICKNESS,
-        TRAY_WIDTH - 2*WALL_THICKNESS,
-        hollow_depth + 1,  # +1 to ensure clean cut through top
-        align=(Align.CENTER, Align.CENTER, Align.MIN)
-    )
-    base -= hollow
-    
-    # Create marker slots - 5 vertical cylindrical cutouts through the bottom
-    marker_section_start = -TRAY_LENGTH/2 + 20  # offset from left edge
-    for i in range(NUM_MARKERS):
-        x_pos = marker_section_start + i * MARKER_SPACING
-        # Cut through bottom, full depth
-        marker_slot = Pos(x_pos, 0, 0) * Cylinder(
-            MARKER_SLOT_D / 2,
-            MARKER_SLOT_DEPTH,
-            align=(Align.CENTER, Align.CENTER, Align.MIN)
-        )
-        base -= marker_slot
-    
-    # Create eraser tray - rectangular cutout through one wall
-    # Position on right side, cutting through side wall to create open pocket
-    eraser_x = TRAY_LENGTH/2 - ERASER_TRAY_L/2 - 10  # position near right end
-    # Make a box that cuts into the tray floor but not through bottom
-    eraser_depth = TRAY_HEIGHT - BOTTOM_THICKNESS - 2  # leave small lip at top
-    eraser_tray = Pos(eraser_x, 0, BOTTOM_THICKNESS) * Box(
-        ERASER_TRAY_L,
-        ERASER_TRAY_W,
-        eraser_depth,
-        align=(Align.CENTER, Align.CENTER, Align.MIN)
-    )
-    base -= eraser_tray
-    
-    # Add mounting holes on the back wall for wall mounting
-    # Holes positioned horizontally, centered vertically on back wall
-    back_y = -TRAY_WIDTH/2  # at the back surface
-    mount_z = TRAY_HEIGHT / 2
-    
-    for x_offset in [-MOUNT_HOLE_SPACING/2, MOUNT_HOLE_SPACING/2]:
-        mount_hole = Pos(x_offset, back_y, mount_z) * Rot(90, 0, 0) * Cylinder(
-            hole_d(METRIC["M4"]["clear"]) / 2,
-            WALL_THICKNESS + 1,  # through the back wall
-            align=(Align.CENTER, Align.CENTER, Align.CENTER)
-        )
-        base -= mount_hole
-    
-    return base
+    tray = rounded_box(TRAY_LENGTH, TRAY_WIDTH, TRAY_HEIGHT, radius=4)
+    for x, y in POCKETS:
+        tray -= Pos(x, y, FLOOR_T) * Box(POCKET_L, POCKET_W, TRAY_HEIGHT, align=ON_BED)
+    tray -= Pos((WELL_X0 + WELL_X1) / 2, (INNER_Y0 + INNER_Y1) / 2, FLOOR_T) * Box(
+        WELL_X1 - WELL_X0, INNER_W, TRAY_HEIGHT, align=ON_BED)
+    notch_x1 = TRAY_LENGTH / 2 - WELL_LIP
+    tray -= Pos((WELL_X0 + notch_x1) / 2, INNER_Y0, WELL_FRONT_H) * Box(
+        notch_x1 - WELL_X0, 4 * WALL_T, TRAY_HEIGHT, align=ON_BED)
+    for screw in SCREWS:
+        tray -= wall_screw(*screw)
+    return tray

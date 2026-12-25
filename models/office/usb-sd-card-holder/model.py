@@ -1,146 +1,78 @@
-"""usb-sd-card-holder: desk organizer for USB sticks and SD cards.
+"""usb-sd-card-holder: desk block for 4 USB-A sticks, 3 SD cards and 3 microSD cards.
 
-Spec: Holds 4 USB-A sticks and 6 SD cards (3 full-size + 3 microSD) in open-top slots arranged in two rows.
-      Base sits on desk, stable footprint ~40 mm deep. All slots open to top for easy insertion/removal.
-      Lowered rim at top for finger access to pull cards out.
+Spec: Front row (-Y): USB sticks standing on their plugs, then microSD cards. Back row: SD cards. Every pocket has its own depth, so
+that each item stands up far enough to grip: SD 17 mm, microSD 7 mm, USB sticks with their whole body.
 Dimensions:
-  - USB-A plug: 12 × 4.5 mm cross-section  STANDARD (USB spec), pocket depth ~12 mm  MEASURED
-  - SD card: 24 × 2.1 mm  STANDARD (SD spec), pocket depth ~15 mm  MEASURED
-  - MicroSD card: 11 × 1.0 mm  STANDARD (SD spec), pocket depth ~8 mm  MEASURED
-  - Slot clearances: +0.6 mm width for slide fit  MEASURED (cadlib.FIT)
-Assumptions: USB sticks protrude ~20 mm above holder; cards protrude ~10 mm for grip.
-Risks: Thin dividers between slots (1.6 mm) might flex with force; slots too tight = cards jam, too loose = rattle.
-Accept tests: All slots open to top (0 sealed cavities); stable base ≥12 deg tip angle; outer walls ≥3 mm thick.
+  - USB-A plug 12 x 4.5 mm, 12 long; pocket 12 deep  STANDARD USB 2.0
+  - SD card 32 x 24 x 2.1 mm; pocket 15 deep  STANDARD SD specification
+  - microSD card 15 x 11 x 1.0 mm; pocket 8 deep  STANDARD SD specification
+  - Pocket = item + 0.6 mm (0.3 mm of play per side)  DESIGN
+  - USB pitch 22 mm: a limit, not a fit: stick bodies up to 20 mm wide stand side by side  DESIGN
+  - Rows 15 mm apart (room for fingers), floor 4 mm under the deepest pocket  DESIGN
+Assumptions: sticks with a normal metal plug, not the flat boards without a shell (they stand loose).
+Loads: none (sticks and cards weigh a few grams).
+Risks: a stick wider than 20 mm covers its neighbour's pocket. Blobs in the 1.6 mm microSD slot make a card jam: clean the slot
+with a card-thin blade.
+Accept: every card and stick drops in under its own weight and can be pulled out with two fingers.
 """
 
 from build123d import *
 
 from cadlib import *
 
+CLEAR = 0.6              # total play per pocket
+
+# item width, thickness, pocket depth
+USB_W, USB_T, USB_DEPTH = 12.0, 4.5, 12.0
+SD_W, SD_T, SD_DEPTH = 24.0, 2.1, 15.0
+MICROSD_W, MICROSD_T, MICROSD_DEPTH = 11.0, 1.0, 8.0
+
+NUM_USB, NUM_SD, NUM_MICROSD = 4, 3, 3
+USB_BODY_W = 20.0        # widest stick body that does not touch its neighbour
+USB_PITCH = USB_BODY_W + 2.0
+MICROSD_PITCH = 16.0
+SD_PITCH = 44.0
+ROW_GAP = 15.0           # centre to centre
+FLOOR_T = 4.0
+LENGTH = 141.0
+DEPTH = 32.0
+HEIGHT = FLOOR_T + SD_DEPTH
+
+FRONT_Y, BACK_Y = -ROW_GAP / 2, ROW_GAP / 2
+USB_X = [-LENGTH / 2 + 13 + i * USB_PITCH for i in range(NUM_USB)]
+MICROSD_X = [USB_X[-1] + 19 + i * MICROSD_PITCH for i in range(NUM_MICROSD)]
+SD_X = [(i - (NUM_SD - 1) / 2) * SD_PITCH for i in range(NUM_SD)]
+POCKETS = ([("USB", x, FRONT_Y, USB_W, USB_T, USB_DEPTH) for x in USB_X]
+           + [("microSD", x, FRONT_Y, MICROSD_W, MICROSD_T, MICROSD_DEPTH) for x in MICROSD_X]
+           + [("SD", x, BACK_Y, SD_W, SD_T, SD_DEPTH) for x in SD_X])
+
+
+def pocket_probes() -> list[dict]:
+    """Each pocket: open for the item down to its own floor, and solid right below that floor."""
+    probes = []
+    for name, x, y, w, t, depth in POCKETS:
+        floor = HEIGHT - depth
+        for dx in (-(w - t) / 2, (w - t) / 2):
+            probes.append(dict(kind="free", a=(x + dx, y, HEIGHT + 1), b=(x + dx, y, floor + 0.1), d=t, what=f"{name} pocket"))
+        probes.append(dict(kind="solid", a=(x, y, floor - 0.1), b=(x, y, floor - 3), d=t, what=f"{name} pocket floor"))
+    return probes
+
+
 META = dict(
     material="PLA",
     quality="standard",
     standing=True,
-    loads=[
-        dict(at=(0, 0, 40), grams=10),
-    ],
-    print_orientation="auto",
-    supports="auto",
+    loads=[],
+    print_orientation=(0, 0, 0),
+    supports="off",
     brim="auto",
+    probes=pocket_probes(),
 )
-
-# USB-A stick dimensions (STANDARD: USB spec)
-USB_WIDTH = 12.0
-USB_THICKNESS = 4.5
-USB_DEPTH = 12.0  # Pocket depth for USB-A plug
-USB_CLEAR = 0.6
-
-# SD card dimensions (STANDARD: SD spec)
-SD_WIDTH = 24.0
-SD_THICKNESS = 2.1
-SD_DEPTH = 15.0  # Pocket depth for SD card
-SD_CLEAR = 0.6
-
-# MicroSD card dimensions (STANDARD: SD spec)
-MICROSD_WIDTH = 11.0
-MICROSD_THICKNESS = 1.0
-MICROSD_DEPTH = 8.0  # Pocket depth for microSD card
-MICROSD_CLEAR = 0.6
-
-# Layout (two rows for stability)
-NUM_USB = 4
-NUM_SD = 3
-NUM_MICROSD = 3
-DIVIDER_WALL = 1.6
-OUTER_WALL = 3.5
-BASE_HEIGHT = 4.0
-HOLDER_HEIGHT = 32.0
-RIM_HEIGHT = 2.0  # Lowered rim at top for finger access
 
 
 def build() -> Part:
-    # Calculate widths for each section
-    usb_slot_w = USB_WIDTH + USB_CLEAR
-    sd_slot_w = SD_WIDTH + SD_CLEAR
-    microsd_slot_w = MICROSD_WIDTH + MICROSD_CLEAR
-    
-    # Two rows: front row (USB + SD), back row (microSD)
-    # Front row width
-    front_row_slots = NUM_USB + NUM_SD
-    front_width = (NUM_USB * usb_slot_w + (NUM_USB - 1) * DIVIDER_WALL + 
-                   DIVIDER_WALL + 
-                   NUM_SD * sd_slot_w + (NUM_SD - 1) * DIVIDER_WALL)
-    
-    # Back row width
-    back_width = NUM_MICROSD * microsd_slot_w + (NUM_MICROSD - 1) * DIVIDER_WALL
-    
-    total_width = max(front_width, back_width) + 2 * OUTER_WALL
-    
-    # Slot depths in Y direction
-    usb_slot_d = USB_THICKNESS + USB_CLEAR
-    sd_slot_d = SD_THICKNESS + SD_CLEAR
-    microsd_slot_d = MICROSD_THICKNESS + MICROSD_CLEAR
-    
-    # Two rows with spacing
-    row_spacing = 8.0
-    front_row_y = row_spacing / 2
-    back_row_y = -row_spacing / 2
-    
-    total_depth = max(usb_slot_d, sd_slot_d) + microsd_slot_d + row_spacing + 2 * OUTER_WALL
-    total_height = BASE_HEIGHT + HOLDER_HEIGHT
-    
-    # Base - use top_radius=0 to avoid overhangs on rounded top corners
-    base = rounded_box(total_width, total_depth, total_height, 
-                      radius=2.5, top_radius=0, bottom_chamfer=0.4)
-    
-    # Create slot cutters - MUST extend past the top to create open slots
-    slots = []
-    
-    # Front row: USB slots (left side)
-    x_pos = -total_width/2 + OUTER_WALL
-    for i in range(NUM_USB):
-        slot_x = x_pos + usb_slot_w/2
-        # Extend cutter well beyond holder height to open the top
-        cutter = Box(usb_slot_w, usb_slot_d, total_height + 10, 
-                    align=(Align.CENTER, Align.CENTER, Align.MIN))
-        cutter = Pos(slot_x, front_row_y, BASE_HEIGHT) * cutter
-        slots.append(cutter)
-        x_pos += usb_slot_w + DIVIDER_WALL
-    
-    # Front row: SD card slots (right side)
-    x_pos += DIVIDER_WALL
-    for i in range(NUM_SD):
-        slot_x = x_pos + sd_slot_w/2
-        cutter = Box(sd_slot_w, sd_slot_d, total_height + 10,
-                    align=(Align.CENTER, Align.CENTER, Align.MIN))
-        cutter = Pos(slot_x, front_row_y, BASE_HEIGHT) * cutter
-        slots.append(cutter)
-        x_pos += sd_slot_w + DIVIDER_WALL
-    
-    # Back row: MicroSD card slots (centered)
-    x_pos = -back_width/2
-    for i in range(NUM_MICROSD):
-        slot_x = x_pos + microsd_slot_w/2
-        cutter = Box(microsd_slot_w, microsd_slot_d, total_height + 10,
-                    align=(Align.CENTER, Align.CENTER, Align.MIN))
-        cutter = Pos(slot_x, back_row_y, BASE_HEIGHT) * cutter
-        slots.append(cutter)
-        x_pos += microsd_slot_w + DIVIDER_WALL
-    
-    # Subtract all slots
-    result = base
-    for slot in slots:
-        result = result - slot
-    
-    # Add lowered rim cutters at top for finger access
-    rim_cutter_front = Box(total_width + 1, usb_slot_d + sd_slot_d + 2, RIM_HEIGHT + 1,
-                           align=(Align.CENTER, Align.CENTER, Align.MIN))
-    rim_cutter_front = Pos(0, front_row_y, total_height - RIM_HEIGHT) * rim_cutter_front
-    
-    rim_cutter_back = Box(back_width + 2 * OUTER_WALL, microsd_slot_d + 2, RIM_HEIGHT + 1,
-                          align=(Align.CENTER, Align.CENTER, Align.MIN))
-    rim_cutter_back = Pos(0, back_row_y, total_height - RIM_HEIGHT) * rim_cutter_back
-    
-    result = result - rim_cutter_front - rim_cutter_back
-    
-    return result
+    block = rounded_box(LENGTH, DEPTH, HEIGHT, radius=2.5)
+    block = chamfer(block.edges().group_by(Axis.Z)[-1], 0.8)
+    for _, x, y, w, t, depth in POCKETS:
+        block -= Pos(x, y, HEIGHT - depth) * Box(w + CLEAR, t + CLEAR, depth + 1, align=ON_BED)
+    return block

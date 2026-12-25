@@ -19,12 +19,12 @@ Loads: none in use beyond hand forces and the plug clamp (compression through th
 Mechanism: none (two clearance eyes). No snap, thread or press fit.
 
 Dimensions:
-  elbow centre distance 150.0          MEASURED (standard for wall mixers; Hansgrohe data sheet: 150 +- 12 mm,
+  elbow centre distance 150.0          STANDARD (wall mixers; Hansgrohe data sheet: 150 +- 12 mm,
                                         the tap's S-unions absorb the +-12)
-  G1/2 thread major diameter 20.955    MEASURED (ISO 228-1)
-  eye diameter 21.5 printed            derived: thread + 0.55 (EYE_CLEAR); worst-case pitch error +-0.55 mm
-  eye lug thickness 4.0                free (uses 4 mm of the plug's >= 10 mm thread, >= 3 turns remain)
-  bar 190 x 40, beam 9 deep            free (no mating feature)
+  G1/2 thread major diameter 20.955    STANDARD ISO 228-1
+  eye diameter 21.5 printed            DESIGN: thread + 0.55 (EYE_CLEAR); worst-case pitch error +-0.55 mm
+  eye lug thickness 4.0                DESIGN (uses 4 mm of the plug's >= 10 mm thread, >= 3 turns remain)
+  bar 190 x 40, beam 9 deep            DESIGN (no mating feature)
 Assumptions: the plug / nipple has a collar or flange >= 26 mm that clamps the lug (plastic site plugs do; a
   24 mm hex or a bare nipple bears on ~1 mm only: add a 3/4" tap washer or a backnut). The lug is flat for
   19 mm around each eye axis, so collars up to 38 mm seat flat; wing handles turn above the 9 mm beam.
@@ -62,8 +62,8 @@ META = dict(
 )
 
 # Parameters (mm)
-PITCH = 150.0          # MEASURED: wall-mixer connection centres
-G12_MAJOR = 20.955     # MEASURED: G1/2 thread major diameter, ISO 228-1
+PITCH = 150.0          # STANDARD: wall-mixer connection centres
+G12_MAJOR = 20.955     # STANDARD: G1/2 thread major diameter, ISO 228-1
 EYE_CLEAR = 0.55       # diametral clearance of the eye over the thread
 BAR_W = 40.0           # bar width (vertical extent on the wall)
 PLATE_T = 2.0          # web thickness inside the beam
@@ -78,6 +78,22 @@ TEXT_DEPTH = 0.6
 CENTRE_GROOVE_W = 0.8
 
 BAR_L = PITCH + BAR_W  # semicircular ends concentric with the eyes
+
+
+def _probes() -> list[dict]:
+    def across(kind, x, z, d, what):          # room side -> wall side
+        return dict(kind=kind, a=(x, -BEAM_H - 1, z), b=(x, 1, z), d=d, what=what)
+
+    mid = BAR_W / 2
+    return [
+        *[across("hole", sx * PITCH / 2, mid, G12_MAJOR, f"G1/2 eye {side}") for sx, side in ((-1, "left"), (1, "right"))],
+        *[across("free", x, z, 0.6, f"V notch {what} {edge}")
+          for x, what in ((-PITCH / 2, "left eye"), (0, "tap axis"), (PITCH / 2, "right eye"))
+          for z, edge in ((BAR_W - NOTCH / 2, "top"), (NOTCH / 2, "bottom"))],
+    ]
+
+
+META["probes"] = _probes()
 
 
 def _flat() -> Part:
@@ -109,7 +125,7 @@ def _flat() -> Part:
         bar -= Pos(sx * PITCH / 2, 0, -1) * Cylinder(eye_d / 2, BEAM_H + 2, align=ON_BED)
 
     # V notches: tap axis (x = 0) and both eye axes, on the top and bottom edges, full depth
-    vee = extrude(Polygon((-NOTCH, 0), (NOTCH, 0), (0, -NOTCH), align=None), BEAM_H + 2)
+    vee = extrude(Polygon((0, -NOTCH), (NOTCH, 0), (-NOTCH, 0), align=None), BEAM_H + 2)   # counter-clockwise: extrudes up
     for x in (-PITCH / 2, 0, PITCH / 2):
         bar -= Pos(x, BAR_W / 2, -1) * vee
         bar -= Pos(x, -BAR_W / 2, -1) * (Rot(0, 0, 180) * vee)

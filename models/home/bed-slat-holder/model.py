@@ -85,5 +85,5 @@ def build() -> Part:
         relief = Pos(sx, BACK_T, SCREW_Z) * Rot(-90, 0, 0) * Cylinder(
             CSK_D / 2, 2, align=(Align.CENTER, Align.CENTER, Align.MIN)
         )
-        part = part - shank - cone - relief
+        part = part - shank - cone - relief  # cut: optional (relief is air in front of the wing)
     return part

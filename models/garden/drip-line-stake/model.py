@@ -75,7 +75,7 @@ def stake(tube_od: float) -> Part:
     )
     mouth_z = zc + (r_in ** 2 - (mouth / 2) ** 2) ** 0.5 - 0.2
     part -= Pos(0, 0, mouth_z) * extrude(Plane.XZ * cut, CLIP_T + 1, dir=(0, 1, 0))
-    part -= Pos(0, -0.5, mouth_z - 1) * Box(mouth, CLIP_T + 2, r_out, align=(Align.CENTER, Align.MIN, Align.MIN))
+    part -= Pos(0, -0.5, mouth_z - 1) * Box(mouth, CLIP_T + 2, r_out, align=(Align.CENTER, Align.MIN, Align.MIN))  # cut: optional (4 mm mouth is already open)
     part -= Pos(0, 0, zc) * Cylinder(r_in, 3 * CLIP_T, rotation=(90, 0, 0))
     # size label sunk into the top face of the wing
     txt = label(f"{tube_od:g}", size=LABEL_SIZE, depth=0.6)

@@ -1,6 +1,10 @@
 {
  "model": "umbrella-drip-stand",
  "verdict": "PASS",
+ "ready": true,
+ "open": [],
+ "audit_version": 2,
+ "source": "bbf2a70594a8b249",
  "checks": [
   {
    "name": "build",
@@ -11,15 +15,15 @@
   {
    "name": "mesh",
    "status": "OK",
-   "summary": "79.37 cm3, bbox 150x150x35 mm, 1 body, 1676 tris",
+   "summary": "99.83 cm3, bbox 150x150x35 mm, 1 body, 1684 tris",
    "facts": {
     "watertight": true,
     "winding_ok": true,
     "bodies": 1,
     "declared": 1,
     "cavities": 0,
-    "volume_cm3": 79.37,
-    "triangles": 1676,
+    "volume_cm3": 99.83,
+    "triangles": 1684,
     "bbox_mm": [
      150.0,
      150.0,
@@ -38,9 +42,9 @@
   {
    "name": "walls",
    "status": "OK",
-   "summary": "thinnest ~2.50 mm (p2), median 2.5 mm",
+   "summary": "thinnest ~2.48 mm (p2), median 2.5 mm",
    "facts": {
-    "p2_mm": 2.5,
+    "p2_mm": 2.48,
     "median_mm": 2.5,
     "area_pct_below_fail": 0.0,
     "area_pct_below_warn": 0.0
@@ -49,34 +53,44 @@
   {
    "name": "spec",
    "status": "OK",
-   "summary": "all dims MEASURED, assumptions+risks stated",
+   "summary": "no UNVERIFIED dims, assumptions+risks stated",
    "facts": {
-    "unverified": 0
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "probe",
+   "status": "OK",
+   "summary": "28 passed: closed floor 1, closed floor 2, closed floor 3, closed floor 4, closed floor 5, closed floor 6, ...",
+   "facts": {
+    "probes": 28,
+    "failed": 0
    }
   },
   {
    "name": "use",
    "status": "OK",
-   "summary": "tips at 42.3 deg toward -X incl. 300 g load (COM margin 74.5 mm)",
+   "summary": "tips at 82.6 deg toward +X (COM margin 74.5 mm)",
    "facts": {
-    "part_g": 77.4,
+    "part_g": 96.1,
     "com_mm": [
-     -0.0,
      0.0,
-     82.0
+     -0.0,
+     9.7
     ],
-    "tip_deg": 42.3,
+    "tip_deg": 82.6,
     "margin_mm": 74.5,
-    "weak_side": "-X"
+    "weak_side": "+X"
    }
   },
   {
    "name": "orient",
    "status": "OK",
-   "summary": "as modeled: support 0.0 cm2, overhang 0.6 cm2, contact 114.1 cm2, h 35 mm [next: stable face 711.3; stable face 711.3]",
+   "summary": "fixed rot (0, 0, 0): support 0.0 cm2, overhang 0.5 cm2, contact 174.7 cm2, h 35 mm",
    "facts": {
-    "chosen": "as modeled",
-    "score": -5.66
+    "chosen": "fixed rot (0, 0, 0)",
+    "score": 0.0
    }
   },
   {
@@ -90,38 +104,30 @@
   },
   {
    "name": "strength",
-   "status": "OK",
-   "summary": "~0.0 MPa peak vs 22 MPa Z (across layers), safety factor ~11438.0 near [-0.0, -0.0, 32.6] [rough beam estimate, solid section]",
-   "facts": {
-    "stress_mpa": 0.0,
-    "allowed_mpa": 22.0,
-    "safety_factor": 11438.04,
-    "at_xyz": [
-     -0.0,
-     -0.0,
-     32.6
-    ]
-   }
+   "status": "SKIP",
+   "summary": "see `Loads:` in the docstring",
+   "facts": {}
   },
   {
    "name": "slice",
    "status": "OK",
-   "summary": "2h04m, 77.4 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "summary": "2h16m, 96.1 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
    "facts": {
-    "seconds": 7462,
-    "grams": 77.4,
+    "seconds": 8173,
+    "grams": 96.1,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C",
+    "printer": "h2c"
    }
   },
   {
    "name": "cost",
    "status": "WARN",
-   "summary": "cost: ~77 g, 124 min, ~EUR 1.70; first print risk: HIGH; print a small prototype coupon of the critical features first",
+   "summary": "cost: ~96 g, 136 min, ~EUR 2.11; first print risk: HIGH; offer a test piece of the critical feature first",
    "facts": {
-    "grams": 77.4,
-    "minutes": 124,
-    "price": 1.7,
+    "grams": 96.1,
+    "minutes": 136,
+    "price": 2.11,
     "risk": "HIGH"
    }
   }

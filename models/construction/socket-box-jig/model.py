@@ -26,28 +26,28 @@ Mechanism:
   against the bar. One pin hole per end fixes the bar to the wall temporarily (nail / screw).
 
 Dimensions:
-  box pitch 71.0  MEASURED (standard, DIN 49073; user confirmed the box type)
-  device screw spacing 60.0  MEASURED (standard, DIN 49073; user confirmed the box type)
+  box pitch 71.0  STANDARD DIN 49073 (user confirmed the box type)
+  device screw spacing 60.0  STANDARD DIN 49073
   core hole diameter 68.0  MEASURED (user; reference only, not modelled)
-  distance between outer marking holes 142.0  MEASURED (= 2 x pitch, fixed by this file)
-  slot width 4.5 nominal  MEASURED (M4 clearance hole, cadlib table; cutter drawn 4.7 for print shrink)
-  slot length overall 6.5  MEASURED (fixed by this file)
+  distance between outer marking holes 142.0  DESIGN (= 2 x pitch, fixed by this file)
+  slot width 4.5 nominal  DESIGN (M4 clearance hole; cutter drawn 4.7 for print shrink)
+  slot length overall 6.5  DESIGN (fixed by this file)
   device screw: thread about 3.2, head about 6  UNVERIFIED (from memory, no box at hand; only the clamping
     job depends on it, marking does not. Not gated behind a separate fit gauge because this 19 g jig is
     itself the cheapest gauge: do the one-box Accept test before plastering; fallback = M4 washers)
-  slot centres x = -101, -41, -30, +30, +41, +101 at y = 0  MEASURED (= box centre +/- 30.0)
-  web between neighbouring slots (30 / 41) 4.5  MEASURED (fixed by this file)
-  marking hole 4.0 nominal  MEASURED (fixed by this file; drawn 4.2 for print shrink)
-  marking hole centres x = -71, 0, +71 at y = 0  MEASURED (= pitch)
-  V notch depth 2.0, 90 deg, 4.0 wide at the edge, both long edges  MEASURED (fixed by this file)
-  wall pin hole 4.5 nominal  MEASURED (fixed by this file; drawn 4.7 for print shrink)
-  wall pin hole centres x = -110, +110 at y = 0  MEASURED (fixed by this file)
-  bar length 232.0  MEASURED (fixed by this file)
-  bar width 30.0  MEASURED (fixed by this file)
-  bar thickness 4.0  MEASURED (fixed by this file)
-  corner radius 4.0  MEASURED (fixed by this file)
-  bottom edge chamfer 0.4  MEASURED (fixed by this file)
-  label "71" about 5.6 tall, 0.6 deep, top face at x = +56  MEASURED (fixed by this file)
+  slot centres x = -101, -41, -30, +30, +41, +101 at y = 0  DESIGN (= box centre +/- 30.0)
+  web between neighbouring slots (30 / 41) 4.5  DESIGN (fixed by this file)
+  marking hole 4.0 nominal  DESIGN (fixed by this file; drawn 4.2 for print shrink)
+  marking hole centres x = -71, 0, +71 at y = 0  DESIGN (= pitch)
+  V notch depth 2.0, 90 deg, 4.0 wide at the edge, both long edges  DESIGN (fixed by this file)
+  wall pin hole 4.5 nominal  DESIGN (fixed by this file; drawn 4.7 for print shrink)
+  wall pin hole centres x = -110, +110 at y = 0  DESIGN (fixed by this file)
+  bar length 232.0  DESIGN (fixed by this file)
+  bar width 30.0  DESIGN (fixed by this file)
+  bar thickness 4.0  DESIGN (fixed by this file)
+  corner radius 4.0  DESIGN (fixed by this file)
+  bottom edge chamfer 0.4  DESIGN (fixed by this file)
+  label "71" about 5.6 tall, 0.6 deep, top face at x = +56  DESIGN (fixed by this file)
 
 Assumptions:
   Boxes are round German-style flush-mount boxes for a 68 mm core hole with two device screws on
@@ -122,6 +122,22 @@ def _centres():
     return [(i - (GANGS - 1) / 2) * PITCH for i in range(GANGS)]
 
 
+def _probes():
+    """Every hole open, every pencil notch there, wide enough for the 3.2 mm device screw."""
+    def down(kind, x, y, d, what):
+        return dict(kind=kind, a=(x, y, BAR_T + 1), b=(x, y, -1), d=d, what=what)
+
+    found = [down("hole", x, 0, PIN_D - 0.5, "wall pin") for x in (-PIN_X, PIN_X)]
+    for i, cx in enumerate(_centres(), 1):
+        found.append(down("hole", cx, 0, MARK_D - 0.2, f"marking hole {i}"))
+        found += [down("slot", cx + sx, 0, 4.0, f"device screw, box {i}") for sx in (-SCREW_SPACING / 2, SCREW_SPACING / 2)]
+        found += [down("free", cx, sy * (BAR_W / 2 - 1.0), 1.0, f"V notch, box {i}") for sy in (-1, 1)]
+    return found
+
+
+META["probes"] = _probes()
+
+
 def _through_hole(d, x):
     return Pos(x, 0, BAR_T / 2) * Cylinder(hole_d(d) / 2, BAR_T + 2 * CUT)
 
@@ -129,8 +145,8 @@ def _through_hole(d, x):
 def _notch(x, side):
     """V notch cutter in the long edge at y = side * BAR_W / 2, tip pointing into the bar."""
     e = 0.5  # overshoot outside the edge
-    tri = Polygon(
-        (-(NOTCH_DEPTH + e), e), (NOTCH_DEPTH + e, e), (0, -NOTCH_DEPTH), align=None
+    tri = Polygon(      # counter-clockwise, or extrude goes down
+        (0, -NOTCH_DEPTH), (NOTCH_DEPTH + e, e), (-(NOTCH_DEPTH + e), e), align=None
     )
     solid = extrude(tri, BAR_T + 2 * CUT)
     if side < 0:
