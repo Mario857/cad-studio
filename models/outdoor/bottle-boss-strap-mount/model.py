@@ -21,16 +21,16 @@ Mechanism: screw through plastic into the frame's own metal thread (docs/mechani
   here >= 8 mm wall and 3.5 mm under the head). No printed threads, no snap.
 
 Dimensions:
-  boss pitch 64.0                          MEASURED (bicycle bottle-cage boss standard, M5 x 0.8 at 64 mm)
-  bolt clearance hole 5.5                  MEASURED (cadlib objects m5-screw clear_hole)
-  one hole elongated +2.0 along the frame  MEASURED (own tolerance choice: takes 63-65 mm boss pitch)
-  head counterbore 12.5 dia x 4.0 deep     MEASURED (standards: ISO 7380-1 button head 9.5 x 2.75 and ISO 7380-2
+  boss pitch 64.0                          STANDARD (bicycle bottle-cage bosses, M5 x 0.8 at 64 mm)
+  bolt clearance hole 5.5                  STANDARD ISO 273 (cadlib objects m5-screw)
+  one hole elongated +2.0 along the frame  DESIGN (own tolerance choice: takes 63-65 mm boss pitch)
+  head counterbore 12.5 dia x 4.0 deep     STANDARD (ISO 7380-1 button head 9.5 x 2.75 and ISO 7380-2
                                            flanged button head 11.5 flange sit below the deck, also on an
                                            ISO 7089 washer 10 x 1; ISO 4762 cap head 8.5 x 5.0 stands 1 mm proud)
-  plate under the bolt head 3.5            MEASURED (design choice, no mate; sets the bolt length, see Assumptions)
-  strap slots 27.5 x 4.5, channel 4.0 high MEASURED (design choice, oversize for the 25 mm trade width of
+  plate under the bolt head 3.5            DESIGN (free choice, no mate; sets the bolt length, see Assumptions)
+  strap slots 27.5 x 4.5, channel 4.0 high DESIGN (free choice, oversize for the 25 mm trade width of
                                            hook-and-loop / webbing straps up to 2.5 mm thick; not a tight fit)
-  plate 90 x 37 x 7.5, ends 20 wide        MEASURED (design choice, no mate)
+  plate 90 x 37 x 7.5, ends 20 wide        DESIGN (free choice, no mate)
 Assumptions (one line each, correct me if wrong):
   - the bolts are yours: stock cage bolts are assumed to be M5 x 12 or longer with a button, flanged button
     or cap head. Check before printing: the bolt must reach >= 5 mm into the boss with 3.5 mm of plate under
@@ -72,15 +72,17 @@ META = dict(
     material="PETG",
     quality="strong",
     standing=False,
-    loads=[dict(at=(0, 0, 35), grams=500)],
-    force=[dict(at=(0, 0, 4.0), newtons=80, dir=(0, 0, 1))],
+    # The deck is held at both ends of the channel: each end carries half, with the moment F*L/8 = F/2 * L/4. So half the
+    # load, a quarter of the 31 mm span away from the section beside the strap slots.
+    loads=[dict(at=(5.25, 0, 7.5), grams=250, root=((13.0, 0, 5.75), (1, 0, 0)))],
+    force=[dict(at=(5.25, 0, 4.0), newtons=40, dir=(0, 0, 1), root=((13.0, 0, 5.75), (1, 0, 0)))],
     print_orientation=(180, 0, 0),  # deck on the bed: channel becomes an open pocket, load runs along layers
     supports="off",                 # stepped-bridge counterbores, see docstring "Print:"
     brim="auto",
 )
 
 # Parameters
-BOSS_PITCH = 64.0                               # MEASURED bottle-boss standard
+BOSS_PITCH = 64.0                               # STANDARD bottle bosses
 BOLT_D = obj("m5-screw")["clear_hole"]          # 5.5
 HOLE_PLAY = 2.0                                 # extra length of the second bolt hole along X
 HEAD_D = 12.5                                   # counterbore: 11.5 flanged button / 9.5 button / 8.5 cap
@@ -99,6 +101,30 @@ CHANNEL_H = 4.0
 CHANNEL_R = 1.5                                 # fillet at the channel roots
 LAYER = 0.2                                     # layer height of the sliced process (see report slice line)
 EDGE_CHAMFER = 0.4
+
+
+SLOT_Y = WIDTH / 2 - BAR_W - STRAP_SLOT_W / 2
+DECK_Z = (CHANNEL_H + THICK) / 2                # middle of the deck over the channel
+
+
+def _probes() -> list[dict]:
+    found = []
+    for x, side in ((-BOSS_PITCH / 2, "round"), (BOSS_PITCH / 2, "long")):
+        floor = THICK - HEAD_DEPTH
+        found += [
+            dict(kind="slot", a=(x, 0, THICK + 1), b=(x, 0, -1), d=5.0, what=f"M5 bolt, {side} hole"),
+            dict(kind="free", a=(x, 0, THICK + 60), b=(x, 0, floor + 0.1), d=11.5, what=f"bolt head and key, {side} hole"),
+            *[dict(kind="solid", a=(x, y, 0.1), b=(x, y, floor - 0.1), d=1.5, what=f"plate under the head, {side} hole")
+              for y in (-4.5, 4.5)],
+        ]
+    for x in (-10, 0, 10):
+        found += [dict(kind="free", a=(x, sy * SLOT_Y, THICK + 1), b=(x, sy * SLOT_Y, -1), d=4.0, what="strap slot") for sy in (-1, 1)]
+        found.append(dict(kind="free", a=(x, -SLOT_Y - 1, 2.0), b=(x, SLOT_Y + 1, 2.0), d=3.5, what="strap path under the deck"))
+    found.append(dict(kind="solid", a=(-CHANNEL_L / 2, 0, DECK_Z), b=(CHANNEL_L / 2, 0, DECK_Z), d=3.0, what="deck over the channel"))
+    return found
+
+
+META["probes"] = _probes()
 
 
 def _footprint(d: float, play: float):
@@ -121,9 +147,9 @@ def _bolt_cutter(play: float) -> Part:
 
 def build() -> Part:
     hl, hw, he = LENGTH / 2, WIDTH / 2, END_WIDTH / 2
-    outline = Polygon(
-        (-hl, -he), (-hl, he), (-MID_HALF, hw), (MID_HALF, hw),
-        (hl, he), (hl, -he), (MID_HALF, -hw), (-MID_HALF, -hw),
+    outline = Polygon(                       # counter-clockwise, or extrude goes down and every cutter misses
+        (-hl, -he), (-MID_HALF, -hw), (MID_HALF, -hw), (hl, -he),
+        (hl, he), (MID_HALF, hw), (-MID_HALF, hw), (-hl, he),
         align=None,
     )
     outline = fillet(outline.vertices(), CORNER_R)
@@ -139,7 +165,7 @@ def build() -> Part:
     # strap slots through the deck
     slot_box = Box(STRAP_SLOT_L, STRAP_SLOT_W, THICK + 2, align=ON_BED)
     slot_box = fillet(slot_box.edges().filter_by(Axis.Z), 1.0)
-    y_slot = hw - BAR_W - STRAP_SLOT_W / 2
+    y_slot = SLOT_Y
     for sy in (-1, 1):
         part -= Pos(0, sy * y_slot, -1) * slot_box
 

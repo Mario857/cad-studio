@@ -1,6 +1,10 @@
 {
  "model": "bottle-boss-strap-mount",
  "verdict": "PASS",
+ "ready": true,
+ "open": [],
+ "audit_version": 2,
+ "source": "29e1bebceb3d8567",
  "checks": [
   {
    "name": "build",
@@ -11,15 +15,15 @@
   {
    "name": "mesh",
    "status": "OK",
-   "summary": "21.27 cm3, bbox 90x37x7.5 mm, 1 body, 1468 tris",
+   "summary": "14.8 cm3, bbox 90x37x7.5 mm, 1 body, 3106 tris",
    "facts": {
     "watertight": true,
     "winding_ok": true,
     "bodies": 1,
     "declared": 1,
     "cavities": 0,
-    "volume_cm3": 21.27,
-    "triangles": 1468,
+    "volume_cm3": 14.8,
+    "triangles": 3106,
     "bbox_mm": [
      90.0,
      37.0,
@@ -38,10 +42,10 @@
   {
    "name": "walls",
    "status": "OK",
-   "summary": "thinnest ~5.14 mm (p2), median 10.23 mm",
+   "summary": "thinnest ~3.10 mm (p2), median 7.89 mm",
    "facts": {
-    "p2_mm": 5.14,
-    "median_mm": 10.23,
+    "p2_mm": 3.1,
+    "median_mm": 7.89,
     "area_pct_below_fail": 0.0,
     "area_pct_below_warn": 0.0
    }
@@ -49,9 +53,19 @@
   {
    "name": "spec",
    "status": "OK",
-   "summary": "all dims MEASURED, assumptions+risks stated",
+   "summary": "no UNVERIFIED dims, assumptions+risks stated",
    "facts": {
-    "unverified": 0
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "probe",
+   "status": "OK",
+   "summary": "18 passed: M5 bolt, round hole, bolt head and key, round hole, plate under the head, round hole, plate under the head, round hole, M5 bolt, long hole, bolt head and key, long hole, ...",
+   "facts": {
+    "probes": 18,
+    "failed": 0
    }
   },
   {
@@ -63,7 +77,7 @@
   {
    "name": "orient",
    "status": "OK",
-   "summary": "fixed rot (180, 0, 0): support 2.5 cm2, overhang 2.6 cm2, contact 25.4 cm2, h 8 mm",
+   "summary": "fixed rot (180, 0, 0): support 2.1 cm2, overhang 2.2 cm2, contact 22.7 cm2, h 8 mm",
    "facts": {
     "chosen": "fixed rot (180, 0, 0)",
     "score": 0.0
@@ -72,7 +86,7 @@
   {
    "name": "support",
    "status": "WARN",
-   "summary": "supports off, brim off; 2.5 cm2 needs support but supports=off",
+   "summary": "supports off, brim off; 2.1 cm2 needs support but supports=off",
    "facts": {
     "supports": false,
     "brim": false
@@ -81,37 +95,38 @@
   {
    "name": "strength",
    "status": "OK",
-   "summary": "~0.0 MPa peak vs 22 MPa Z (across layers), safety factor ~712.0 near [0.0, 0.0, -0.2] [rough beam estimate, solid section]",
+   "summary": "~8.4 MPa peak vs 45 MPa XY (along layers), safety factor ~5.4 near [13.0, -0.0, 5.8] [beam at declared root, 2 loads together, solid section]",
    "facts": {
-    "stress_mpa": 0.03,
-    "allowed_mpa": 22.0,
-    "safety_factor": 711.96,
+    "stress_mpa": 8.41,
+    "allowed_mpa": 45.0,
+    "safety_factor": 5.35,
     "at_xyz": [
-     0.0,
-     0.0,
-     -0.2
+     13.0,
+     -0.0,
+     5.8
     ]
    }
   },
   {
    "name": "slice",
    "status": "OK",
-   "summary": "20m, 17.1 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "summary": "23m, 14.1 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
    "facts": {
-    "seconds": 1209,
-    "grams": 17.1,
+    "seconds": 1355,
+    "grams": 14.1,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C",
+    "printer": "h2c"
    }
   },
   {
    "name": "cost",
    "status": "OK",
-   "summary": "cost: ~17 g, 20 min, ~EUR 0.38; first print risk: MEDIUM",
+   "summary": "cost: ~14 g, 23 min, ~EUR 0.31; first print risk: MEDIUM",
    "facts": {
-    "grams": 17.1,
-    "minutes": 20,
-    "price": 0.38,
+    "grams": 14.1,
+    "minutes": 23,
+    "price": 0.31,
     "risk": "MEDIUM"
    }
   }
