@@ -1,6 +1,12 @@
 {
  "model": "bottle-opener",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec"
+ ],
+ "audit_version": 2,
+ "source": "164f4c78b81b8e5c",
  "checks": [
   {
    "name": "build",
@@ -10,22 +16,21 @@
   },
   {
    "name": "mesh",
-   "status": "WARN",
-   "summary": "61.09 cm3, bbox 55x44x100 mm, 3 body, 764 tris \u2014 3 bodies but build() declares 1 part: smallest is 1680.0 mm3 at (-14.5, 18.0, 50.0); stray solid / missing union, or return a list if they are separate parts",
+   "status": "OK",
+   "summary": "57.43 cm3, bbox 40x53.1x100 mm, 1 body, 1808 tris",
    "facts": {
     "watertight": true,
     "winding_ok": true,
-    "bodies": 3,
+    "bodies": 1,
     "declared": 1,
     "cavities": 0,
-    "volume_cm3": 61.09,
-    "triangles": 764,
+    "volume_cm3": 57.43,
+    "triangles": 1808,
     "bbox_mm": [
-     55.0,
-     44.0,
+     40.0,
+     53.1,
      100.0
-    ],
-    "smallest_body_mm3": 1680.0
+    ]
    }
   },
   {
@@ -39,32 +44,36 @@
   {
    "name": "walls",
    "status": "OK",
-   "summary": "thinnest ~5.89 mm (p2), median 9.79 mm",
+   "summary": "thinnest ~1.84 mm (p2), median 9.52 mm",
    "facts": {
-    "p2_mm": 5.89,
-    "median_mm": 9.79,
+    "p2_mm": 1.84,
+    "median_mm": 9.52,
     "area_pct_below_fail": 0.0,
-    "area_pct_below_warn": 0.3,
+    "area_pct_below_warn": 0.1,
     "thin_example_xyz": [
-     9.2,
-     -3.3,
-     0.5
+     -0.7,
+     40.6,
+     52.3
     ]
    }
   },
   {
    "name": "spec",
-   "status": "OK",
-   "summary": "all dims MEASURED, assumptions+risks stated",
+   "status": "WARN",
+   "summary": "1 UNVERIFIED dim(s): print a fit gauge/coupon first, ask user to confirm",
    "facts": {
-    "unverified": 0
+    "unverified": 1,
+    "mistagged": 0
    }
   },
   {
-   "name": "fit",
+   "name": "probe",
    "status": "OK",
-   "summary": "3 parts print separately, closest pair 8.00 mm",
-   "facts": {}
+   "summary": "11 passed: top screw, top screw head, top screw driver, bottom screw, bottom screw head, bottom screw driver, ...",
+   "facts": {
+    "probes": 11,
+    "failed": 0
+   }
   },
   {
    "name": "use",
@@ -75,55 +84,56 @@
   {
    "name": "orient",
    "status": "OK",
-   "summary": "as modeled: support 7.0 cm2, overhang 7.1 cm2, contact 6.9 cm2, h 100 mm [next: top down 73.3; +X down 80.3]",
+   "summary": "fixed rot (0, 90, 0): support 0.6 cm2, overhang 1.6 cm2, contact 13.2 cm2, h 40 mm",
    "facts": {
-    "chosen": "as modeled",
-    "score": 73.24
+    "chosen": "fixed rot (0, 90, 0)",
+    "score": 0.0
    }
   },
   {
    "name": "support",
    "status": "WARN",
-   "summary": "supports ON (tree), brim off for 7.0 cm2 \u2014 redesign (chamfers <=45 deg, teardrops) to avoid; wobbly on bed (tips at 0 deg)",
+   "summary": "supports off, brim off; 0.6 cm2 needs support but supports=off",
    "facts": {
-    "supports": true,
+    "supports": false,
     "brim": false
    }
   },
   {
    "name": "strength",
-   "status": "WARN",
-   "summary": "~28.6 MPa peak vs 45 MPa XY (along layers), safety factor ~1.6 near [-0.0, -7.6, 98.3] [rough beam estimate, solid section] \u2014 below target 3",
+   "status": "OK",
+   "summary": "~1.6 MPa peak vs 45 MPa XY (along layers), safety factor ~28.4 near [0.0, 46.1, 55.7] [beam at declared root, solid section]",
    "facts": {
-    "stress_mpa": 28.6,
+    "stress_mpa": 1.58,
     "allowed_mpa": 45.0,
-    "safety_factor": 1.57,
+    "safety_factor": 28.45,
     "at_xyz": [
-     -0.0,
-     -7.6,
-     98.3
+     0.0,
+     46.1,
+     55.7
     ]
    }
   },
   {
    "name": "slice",
    "status": "OK",
-   "summary": "1h57m, 55.9 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "summary": "1h07m, 46.3 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
    "facts": {
-    "seconds": 7002,
-    "grams": 55.9,
+    "seconds": 3999,
+    "grams": 46.3,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C",
+    "printer": "h2c"
    }
   },
   {
    "name": "cost",
    "status": "WARN",
-   "summary": "cost: ~56 g, 117 min, ~EUR 1.23; first print risk: HIGH; print a small prototype coupon of the critical features first",
+   "summary": "cost: ~46 g, 67 min, ~EUR 1.02; first print risk: HIGH; offer a test piece of the critical feature first",
    "facts": {
-    "grams": 55.9,
-    "minutes": 117,
-    "price": 1.23,
+    "grams": 46.3,
+    "minutes": 67,
+    "price": 1.02,
     "risk": "HIGH"
    }
   }
