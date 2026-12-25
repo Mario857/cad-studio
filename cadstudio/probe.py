@@ -31,13 +31,16 @@ SLOT_REACH = 4        # a slot must close within this many diameters
 RAYS, SECTOR = 32, 4  # directions tested; a hole is open where a whole 45 deg sector finds no wall (a saw kerf is not a gap)
 MAX_TILT = 1.75       # tan 60 deg: steepest wall a hole may cross
 FASTENER = re.compile(
-    r"\b(?:bolt_hole|insert_hole|nut_trap|pin_hole)\(|^[A-Z0-9_]*(?:SCREW|BOLT|MOUNT\w*_HOLE)\w*\s*(?::\s*\w+\s*)?=",
+    r"\b(?:wall_screw|bolt_hole|insert_hole|nut_trap|pin_hole)\(|^[A-Z0-9_]*(?:SCREW|BOLT|MOUNT\w*_HOLE)\w*\s*(?::\s*\w+\s*)?=",
     re.MULTILINE)
 # These also make drains, vents and cord eyes: they count only in a file that talks about fasteners, on a line that does not
 # name another use.
 MAYBE = re.compile(r"^(?:.*\bteardrop_hole\(|HOLE_D\s*(?::\s*\w+\s*)?=).*$", re.MULTILINE)
 FASTENER_WORD = re.compile(r"\b(?:screws?|bolts?|pins?|axles?|nails?|M\d)\b", re.IGNORECASE)
 OTHER_USE = re.compile(r"drain|vent|water|drip|outlet|tone|cord|cable|wire|twine|string|lanyard|hang|loop|\bair", re.IGNORECASE)
+
+
+SCREW_CUTTERS = ("wall_screw", "bolt_hole", "insert_hole")  # what screw_count() counts
 
 
 class ProbeError(ValueError):
@@ -240,13 +243,16 @@ def needs_probe(source: str) -> bool:
 
 
 def screw_count(source: str) -> int:
-    """Lower bound of screw positions: the largest number of times one bolt_hole/insert_hole call is repeated by loops over
-    literal lists. Calls are not added up (a stepped hole is one screw); anything conditional or computed counts once."""
+    """Lower bound of screw positions. Every `wall_screw` call with its own arguments is one screw (the same arguments
+    again are the same screw), times the literal lists it is looped over. The bare cutters bolt_hole/insert_hole are not
+    added up, because a stepped hole is one screw made of two of them: they count as the most often repeated call.
+    Anything conditional or computed counts once."""
     try:
         tree = ast.parse(source)
     except SyntaxError:
         return 0
     constants = {t.id: n.value for n in tree.body if isinstance(n, ast.Assign) for t in n.targets if isinstance(t, ast.Name)}
+    sites: dict[str, int] = {}  # wall_screw arguments -> times
 
     def size(node) -> int:
         node = constants.get(node.id) if isinstance(node, ast.Name) else node
@@ -257,12 +263,16 @@ def screw_count(source: str) -> int:
     def most(node, times: int) -> int:
         if isinstance(node, ast.If):
             times = 1
-        if isinstance(node, ast.Call) and getattr(node.func, "id", "") in ("bolt_hole", "insert_hole"):
-            return times
+        if isinstance(node, ast.Call) and (called := getattr(node.func, "id", "")) in SCREW_CUTTERS:
+            if called != "wall_screw":
+                return times
+            where = ast.dump(ast.Tuple([*node.args, *node.keywords]))
+            sites[where] = max(sites.get(where, 0), times)
+            return 0
         inside = times * size(node.iter) if isinstance(node, ast.For) else times
         return max((most(child, inside) for child in ast.iter_child_nodes(node)), default=0)
 
-    return most(tree, 1)
+    return most(tree, 1) + sum(sites.values())
 
 
 def probe_check(result, source: str) -> Check:

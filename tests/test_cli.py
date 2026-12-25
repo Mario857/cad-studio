@@ -16,6 +16,7 @@ from cadstudio.report import AUDIT_VERSION, Check, Report
 BOX = '''"""{name}: test block.
 Dimensions: side 20.0  DESIGN
 Assumptions: none
+Loads: none
 Risks: none
 """
 from build123d import *
@@ -258,6 +259,37 @@ def test_check_changed_is_strict_for_new_and_probed_models_only(git_repo):
     assert "--strict" not in git_repo.script("HEAD~1").stdout  # only touched
     git_repo.change("home/old", text="META = dict(probes=[*screw_probes(*S)])")
     assert "--strict" in git_repo.script("HEAD~1").stdout  # brought up to standard
+
+
+@pytest.mark.parametrize("text, strict", [
+    ('META = dict(\n    material="PLA",\n    probes=[\n        *screw_probes(*S, what="top"),\n    ],\n)', True),  # the usual layout
+    ('META = dict(material="PLA",\n            probes=[  # what it must do\n                dict(kind="hole")])', True),
+    ('META = {\n    "probes": [\n        dict(kind="free"),\n    ],\n}', True),
+    ("META = dict(probes=PROBES)", True),
+    ('META = dict()\nMETA["probes"] = [\n    dict(kind="solid")]', True),
+    ("META = dict(material='PLA',\n    probes=[\n    ],\n)", False),
+    ("META = dict(probes=[])  # probes=[dict(kind='hole')] later", False),
+    ('"""probes=[\n  dict(kind="hole")]"""\nMETA = dict(material="PLA")', False),  # only talks about them
+    ("META = dict(probes=[\n", True),  # does not parse: not a reason to look less closely
+])
+def test_check_changed_sees_probes_however_they_are_written(git_repo, text, strict):
+    git_repo.change("home/old")
+    git_repo.change("home/old", text=text)
+    done = git_repo.script("HEAD~1")
+    assert ("cad check home/old --no-slice --no-preview --strict" in done.stdout) is strict, done.stdout + done.stderr
+
+
+def test_check_changed_takes_the_commit_before_a_push(git_repo):
+    """CI on a push to the default branch: base = the old tip; for a new branch GitHub sends zeros."""
+    git_repo.change("home/old")
+    git_repo.change("pet/bad")
+    done = git_repo.script("0" * 40)
+    assert done.returncode == 1 and "1 model(s) checked against HEAD~1" in done.stdout and "home/old" not in done.stdout
+
+
+def test_ci_audits_models_on_pull_requests_and_pushes_to_the_default_branch():
+    workflow = (Path(cli.REPO) / ".github" / "workflows" / "test.yml").read_text()
+    assert "on: [push, pull_request]" in workflow and "default_branch" in workflow and "github.event.before" in workflow
 
 
 def test_big_first_print_is_advice_not_a_blocker():

@@ -157,6 +157,29 @@ def test_failed_slice_with_category_name_outside_the_repo(tmp_path, monkeypatch)
     assert check.status == "FAIL" and "boom" in check.summary
 
 
+def test_short_plate_is_not_published(tmp_path, monkeypatch):
+    """Fewer objects than copies: FAIL, and no .3mf in out/ that looks like the full order."""
+    work, out = tmp_path / "work", tmp_path / "out"
+    work.mkdir(), out.mkdir()
+    monkeypatch.setattr(slicer, "ensure_installed", lambda: SimpleNamespace(binary="bambu", profiles=tmp_path))
+    monkeypatch.setattr(slicer, "build_presets", lambda *_: ("m", "p", "f", "label"))
+    monkeypatch.setattr(slicer, "CACHE_DIR", tmp_path)
+    holds = []
+
+    def fake_slicer(command, **_):
+        (work / "hook.3mf").write_text("plate")
+        return subprocess.CompletedProcess(command, 0, "", "")
+
+    monkeypatch.setattr(slicer.subprocess, "run", fake_slicer)
+    monkeypatch.setattr(slicer, "parse_slice_info", lambda _path: {"seconds": 600, "grams": 5.0, "warnings": [], "objects": holds[0]})
+    holds[:] = [2]
+    check = slicer.slice_model("home/hook", {**META, "copies": 3}, plan_for(10, 10, 2), work, out)
+    assert check.status == "FAIL" and "3 copies" in check.summary and not (out / "hook.3mf").exists()
+    holds[:] = [3]
+    check = slicer.slice_model("home/hook", {**META, "copies": 3}, plan_for(10, 10, 2), work, out)
+    assert check.status == "OK" and (out / "hook.3mf").read_text() == "plate"
+
+
 def test_calibration_is_per_printer_with_fallback(tmp_path, monkeypatch):
     path = tmp_path / "calibration.toml"
     monkeypatch.setenv("CAD_CALIBRATION_FILE", str(path))

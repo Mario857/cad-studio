@@ -161,8 +161,23 @@ def test_permanent_load_needs_more_margin_against_creep():
 
 def test_undeclared_loads_ask_for_an_answer():
     asked = check_meta(hook_mesh(), loads=[], force=[])
-    assert asked.status == "SKIP" and "Loads:" in asked.summary and "root=" in asked.summary
+    assert asked.status == "WARN" and "Loads:" in asked.summary and "root=" in asked.summary
     answered = check_meta(hook_mesh(), source='"""hook\n\nLoads: none, decoration.\n"""\nMETA = {}')
     assert answered.status == "SKIP" and "declare" not in answered.summary
     code_only = check_meta(hook_mesh(), source='"""hook"""\n# x\nLoads: int = 3')
-    assert "declare" in code_only.summary
+    assert code_only.status == "WARN" and "nobody said" in code_only.summary
+
+
+@pytest.mark.parametrize("line, status", [
+    ("Loads: none (hand gauge).", "SKIP"), ("Loads: None", "SKIP"), ("Loads: no external load.", "SKIP"),
+    ("No loads: it is a label.", "SKIP"), ("Loads: nothing, decorative", "SKIP"), ("  Loads: unloaded", "SKIP"),
+    ("Loads: 2 kg coat on the hook, permanent", "WARN"),  # stated but never checked
+    ("Loads: nominal 5 kg", "WARN"), ("Loads: north arm carries 1 kg", "WARN"), ("Loads:", "WARN"), ("Risks: none", "WARN"),
+])
+def test_only_an_unloaded_part_may_skip_strength(line, status):
+    """Without META force/loads the strength of the part is unknown: ready to print only if it carries nothing."""
+    from cadstudio.report import Report
+
+    check = check_meta(hook_mesh(), source=f'"""hook\n\n{line}\n"""\nMETA = {{}}')
+    assert check.status == status
+    assert ("strength" in Report("x", [check]).open_items()) is (status == "WARN")

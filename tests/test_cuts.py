@@ -4,7 +4,9 @@ import pytest
 from build123d import Compound, Shape
 
 from cadlib import fit
+from cadstudio import __main__ as cli
 from cadstudio import build as build_module
+from cadstudio import calibrate, sweep
 from cadstudio import config
 from cadstudio.build import BuildError, build, material_in_source
 
@@ -114,6 +116,43 @@ def test_module_level_sizes_use_the_measured_offset(run, tmp_path, monkeypatch, 
     result = run("return Cylinder(D / 2, 4)", head=SIZED.format('"PETG"', meta), tail="")
     assert result.shape.bounding_box().size.X == pytest.approx(5.2, abs=1e-3)
     assert len(seen) == executions + 1  # nothing measured: never run twice
+
+
+def width(result) -> float:
+    return result.shape.bounding_box().size.X
+
+
+def test_recorded_offset_reaches_build_and_sweep(run, tmp_path, monkeypatch):
+    """./cad calibration writes `<printer>/<material>`; build and sweep used to look up `<material>` and found nothing."""
+    petg = ("return Cylinder(D / 2, 4)", SIZED.format('"PETG"', 'dict(material="PETG")'), "")
+    assert width(run(*petg)) == pytest.approx(5.2, abs=1e-3)
+    monkeypatch.setattr("sys.argv", ["cad", "calibration", "PETG", "--hole-offset", "0.3"])
+    assert cli.main() == 0
+    assert list(calibrate.load_calibration(tmp_path / "calibration.toml")) == ["h2c/PETG"]
+    assert width(run(*petg)) == pytest.approx(5.5, abs=1e-3)
+    assert fit.hole_d(5.0) == pytest.approx(5.5)  # what ./cad probe and build() of this model see
+    fit.set_material(None)  # the sweep selects the material itself, before the model runs (D is a module-level size)
+    _mesh, variant = sweep.build_variant("misc/thing", tmp_path / "misc" / "thing" / "model.py", {})
+    assert width(variant) == pytest.approx(5.5, abs=1e-3)
+    assert width(run("return Cylinder(D / 2, 4)", SIZED.format('"PLA"', 'dict(material="PLA")'), "")) == pytest.approx(5.2, abs=1e-3)
+    config.use_printer("p1s")  # another printer: nothing measured there
+    try:
+        assert width(run(*petg)) == pytest.approx(5.2, abs=1e-3)
+    finally:
+        config.use_printer(None)
+
+
+def test_material_table_is_the_fallback_for_every_printer(run, tmp_path):
+    (tmp_path / "calibration.toml").write_text('[PETG]\nhole_offset = 0.1\n\n["p1s/PETG"]\nhole_offset = 0.4\n')
+    petg = ("return Cylinder(D / 2, 4)", SIZED.format('"PETG"', 'dict(material="PETG")'), "")
+    assert width(run(*petg)) == pytest.approx(5.3, abs=1e-3)  # h2c has no table of its own
+    config.use_printer("p1s")
+    try:
+        assert width(run(*petg)) == pytest.approx(5.6, abs=1e-3)
+        _mesh, variant = sweep.build_variant("misc/thing", tmp_path / "misc" / "thing" / "model.py", {})
+        assert width(variant) == pytest.approx(5.6, abs=1e-3)
+    finally:
+        config.use_printer(None)
 
 
 def test_material_in_source():

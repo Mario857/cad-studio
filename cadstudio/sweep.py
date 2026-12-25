@@ -36,22 +36,26 @@ def build_variant(name: str, path: Path, overrides: dict[str, float]):
     """Exec the model with literal overrides; return (mesh, BuildResult without files)."""
     from build123d import Compound, Shape, export_stl
 
-    from cadlib.fit import set_material
-
-    from .build import BuildError, BuildResult, resolve_meta, short_traceback
+    from .build import BuildError, BuildResult, resolve_meta, short_traceback, with_material
     from .mesh_check import load_mesh
 
-    patched = ast.parse(path.read_text())
+    source = path.read_text()
+    patched = ast.parse(source)
     for node in patched.body:
         if isinstance(node, ast.Assign) and len(node.targets) == 1 and getattr(node.targets[0], "id", None) in overrides:
             node.value = ast.Constant(overrides[node.targets[0].id])
     ast.fix_missing_locations(patched)
     spec = importlib.util.spec_from_file_location(f"sweep_{name.split('/')[-1].replace('-', '_')}", path)
-    module = importlib.util.module_from_spec(spec)
+    code = compile(patched, str(path), "exec")
+
+    def execute():
+        module = importlib.util.module_from_spec(spec)
+        exec(code, module.__dict__)
+        return module
+
     try:
-        exec(compile(patched, str(path), "exec"), module.__dict__)
+        module = with_material(source, execute)  # material first: the same calibrated clearances as the real build
         meta = resolve_meta(module)
-        set_material(meta["material"])  # same calibrated clearances as the real build
         shape = module.build()
     except BuildError:
         raise

@@ -3,7 +3,7 @@ from types import SimpleNamespace
 import pytest
 from build123d import Align, Box, Cylinder, Pos, Rot
 
-from cadlib import bolt_hole, insert_hole, teardrop_hole
+from cadlib import bolt_hole, insert_hole, screw_probes, teardrop_hole, wall_screw
 from cadstudio.probe import ProbeError, needs_probe, parse, probe_check, run, screw_count
 
 UPRIGHT = Pos(0, 4, 0) * Box(60, 8, 60, align=(Align.CENTER, Align.CENTER, Align.MIN))  # wall plate, y 0..8
@@ -196,6 +196,50 @@ def test_fewer_probes_than_screws_is_reported():
     check = probe_check(result(part, [SCREW]), source)
     assert check.status == "WARN" and "1 of at least 4" in check.summary
     assert probe_check(result(part, [SCREW]), "p -= bolt_hole('M4', 9)").status == "OK"
+
+
+WALL_SCREWS = """from cadlib import *
+TOP = ("W4", (0, 8, 50), "-Y", 8)
+LOW = ("W4", (0, 8, 10), "-Y", 8)
+{meta}
+def build():
+    part = Box(60, 8, 60)
+{cuts}
+    return part
+"""
+
+
+def test_wall_screw_needs_a_probe():
+    source = WALL_SCREWS.format(meta="META = dict()", cuts="    part -= wall_screw(*TOP)")
+    assert needs_probe(source) and needs_probe("part -= wall_screw(*S)")
+    check = probe_check(result(UPRIGHT, []), source)
+    assert check.status == "WARN" and check.facts == {"missing": True}  # was SKIP: the documented screw was not seen
+    assert probe_check(result(UPRIGHT, []), "part = Box(1, 2, 3)").status == "SKIP"
+
+
+@pytest.mark.parametrize("cuts, count", [
+    ("    part -= wall_screw(*TOP)", 1),
+    ("    part -= wall_screw(*TOP) + wall_screw(*LOW)", 2),  # two screws, not the larger of two ones
+    ("    part -= wall_screw(*TOP)\n    part = part - wall_screw(*LOW)", 2),
+    ("    part -= wall_screw(*TOP)\n    other = other - wall_screw(*TOP)", 1),  # the same screw again
+    ("    for s in (TOP, LOW):\n        part -= wall_screw(*s)", 2),
+    ("    for s in SCREWS:\n        part -= wall_screw(*s)", 1),  # unknown list: lower bound
+    ("    if WALL:\n        for s in (TOP, LOW):\n            part -= wall_screw(*s)", 2),
+    ("    for s in (TOP, LOW):\n        if s:\n            part -= wall_screw(*s)", 1),
+    ("    part -= wall_screw(*TOP) + wall_screw(*LOW)\n    part -= Pos(0, 0, 9) * bolt_hole('M5', 9)", 3),
+    ("    part -= Pos(0, 0, 9) * bolt_hole('M5', 9)\n    part -= Pos(0, 0, 9) * bolt_hole('M8', 3)", 1),  # stepped hole
+])
+def test_every_wall_screw_is_a_screw(cuts, count):
+    assert screw_count(WALL_SCREWS.format(meta="META = dict()", cuts=cuts)) == count
+
+
+def test_two_wall_screws_need_two_hole_probes():
+    source = WALL_SCREWS.format(meta="META = dict()", cuts="    part -= wall_screw(*TOP) + wall_screw(*LOW)")
+    top, low = ("W4", (0, 0, 50), "+Y", 8), ("W4", (0, 0, 10), "+Y", 8)
+    part = UPRIGHT - wall_screw(*top) - wall_screw(*low)
+    one = probe_check(result(part, screw_probes(*top)), source)
+    assert one.status == "WARN" and "1 of at least 2" in one.summary
+    assert probe_check(result(part, screw_probes(*top) + screw_probes(*low)), source).status == "OK"
 
 
 def test_one_probe_through_two_ears_counts_twice():

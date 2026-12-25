@@ -31,7 +31,7 @@ Only the `probe` line says whether a part works, and only for the probes you dec
    (`./cad coupon <name> --feature "<desc>"`: graded, numbered, ≤ 15 min, ≤ 10 g), say what to try, and design the
    part with the confirmed size. `cost` risk HIGH → finish the part and offer a cut-down test piece; not a reason to stop.
 4. Docstring lines: `Assumptions:`, `Risks:` (what breaks first, how the user notices), `Accept:` (tests on the real part) and
-   `Loads:` (what it carries, where, permanent or not; or "none"). Loads neither stated nor declared in META → WARN.
+   `Loads:` (what it carries, where, permanent or not; or "none"). No META `force`/`loads` and not "none" → `strength` WARN.
 5. Probe every screw/rod/pin hole, driver access and loaded root. A failed probe means the part does not work: fix the
    geometry, never move the probe. CI refuses holes without probes, but it does not
    see every hole: count them yourself.
@@ -47,7 +47,7 @@ Only the `probe` line says whether a part works, and only for the probes you dec
 3. `./cad check <name>` once (allow 10 minutes; a new cloud session may first install the slicer). Done = it prints
    `ready to print: yes`. PASS alone is not done; `no — ...` names what is open.
 4. Commit the model folder with `out/` as `<name>: <what changed>`, push a branch (never the default one), offer a pull request
-   (CI audits models only there). One commit per finished design.
+   (CI audits models there and on pushes to main). One commit per finished design.
 
 Many models → `./cad recheck [names|--all|--stale]` (one process, no slicing), never a loop of checks.
 

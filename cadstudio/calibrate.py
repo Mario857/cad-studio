@@ -19,8 +19,13 @@ HEADER = (
 )
 
 
+def calibration_file() -> Path:
+    """The file cadlib.fit reads: CAD_CALIBRATION_FILE, else config/calibration.toml."""
+    return Path(os.environ.get("CAD_CALIBRATION_FILE", CALIBRATION_FILE))
+
+
 def _rel(path) -> str:
-    return str(path.relative_to(REPO))
+    return str(path.relative_to(REPO)) if path.is_relative_to(REPO) else str(path)
 
 
 def _scaffold(template: str, target, **fields) -> int:
@@ -42,7 +47,8 @@ def cmd_calibrate(_args) -> int:
     return rc
 
 
-def load_calibration(path=CALIBRATION_FILE) -> dict:
+def load_calibration(path=None) -> dict:
+    path = path or calibration_file()
     if not path.exists():
         return {}
     with path.open("rb") as handle:
@@ -54,16 +60,17 @@ def printer_key(material: str) -> str:
 
 
 def offset_key(material: str) -> str:
-    """Table that holds the offsets for `material` on the selected printer: pass it to cadlib.fit.set_material()."""
-    data = load_calibration(Path(os.environ.get("CAD_CALIBRATION_FILE", CALIBRATION_FILE)))
-    return printer_key(material) if printer_key(material) in data else material
+    """Table that holds the offsets for `material` on the selected printer: pass it to cadlib.fit.set_material().
+    `<printer>/<material>` when ./cad calibration recorded one, else the material alone (older files, every printer)."""
+    return printer_key(material) if printer_key(material) in load_calibration() else material
 
 
 def _quote(text: str) -> str:
     return '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
-def write_calibration(data: dict, path=CALIBRATION_FILE) -> None:
+def write_calibration(data: dict, path=None) -> None:
+    path = path or calibration_file()
     lines = [HEADER]
     for material in sorted(data):
         lines.append(f"\n[{_quote(material)}]")
@@ -102,7 +109,7 @@ def cmd_calibration(args) -> int:
     key = printer_key(material)
     data = record(load_calibration(), key, args.hole_offset, args.wall_offset, args.note, args.set)
     write_calibration(data)
-    print(f"{_rel(CALIBRATION_FILE)}: {key}: " + ", ".join(f"{k}={v}" for k, v in data[key].items()))
+    print(f"{_rel(calibration_file())}: {key}: " + ", ".join(f"{k}={v}" for k, v in data[key].items()))
     return 0
 
 

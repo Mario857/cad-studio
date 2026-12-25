@@ -52,23 +52,29 @@ class BuildResult:
 
 def load_module(name: str, cut_log=None):
     """Execute model.py with its material selected, so sizes computed at the top of the file use its offsets."""
-    from cadlib.fit import offsets, set_material
-
     path = model_dir(name) / "model.py"
     if not path.exists():
         raise BuildError(f"no such model: {name} (looked for models/*/{name}/model.py; run ./cad new {name} --category <dir>)")
     if str(REPO) not in sys.path:
         sys.path.insert(0, str(REPO))
-    guess = material_key(material_in_source(path.read_text()))
+    return with_material(path.read_text(), lambda: execute(name, path), cut_log), path
+
+
+def with_material(source: str, run, cut_log=None):
+    """`run()` (executes the model, returns its module) with the model's material selected beforehand, so module-level
+    sizes use its offsets. The one place that selects a material: build, probe and sweep all come through here."""
+    from cadlib.fit import offsets, set_material
+
+    guess = material_key(material_in_source(source))
     set_material(guess)
-    module = execute(name, path)
+    module = run()
     actual = material_key(getattr(module, "META", {}).get("material"))
     set_material(actual)
     if offsets(actual) != offsets(guess):  # META's material was computed: run again with the right offsets
         if cut_log:
             cut_log.clear()
-        module = execute(name, path)
-    return module, path
+        module = run()
+    return module
 
 
 def execute(name: str, path: Path):
@@ -101,13 +107,16 @@ def material_in_source(source: str) -> str | None:
 
 
 def material_key(material: str | None) -> str:
-    """Name under which offsets are stored; an unknown material is reported later by resolve_meta."""
+    """Table of config/calibration.toml that holds the material's offsets: `<printer>/<family>` as `./cad calibration`
+    writes it, else the bare family. An unknown material is reported later by resolve_meta."""
+    from .calibrate import offset_key
     from .profiles import PresetError, resolve_material
 
     try:
-        return resolve_material(material or settings()["defaults"]["material"])[0]
+        family = resolve_material(material or settings()["defaults"]["material"])[0]
     except PresetError:
         return str(material)
+    return offset_key(family)
 
 
 def short_traceback(error: Exception, model_path: Path) -> str:

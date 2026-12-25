@@ -34,6 +34,8 @@ Z_AXIS_DOT = 0.707
 ROOT_REACH_MM = 1.0  # the root point may sit this far outside its section
 CREEP_SF = 5  # plastic under a permanent load keeps stretching far below its strength
 LOADS_LINE = re.compile(r"^\s*(?:no\s+(?:\w+\s+)?)?loads?\b[^:=\n]{0,40}:", re.IGNORECASE | re.MULTILINE)
+# The answer after `Loads:` that means "carries nothing": the only one that needs no META force/loads.
+UNLOADED = re.compile(r"(?:none|no|nothing|unloaded|not\s+loaded|n/a|negligible|decorat\w*)\b", re.IGNORECASE)
 MEANINGLESS_SF = 50  # usually a load point resting on solid material, so no lever arm is measured
 
 
@@ -198,14 +200,22 @@ def material_strength(material: str) -> tuple[float, float, str]:
 
 
 def undeclared(source: str) -> Check:
-    """No force and no loads: fine if the docstring says why, else say how to answer."""
+    """No force and no loads in META. That is an answer only when the docstring says the part carries nothing; anything
+    else is a WARN, so that `ready to print` and --strict see a part whose strength nobody looked at."""
     try:
         docstring = ast.get_docstring(ast.parse(source)) or ""
     except SyntaxError:
         docstring = ""
-    if LOADS_LINE.search(docstring):
-        return Check("strength", "SKIP", "see `Loads:` in the docstring")
-    return Check("strength", "SKIP", "nobody said what this part carries: declare META force/loads with root=, or write a "
+    stated = ""
+    for line in LOADS_LINE.finditer(docstring):
+        answer = docstring[line.end():].split("\n", 1)[0].strip()
+        if line.group().lstrip().lower().startswith("no") or UNLOADED.match(answer):
+            return Check("strength", "SKIP", "unloaded: see `Loads:` in the docstring")
+        stated = stated or answer
+    if stated:
+        return Check("strength", "WARN", "the docstring states a load (`Loads:`) that nothing checks: declare it as META "
+                     "force/loads with root=, or start the line with \"none\" if the part carries nothing")
+    return Check("strength", "WARN", "nobody said what this part carries: declare META force/loads with root=, or write a "
                  "`Loads:` line in the docstring (\"Loads: none\" is an answer)")
 
 

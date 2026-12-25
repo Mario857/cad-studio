@@ -145,11 +145,10 @@ def slice_model(name: str, meta: dict, plan: PrintPlan, work: Path, out: Path) -
         log = work / "slicer.log"
         log.write_text(result.stdout + "\n" + result.stderr)
         return Check("slice", "FAIL", f"slicer exit {result.returncode}: {slicer_error(work, result)} (log: {log.relative_to(REPO) if log.is_relative_to(REPO) else log})")
-    shutil.move(produced, target)
-
-    info = parse_slice_info(target)
-    if info["objects"] < copies and copies > 1:
+    info = parse_slice_info(produced)
+    if info["objects"] < copies and copies > 1:  # before the move: a short plate must not be published in out/
         return Check("slice", "FAIL", f"asked for {copies} copies, the plate holds {info['objects']} object(s)", info)
+    shutil.move(produced, target)
     facts = {**info, "preset": preset_label, "printer": printer_id()}
     prefix = "" if printer_id() == default_printer() else f"{printer_id()}: "
     summary = "; ".join([f"{prefix}{duration(info['seconds'])}, {info['grams']} g ({preset_label})", *replaced_presets(meta)])

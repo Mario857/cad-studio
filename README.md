@@ -81,7 +81,8 @@ a 2-core cloud machine). `CAD_TEST_BLENDER=1 uv run pytest tests/test_render.py`
 cad                 entry point (uv run python -m cadstudio)
 cadstudio/          pipeline: build, mesh_check, probe, gravity, slicer, preview, report; render + blender_scene (Blender sheet)
 cadlib/             helpers for models: fasteners, fits, teardrops, ribs, labels
-config/printer.toml printer, plate, materials, qualities, audit thresholds
+config/             printer.toml (default printer, materials, audit thresholds), printers/<id>.toml (machine, plate, bed,
+                    presets), filaments.toml (your own filament per printer), calibration.toml (measured offsets, optional)
 models/<category>/<name>/      model.py + out/ (stl, step, 3mf, preview.png, report.md, render.png on demand)
 templates/model.py  scaffold for ./cad new
 scripts/            setup.sh (SessionStart), install-slicer.sh, test-cloud-env.sh
@@ -90,8 +91,11 @@ scripts/            setup.sh (SessionStart), install-slicer.sh, test-cloud-env.s
 
 ## Changing printer setup
 
-Edit `config/printer.toml`: the default printer (`machine`), `plate`, material → filament preset,
-quality → process preset (+ overrides like the `strong` quality), audit thresholds.
+`config/printer.toml` holds what all printers share: the `default` printer, material data, the overrides of the `strong`
+quality, audit thresholds. Each printer has a file `config/printers/<id>.toml`: `machine`, `plate`, bed size,
+quality → process preset, material → filament preset. Another printer for one command: `CAD_PRINTER=p1s ./cad check <name>`.
+`./cad calibration <material> --hole-offset <mm>` stores measured offsets in `config/calibration.toml` under
+`<printer>/<material>`; builds use that table, else one named after the material alone.
 
 ## Your own filaments and presets
 

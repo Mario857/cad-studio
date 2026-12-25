@@ -15,7 +15,8 @@ _material: str | None = None
 
 
 def set_material(name: str | None) -> None:
-    """Select the material whose measured offsets (config/calibration.toml) apply; None = none."""
+    """Select the table of config/calibration.toml whose measured offsets apply; None = none. The table is
+    `<printer>/<material>` or `<material>`: cadstudio.calibrate.offset_key() says which one a build uses."""
     global _material
     _material = name
 
