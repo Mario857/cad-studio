@@ -4,12 +4,12 @@ HOW IT WORKS
   Profile lies in the XY plane and is extruded 20 mm along Z (= print Z, so layer lines never cross
   the load-bearing curve; the whole hook prints flat-profile, zero supports).  X = out from the frame
   face (base back at x=0), Y = up in use, rod axis at x=25 (25 mm out), cradle hole Ø10.5.
-  Base 20 x 26 x 4 mm, ONE countersunk Ø3.8 hole (90 deg csk, Ø7.4 head) for a 3.5 mm self-tapping
-  screw (10 mm recommended, 12 mm max), at y=0 / z=10 = directly under the cradle centre line, head on
-  the +X face.  A 5 mm wide screwdriver corridor (45 deg roofed, along X at y=0, z 7.5..12.5) runs from the
-  screw head through the tower, the cradle bore and the far ring wall, so the driver enters from the
-  far side before the rod is hung (side strips of the tower/ring stay intact; detent bump is
-  clear of the detent bump, which sits at y 2.8-4.8).  Rod drops into the cradle through a 10 mm top opening; a latch
+  Base 20 x 35 x 4 mm with ONE countersunk hole for a 3.5 mm self-tapping screw (10 mm recommended,
+  12 mm max) at y=20.5 / z=10, ABOVE the tower: a screwdriver reaches it straight from the room while the
+  latch is CLOSED (an open latch is in the way).  It used to sit
+  behind the cradle at the end of a 5 mm corridor that no 7 mm head passes; the corridor is gone, tower and
+  ring are solid.
+  Rod drops into the cradle through a 10 mm top opening; a latch
   arm on a print-in-place vertical pin hinge (pin Ø3, hole Ø3.6 = 0.3 mm radial clearance, 0.3 mm
   Z clearance) swings from ~90 deg open down over the opening.  Press it down: the finger on the
   latch tip rides over a 0.7 mm 45 deg bump on the post (interference 0.4 mm) and clicks shut.
@@ -25,12 +25,13 @@ PROS/CONS
 HOLD STRENGTH (estimate)
   Latch click-open force ~5-10 N (finger flex ~1.5 % strain); fine for a light rod (<0.5 kg).
   Load-bearing arm 5.25 mm thick x 20 mm, bending along layers: holds >10 kg before failing.
-  ONE-SCREW RATIONALE: the screw sits on the load line (y=0) so the rod load goes through it as shear;
-  prying from the 25 mm lever is taken by the flat base bearing 13 mm below the screw: screw tension
-  ~ F*25/13 = 1.9 F.  uPVC wall pull-out of a 3.5 screw ~20-30 kg, so ~10 kg rod load is the
-  estimate limit (curtains are 1-3 kg): ample.  ROTATION CAVEAT: one screw is a pivot - an
-  off-centre (Z) or sideways load can twist the hook about the screw axis; align it square to the
-  frame edge, tighten firmly (flat face friction) and avoid using it for heavy/side-pulled loads.
+  ONE SCREW: the hook hangs from it, the rod load turns it back to vertical.  Prying from the 25 mm lever is
+  taken by the 28 mm of plate below the screw: screw tension ~ F*25/28 = 0.9 F.
+SIZES
+  Rod Ø9, bore Ø10.5, entry 10 mm: UNVERIFIED (the user's rod, never measured with calipers)
+  Frame: outer wall 2.5-3 mm, steel liner deeper than 8 mm: UNVERIFIED
+  3.5 mm countersunk screw, head Ø7 (DIN 7505): STANDARD
+  Plate, tower, latch, rod 25 mm from the frame: DESIGN
 RECOMMENDED SLICER SETTINGS
   Orientation: as exported (profile flat on bed, 20 mm tall, Z = extrusion), 2 copies side by side.
   Layer 0.20 mm (0.16 gives cleaner 0.3 mm hinge gap), 4 walls, 40 % gyroid (or 100 % infill
@@ -42,7 +43,11 @@ PRINT POSE: the latch is printed LATCH_PRINT_DEG (45 deg) open.  Closed, its fin
 KNOWN WARNS: 2 bodies = hook + print-in-place latch (intended). 'needs support' 0.8 cm2 = the 6 mm
   ear roof over the latch cavity (z 13.7) and the 0.3 mm gap, a <=8 mm bridge: prints fine with bridge
   settings, no supports.  Latch is 13.4 mm of the 20 mm width; the rod is retained by it.
-ASSUMPTIONS: copies=2 (identical hooks printed together); Ø9 rod, Ø10.5 hole; vertical window frame
+Risks: the hinge prints fused (latch will not swing: 0.16 mm layers, or CL 0.35) or the finger snaps after many clicks.
+Accept: the latch swings free after one firm push and clicks shut; the rod stays in when the hook is shaken upside down;
+the screw head sits flush; 1 kg on each hook for a day, no visible sag.
+Loads: 1 kg of rod and curtain per hook at the cradle, permanent.
+Assumptions: copies=2 (identical hooks printed together); Ø9 rod, Ø10.5 hole; vertical window frame
   (Y = up); steel liner deeper than 8 mm behind the face.
 """
 
@@ -50,32 +55,16 @@ from build123d import *
 
 from cadlib import *
 
-META = dict(
-    material="ABS",
-    quality="standard",
-    standing=False,
-    loads=[],
-    print_orientation=(0, 0, 0),   # profile in XY on the bed, Z = extrusion
-    supports="off",
-    brim="off",
-    copies=2,
-)
-
 # Parameters
 W = 20.0                 # hook width (Z)
 BASE_T = 4.0
-BASE_L = 26.0
-SCREW_Y = 0.0
-CORR_W = 5.0            # screwdriver corridor width (Y)
-CORR_Z0, CORR_Z1 = 7.5, 12.5
-SCREW_D = 3.8
-CSK_D = 7.4
 ROD_X = 25.0
+ROD_D = 9.0
 HOLE_R = 10.5 / 2
 WALL = 2.5
 RING_R = HOLE_R + WALL
 OPEN_X0, OPEN_X1 = 20.0, 30.0       # 10 mm entry opening for the 9 mm rod
-TOWER_X0, TOWER_Y1 = 8.0, 13.5
+TOWER_Y1 = 13.5
 POST_X0, POST_X1, POST_Y1 = 30.0, 33.5, 5.6
 PIN = (14.5, 7.5)
 PIN_R = 1.5
@@ -88,6 +77,32 @@ BUMP = 0.7
 LATCH_PRINT_DEG = 45.0  # latch pose on the bed, degrees open about the pin (0 = closed: fuses to the bump)
 RIM = 0.6               # vertical rim of the pin foot (avoids a knife edge)
 HEAD = 0.9              # pin retaining-cone flare (45 deg)
+SCREW_Y = TOWER_Y1 + 7.0                # above the tower: a 12 mm driver passes over it
+SCREW = ("W3.5", (BASE_T, SCREW_Y, W / 2), "-X", BASE_T)
+BASE_Y0, BASE_Y1 = -RING_R, SCREW_Y + 7.0
+LOAD_G = 1000.0         # rod + curtain per hook
+
+META = dict(
+    material="ABS",
+    quality="standard",
+    standing=False,
+    # in use Y is up, so the weight is a force along -Y (META loads would pull along -Z); x3/5 for the creep target
+    force=[dict(at=(ROD_X, -HOLE_R, W / 2), newtons=LOAD_G / 1000 * 9.81 * 5 / 3, dir=(0, -1, 0),
+                root=((BASE_T + 0.2, 0, W / 2), (1, 0, 0)))],
+    print_orientation=(0, 0, 0),   # profile in XY on the bed, Z = extrusion
+    supports="off",
+    brim="off",
+    copies=2,
+    probes=[
+        # part=0: the latch is closed (below y 11.5) while the screw is driven, not in its print pose
+        *[dict(p, part=0) for p in screw_probes(*SCREW, what="frame screw")],
+        dict(kind="free", a=(ROD_X, 0, -5), b=(ROD_X, 0, W + 5), d=ROD_D, what="rod in the cradle"),
+        dict(kind="free", part=0, a=(ROD_X, 0, W / 2), b=(ROD_X, 40, W / 2), d=ROD_D, what="way in for the rod, latch open"),
+        dict(kind="solid", part=0, a=(0.5, -5, W / 2), b=(ROD_X - 6, -5, W / 2), d=4.0, what="arm to plate"),
+        dict(kind="solid", part=0, a=(*PIN, 0.1), b=(*PIN, W - 0.1), d=2 * PIN_R - 0.1, what="hinge pin"),
+        dict(kind="free", part=1, a=(*PIN, -1), b=(*PIN, W), d=2 * PIN_R + 0.4, what="hinge hole in the latch"),
+    ],
+)
 
 
 def prism(x0, x1, y0, y1, z0=0.0, z1=W):
@@ -107,10 +122,10 @@ def latch_blank(grow=0.0):
 
 
 def build():
-    hook = prism(0, BASE_T, -BASE_L / 2, BASE_L / 2)
+    hook = prism(0, BASE_T, BASE_Y0, BASE_Y1)
     hook += prism(BASE_T - 0.1, ROD_X, -RING_R, -2.5)
     hook += cyl(ROD_X, 0, RING_R, 0, W)
-    hook += prism(TOWER_X0, OPEN_X0, -RING_R, TOWER_Y1)
+    hook += prism(BASE_T - 0.1, OPEN_X0, -RING_R, TOWER_Y1)   # tower, solid up to the plate
     hook += prism(POST_X0, POST_X1, 0, POST_Y1)
     # detent bump on the post's outer face
     bump = extrude(Polygon((POST_X1 - 0.1, 2.8), (POST_X1 + BUMP, 3.8), (POST_X1 - 0.1, 4.8),
@@ -119,16 +134,7 @@ def build():
     hook -= cyl(ROD_X, 0, HOLE_R, -1, W + 1)
     hook -= prism(OPEN_X0, OPEN_X1, 0, 30, -1, W + 1)
     hook -= prism(OPEN_X1, 40, POST_Y1, 30, -1, W + 1)   # trim ring crown flush with post top
-    # countersunk screw holes (heads on +X face)
-    # screwdriver corridor along X (house profile: flat floor, 45 deg roof) from the head through the far wall
-    cw = CORR_W / 2
-    prof = Polygon((SCREW_Y - cw, CORR_Z0), (SCREW_Y + cw, CORR_Z0), (SCREW_Y + cw, CORR_Z1),
-                   (SCREW_Y, CORR_Z1 + cw), (SCREW_Y - cw, CORR_Z1), align=None)
-    corr = Pos(BASE_T, 0, 0) * (Rot(0, 90, 0) * Rot(0, 0, 90) * extrude(Plane.XY * prof, 40))
-    hook -= corr
-    for y in (SCREW_Y,):
-        hook -= Pos(-0.5, y, W / 2) * Rot(0, 90, 0) * Cylinder(SCREW_D / 2, BASE_T + 1, align=(Align.CENTER, Align.CENTER, Align.MIN))
-        hook -= Pos(BASE_T - 1.8, y, W / 2) * Rot(0, 90, 0) * Cone(SCREW_D / 2, CSK_D / 2, 1.8, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    hook -= wall_screw(*SCREW)
     # latch swing clearance in the slot layer (0..90 deg), then the pin
     sweep_h = 1.5 + CL
     hook -= cyl(*PIN, KNUCKLE_R + CL, SLOT_Z0 - 1, SLOT_Z1)

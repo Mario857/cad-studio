@@ -5,8 +5,10 @@ Spec: two printed parts.
   up from below, the nut is pulled onto a 3 mm floor), the lower jaw (phone ledge + 5 mm front
   lip) and a 16 x 10 mm column rising to 136 mm.
 - Slider: sleeve on the column with the upper jaw (hook + lip) and a cold shoe on top. Press the
-  slider down onto the phone, then tighten an M5 thumb screw (nut in a hex pocket on the side
-  wall) against the column. No springs. Grips phone(+case) widths 74-92 mm.
+  slider down onto the phone, then tighten an M5 thumb screw against the column. Its nut sits in a hex
+  pocket on the INSIDE of the side wall (open to the column bore), so tightening pulls the nut into the wall.
+  Fit the nut before the column: screw through the wall from outside, nut on its tip inside the bore,
+  pull it into the pocket. No springs. Grips phone(+case) widths 74-92 mm.
 The phone sits in landscape with its long edges in the jaws. The jaws are only 20-30 mm wide:
 place them ~35-60 mm from the phone's bottom end (USB-C end) so the Action button, volume and
 side button (30-80 mm from the top end) stay free; the ends (USB-C, speakers, camera) are clear.
@@ -16,10 +18,19 @@ roofs are 45 deg gables, holes teardrops). Parts are laid out side by side, not 
 
 Assumptions:
 - Phone + case thickness 8.25 + 2*CASE; width range covers bare to thick case.
-- 1/4"-20 hex nut 7/16" (11.11 mm) AF x 5.6 mm; M5 nut 8 mm AF x 4 mm; M5 x 16 thumb screw.
-- Cold shoe foot 18 x 18 x 2 mm (standard).
+- 1/4"-20 hex nut 7/16" (11.11 mm) AF x 5.6 mm (ASME B18.2.2): STANDARD
+- M5 nut 8 mm AF x 4 mm (DIN 934), M5 x 16 thumb screw: STANDARD
+- Cold shoe foot 18 x 18 x 2 mm: UNVERIFIED (varies per accessory)
+- Phone 76.7 x 8.25 mm bare (Apple spec), 2.5 mm case all round: UNVERIFIED (the case)
+- Block, column, sleeve, jaws: DESIGN
 - Jaw edges touching the phone are 0.8 mm chamfered / 1 mm filleted; a strip of 1 mm silicone
   or felt on the ledge, hook underside and lips adds grip and prevents scratches.
+
+Risks: the lock slips on the smooth column (phone drops: tighten more, roughen the column) or the column snaps
+at the block when the tripod falls over.
+Accept: the 1/4" nut slides in until it sits over the hole and a tripod screw grips it; the M5 nut stays in its
+pocket when the screw is pushed; with the phone in, shake it over a bed: nothing moves.
+Loads: phone in its case about 300 g plus a light or mic of up to 200 g; a 5 N knock at the top.
 
 MEASURE BEFORE PRINTING (unverified values):
 - PHONE_T + CASE: phone thickness in its case (jaw depth = PT + JAW_GAP).
@@ -52,7 +63,7 @@ COL_W, COL_D, COL_Y0 = 16.0, 10.0, 3.5
 COL_FIT = 0.3
 SLEEVE_H = 30.0
 SLEEVE_FRONT = 3.2
-SIDE_LOCK_T = 7.0
+SIDE_LOCK_T = 8.0              # 4.3 mm nut pocket + 3.7 mm of wall that takes the screw force
 CS_W, CS_L, CS_H = 24.0, 20.0, 7.4
 JAW_W = 20.0
 LAYOUT_X = 60.0
@@ -62,14 +73,39 @@ JD = PT + JAW_GAP                         # jaw depth (front-back)
 COL_TOP = BLOCK_H + WIDTH_MAX + SLEEVE_H
 CAV_W = CS_FOOT_W + 0.6
 
+NUT14_Y = (BLOCK_BACK - JD - LIP_T) / 2   # tripod screw axis = middle of the block
+NUT14_Z = 3.0                             # floor under the 1/4" nut
+SLIDER_Z = LIP_H                          # the slider is modelled from z = -LIP_H and laid out on the bed
+WALL_IN = LAYOUT_X + COL_W / 2 + COL_FIT  # inside face of the lock wall, as printed
+LOCK_Y, LOCK_Z = COL_Y0 + COL_D / 2, SLIDER_Z + SLEEVE_H / 2
+NUT5_DEPTH = M5_NUT_T + 0.3
+
 META = dict(
     material="ABS",
     quality="strong",
     standing=False,
     loads=[],
+    force=[dict(at=(0, COL_Y0 + COL_D / 2, COL_TOP), newtons=5, dir=(0, -1, 0),
+                root=((0, COL_Y0 + COL_D / 2, BLOCK_H + LIP_H + 1), (0, 0, 1)))],
     print_orientation=(0, 0, 0),
     supports="auto",
     brim="on",                 # 140 mm tall column on a 30 x 35 mm block
+    probes=[
+        dict(kind="hole", part=0, a=(0, NUT14_Y, -1), b=(0, NUT14_Y, NUT14_Z + 1), d=6.35, what='1/4" tripod screw'),
+        dict(kind="free", part=0, a=(0, NUT14_Y, NUT14_Z + 0.05), b=(0, NUT14_Y, NUT14_Z + NUT14_T), d=NUT14_AF,
+             what='1/4" nut centred over the screw'),
+        dict(kind="free", part=0, a=(0, BLOCK_BACK + 1, NUT14_Z + NUT14_T / 2), b=(0, NUT14_Y, NUT14_Z + NUT14_T / 2),
+             d=NUT14_T - 0.1, what='1/4" nut way in from the back'),
+        dict(kind="free", part=1, a=(WALL_IN - 1, LOCK_Y, LOCK_Z), b=(WALL_IN + M5_NUT_T, LOCK_Y, LOCK_Z), d=M5_NUT_AF,
+             what="M5 nut pocket, open to the bore"),
+        dict(kind="hole", part=1, a=(WALL_IN + SIDE_LOCK_T + 1, LOCK_Y, LOCK_Z), b=(WALL_IN - 1, LOCK_Y, LOCK_Z), d=5.0,
+             what="M5 lock screw"),
+        *[dict(kind="solid", part=1, a=(WALL_IN + NUT5_DEPTH + 0.1, LOCK_Y + s * 3.6, LOCK_Z),
+               b=(WALL_IN + SIDE_LOCK_T - 0.1, LOCK_Y + s * 3.6, LOCK_Z), d=0.8, what="wall the M5 nut pulls against")
+          for s in (1, -1)],
+        dict(kind="free", part=1, a=(LAYOUT_X, LOCK_Y, -1), b=(LAYOUT_X, LOCK_Y, SLIDER_Z + SLEEVE_H + 20), d=COL_D,
+             what="column bore"),
+    ],
 )
 
 
@@ -87,11 +123,11 @@ def base() -> Part:
     col = Pos(0, COL_Y0 + COL_D / 2, BLOCK_H - 1) * Box(COL_W, COL_D, COL_TOP - BLOCK_H + 1, align=(Align.CENTER, Align.CENTER, Align.MIN))
     col = chamfer(col.edges().filter_by(Axis.Z), 0.8)
     part = block + lip + col
-    # 1/4"-20 nut: slot from the back, gable roof, 3 mm floor; screw hole from below
-    yc = (y0 + BLOCK_BACK) / 2
+    # 1/4"-20 nut: slot from the back to half a nut (corner first) past the screw, so the nut stops centred on it
     slot_w = NUT14_AF + 0.3
-    slot = Pos(0, yc + 15, 3) * Rot(0, 0, 90) * gable_x(30, slot_w, NUT14_T + 0.4)
-    part = part - slot - Pos(0, yc, -1) * Cylinder(SCREW14_D / 2, 10, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    stop = NUT14_Y - NUT14_AF / 3 ** 0.5 - 0.3
+    slot = Pos(0, stop + 15, NUT14_Z) * Rot(0, 0, 90) * gable_x(30, slot_w, NUT14_T + 0.4)
+    part = part - slot - Pos(0, NUT14_Y, -1) * Cylinder(SCREW14_D / 2, 10, align=(Align.CENTER, Align.CENTER, Align.MIN))
     return part
 
 
@@ -120,13 +156,13 @@ def slider() -> Part:
                    (-CAV_W / 2 + 3, 10), (-CAV_W / 2 + 3, h + 3), (-CAV_W / 2, h), align=None)
     cav = extrude(Plane.XZ * prof, CS_L + 5)       # Plane.XZ extrudes towards -Y
     part = part - Pos(0, yb + CS_L + 4, SLEEVE_H) * cav
-    # M5 lock screw through the thick side wall, nut in a hex pocket on the outside
+    # M5 lock screw through the thick side wall, nut in a hex pocket on the inside: tightening pulls it into the wall
     zc = SLEEVE_H / 2
     yc = yi0 + idp / 2
     part = part - Pos(x1, yc, zc) * teardrop_hole(M5_D, 2 * (SIDE_LOCK_T + 1), along="X")
     hexr = (M5_NUT_AF + 0.3) / 3 ** 0.5
-    nut = extrude(Plane.YZ * RegularPolygon(hexr, 6, major_radius=True), M5_NUT_T + 0.3)
-    part = part - Pos(x1 - M5_NUT_T - 0.3, yc, zc) * Rot(30, 0, 0) * nut
+    nut = extrude(Plane.YZ * RegularPolygon(hexr, 6, major_radius=True), NUT5_DEPTH + 1)
+    part = part - Pos(iw / 2 - 1, yc, zc) * Rot(30, 0, 0) * nut
     return Pos(LAYOUT_X, 0, -zb) * part
 
 

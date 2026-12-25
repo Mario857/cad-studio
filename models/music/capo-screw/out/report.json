@@ -1,6 +1,12 @@
 {
  "model": "capo-screw",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec"
+ ],
+ "audit_version": 2,
+ "source": "a033a228c4130f50",
  "checks": [
   {
    "name": "build",
@@ -10,35 +16,69 @@
   },
   {
    "name": "mesh",
-   "status": "WARN",
-   "summary": "49.71 cm3, bbox 95.8x16x92 mm, 3 body, 46460 tris \u2014 3 separate bodies (intended?)",
+   "status": "OK",
+   "summary": "51.93 cm3, bbox 96.8x16x94.5 mm, 3 body, 46318 tris",
    "facts": {
     "watertight": true,
     "winding_ok": true,
     "bodies": 3,
-    "volume_cm3": 49.71,
-    "triangles": 46460,
+    "declared": 3,
+    "cavities": 0,
+    "volume_cm3": 51.93,
+    "triangles": 46318,
     "bbox_mm": [
-     95.8,
+     96.8,
      16.0,
-     92.0
+     94.5
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
    "name": "walls",
    "status": "OK",
-   "summary": "thinnest ~1.48 mm (p2), median 13.63 mm",
+   "summary": "thinnest ~1.48 mm (p2), median 14.0 mm",
    "facts": {
     "p2_mm": 1.48,
-    "median_mm": 13.63,
+    "median_mm": 14.0,
     "area_pct_below_fail": 0.2,
     "area_pct_below_warn": 0.3,
     "thin_example_xyz": [
      8.9,
      -2.0,
-     51.0
+     53.5
     ]
+   }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "1 UNVERIFIED dim(s): print a fit gauge/coupon first, ask user to confirm",
+   "facts": {
+    "unverified": 1,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "3 parts print separately, closest pair 8.47 mm",
+   "facts": {}
+  },
+  {
+   "name": "probe",
+   "status": "OK",
+   "summary": "10 passed: M5 bolt through the arm, M5 nut pocket (across flats), open to the inside of the C, nut corner, nut corner, flat that stops the nut turning, flat that stops the nut turning, ...",
+   "facts": {
+    "probes": 10,
+    "failed": 0
    }
   },
   {
@@ -50,7 +90,7 @@
   {
    "name": "orient",
    "status": "OK",
-   "summary": "fixed rot (90, 0, 0): support 0.3 cm2, overhang 1.5 cm2, contact 30.6 cm2, h 16 mm",
+   "summary": "fixed rot (90, 0, 0): support 0.3 cm2, overhang 2.1 cm2, contact 31.6 cm2, h 16 mm",
    "facts": {
     "chosen": "fixed rot (90, 0, 0)",
     "score": 0.0
@@ -66,21 +106,48 @@
    }
   },
   {
+   "name": "strength",
+   "status": "OK",
+   "summary": "~11.8 MPa peak vs 38 MPa XY (along layers), safety factor ~3.2 near [-7.5, 0.0, 26.8] [beam at declared root, solid section]",
+   "facts": {
+    "stress_mpa": 11.78,
+    "allowed_mpa": 38.0,
+    "safety_factor": 3.22,
+    "at_xyz": [
+     -7.5,
+     0.0,
+     26.8
+    ]
+   }
+  },
+  {
    "name": "slice",
    "status": "OK",
-   "summary": "1h11m, 29.0 g (Guitar Core ABS+ 0.20mm @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
+   "summary": "1h08m, 34.5 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 4268,
-    "grams": 29.0,
+    "seconds": 4100,
+    "grams": 34.5,
     "warnings": [],
-    "preset": "Guitar Core ABS+ 0.20mm @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~34 g, 68 min, ~EUR 0.76; first print risk: HIGH; offer a test piece of the critical feature first",
+   "facts": {
+    "grams": 34.5,
+    "minutes": 68,
+    "price": 0.76,
+    "risk": "HIGH"
    }
   }
  ],
  "files": {
-  "stl": "models/capo-screw/out/capo-screw.stl",
-  "step": "models/capo-screw/out/capo-screw.step",
-  "print": "models/capo-screw/out/capo-screw.3mf",
-  "preview": "models/capo-screw/out/preview.png"
+  "stl": "models/music/capo-screw/out/capo-screw.stl",
+  "step": "models/music/capo-screw/out/capo-screw.step",
+  "print": "models/music/capo-screw/out/capo-screw.3mf",
+  "preview": "models/music/capo-screw/out/preview.png"
  }
 }
