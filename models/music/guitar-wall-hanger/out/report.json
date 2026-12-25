@@ -1,6 +1,12 @@
 {
  "model": "guitar-wall-hanger",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec"
+ ],
+ "audit_version": 2,
+ "source": "fa5168f3ee396758",
  "checks": [
   {
    "name": "build",
@@ -11,13 +17,15 @@
   {
    "name": "mesh",
    "status": "OK",
-   "summary": "196.76 cm3, bbox 80.1x91.5x130 mm, 1 body, 22084 tris",
+   "summary": "196.74 cm3, bbox 80.1x91.5x130 mm, 1 body, 22082 tris",
    "facts": {
     "watertight": true,
     "winding_ok": true,
     "bodies": 1,
-    "volume_cm3": 196.76,
-    "triangles": 22084,
+    "declared": 1,
+    "cavities": 0,
+    "volume_cm3": 196.74,
+    "triangles": 22082,
     "bbox_mm": [
      80.1,
      91.5,
@@ -26,19 +34,40 @@
    }
   },
   {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
+   }
+  },
+  {
    "name": "walls",
    "status": "OK",
-   "summary": "thinnest ~2.05 mm (p2), median 17.4 mm",
+   "summary": "thinnest ~3.00 mm (p2), median 17.17 mm",
    "facts": {
-    "p2_mm": 2.05,
-    "median_mm": 17.4,
+    "p2_mm": 3.0,
+    "median_mm": 17.17,
     "area_pct_below_fail": 0.0,
-    "area_pct_below_warn": 0.1,
-    "thin_example_xyz": [
-     -1.4,
-     8.0,
-     17.1
-    ]
+    "area_pct_below_warn": 0.0
+   }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "1 UNVERIFIED dim(s): print a fit gauge/coupon first, ask user to confirm",
+   "facts": {
+    "unverified": 1,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "probe",
+   "status": "OK",
+   "summary": "11 passed: upper left screw, upper left screw head, upper left screw driver, upper right screw, upper right screw head, upper right screw driver, ...",
+   "facts": {
+    "probes": 11,
+    "failed": 0
    }
   },
   {
@@ -66,21 +95,48 @@
    }
   },
   {
+   "name": "strength",
+   "status": "OK",
+   "summary": "~0.4 MPa peak vs 38 MPa XY (along layers), safety factor ~93.0 near [-0.0, 31.0, 75.2] [beam at declared root, solid section]",
+   "facts": {
+    "stress_mpa": 0.41,
+    "allowed_mpa": 38.0,
+    "safety_factor": 93.04,
+    "at_xyz": [
+     -0.0,
+     31.0,
+     75.2
+    ]
+   }
+  },
+  {
    "name": "slice",
    "status": "OK",
-   "summary": "4h07m, 108.7 g (Guitar Core ABS+ 0.20mm @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
+   "summary": "4h07m, 108.6 g (Guitar Core ABS+ 0.20mm @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 14793,
-    "grams": 108.7,
+    "seconds": 14796,
+    "grams": 108.6,
     "warnings": [],
-    "preset": "Guitar Core ABS+ 0.20mm @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "preset": "Guitar Core ABS+ 0.20mm @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~109 g, 247 min, ~EUR 2.39; first print risk: HIGH; offer a test piece of the critical feature first",
+   "facts": {
+    "grams": 108.6,
+    "minutes": 247,
+    "price": 2.39,
+    "risk": "HIGH"
    }
   }
  ],
  "files": {
-  "stl": "models/guitar-wall-hanger/out/guitar-wall-hanger.stl",
-  "step": "models/guitar-wall-hanger/out/guitar-wall-hanger.step",
-  "print": "models/guitar-wall-hanger/out/guitar-wall-hanger.3mf",
-  "preview": "models/guitar-wall-hanger/out/preview.png"
+  "stl": "models/music/guitar-wall-hanger/out/guitar-wall-hanger.stl",
+  "step": "models/music/guitar-wall-hanger/out/guitar-wall-hanger.step",
+  "print": "models/music/guitar-wall-hanger/out/guitar-wall-hanger.3mf",
+  "preview": "models/music/guitar-wall-hanger/out/preview.png"
  }
 }
