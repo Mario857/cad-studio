@@ -1,6 +1,10 @@
 {
  "model": "kitchen-utensil-drainer",
  "verdict": "PASS",
+ "ready": true,
+ "open": [],
+ "audit_version": 2,
+ "source": "ebdc45f7336a5ab6",
  "checks": [
   {
    "name": "build",
@@ -10,22 +14,21 @@
   },
   {
    "name": "mesh",
-   "status": "WARN",
-   "summary": "73.94 cm3, bbox 180x100.5x113 mm, 3 body, 3352 tris \u2014 3 bodies but build() declares 1 part: smallest is 2185.0 mm3 at (-60.0, -10.5, 24.5); stray solid / missing union, or return a list if they are separate parts",
+   "status": "OK",
+   "summary": "165.87 cm3, bbox 180x105x105 mm, 1 body, 1396 tris",
    "facts": {
     "watertight": true,
     "winding_ok": true,
-    "bodies": 3,
+    "bodies": 1,
     "declared": 1,
     "cavities": 0,
-    "volume_cm3": 73.94,
-    "triangles": 3352,
+    "volume_cm3": 165.87,
+    "triangles": 1396,
     "bbox_mm": [
      180.0,
-     100.5,
-     113.0
-    ],
-    "smallest_body_mm3": 2185.0
+     105.0,
+     105.0
+    ]
    }
   },
   {
@@ -39,53 +42,57 @@
   {
    "name": "walls",
    "status": "OK",
-   "summary": "thinnest ~1.50 mm (p2), median 3.03 mm",
+   "summary": "thinnest ~2.00 mm (p2), median 3.32 mm",
    "facts": {
-    "p2_mm": 1.5,
-    "median_mm": 3.03,
-    "area_pct_below_fail": 0.0,
-    "area_pct_below_warn": 0.1,
+    "p2_mm": 2.0,
+    "median_mm": 3.32,
+    "area_pct_below_fail": 0.3,
+    "area_pct_below_warn": 0.3,
     "thin_example_xyz": [
-     33.0,
-     37.7,
-     22.7
+     43.7,
+     -30.8,
+     2.8
     ]
    }
   },
   {
    "name": "spec",
    "status": "OK",
-   "summary": "all dims MEASURED, assumptions+risks stated",
+   "summary": "no UNVERIFIED dims, assumptions+risks stated",
    "facts": {
-    "unverified": 0
+    "unverified": 0,
+    "mistagged": 0
    }
   },
   {
-   "name": "fit",
+   "name": "probe",
    "status": "OK",
-   "summary": "3 parts print separately, closest pair 5.00 mm",
-   "facts": {}
+   "summary": "17 passed: slot 1, slot 2, slot 3, slot 4, slot 5, slot 6, ...",
+   "facts": {
+    "probes": 17,
+    "failed": 0
+   }
   },
   {
    "name": "use",
    "status": "OK",
-   "summary": "tips at 26.8 deg toward +Y incl. 300 g load (COM margin 38.6 mm)",
+   "summary": "tips at 14.6 deg toward +Y incl. 480 g load (COM margin 41.2 mm)",
    "facts": {
-    "part_g": 76.0,
+    "part_g": 125.1,
     "com_mm": [
-     2.0,
-     3.5,
-     76.6
+     -0.0,
+     10.9,
+     158.0
     ],
-    "tip_deg": 26.8,
-    "margin_mm": 38.6,
+    "tip_deg": 14.6,
+    "margin_mm": 41.2,
     "weak_side": "+Y"
    }
   },
   {
    "name": "orient",
    "status": "OK",
-   "summary": "fixed rot (0, 0, 0): support 23.3 cm2, overhang 24.8 cm2, contact 149.1 cm2, h 113 mm",
+   "summary": "fixed rot (0, 0, 0): support 0.0 cm2, overhang 1.5 cm2, contact 186.6 cm2, h 105 mm",
    "facts": {
     "chosen": "fixed rot (0, 0, 0)",
     "score": 0.0
@@ -93,47 +100,48 @@
   },
   {
    "name": "support",
-   "status": "WARN",
-   "summary": "supports ON (tree), brim off for 23.3 cm2 \u2014 redesign (chamfers <=45 deg, teardrops) to avoid",
+   "status": "OK",
+   "summary": "supports off, brim off",
    "facts": {
-    "supports": true,
+    "supports": false,
     "brim": false
    }
   },
   {
    "name": "strength",
    "status": "OK",
-   "summary": "~2.0 MPa peak vs 22 MPa Z (across layers), safety factor ~11.2 near [-21.5, 40.1, 111.3] [rough beam estimate, solid section]",
+   "summary": "~0.6 MPa peak vs 22 MPa Z (across layers), safety factor ~35.6 near [-0.0, -32.2, 12.0] [beam at declared root, 6 loads together, solid section]",
    "facts": {
-    "stress_mpa": 1.97,
+    "stress_mpa": 0.62,
     "allowed_mpa": 22.0,
-    "safety_factor": 11.16,
+    "safety_factor": 35.65,
     "at_xyz": [
-     -21.5,
-     40.1,
-     111.3
+     -0.0,
+     -32.2,
+     12.0
     ]
    }
   },
   {
    "name": "slice",
    "status": "OK",
-   "summary": "3h03m, 76.0 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "summary": "3h39m, 125.1 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
    "facts": {
-    "seconds": 10973,
-    "grams": 76.0,
+    "seconds": 13117,
+    "grams": 125.1,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C",
+    "printer": "h2c"
    }
   },
   {
    "name": "cost",
    "status": "WARN",
-   "summary": "cost: ~76 g, 183 min, ~EUR 1.67; first print risk: HIGH; print a small prototype coupon of the critical features first",
+   "summary": "cost: ~125 g, 219 min, ~EUR 2.75; first print risk: HIGH; offer a test piece of the critical feature first",
    "facts": {
-    "grams": 76.0,
-    "minutes": 183,
-    "price": 1.67,
+    "grams": 125.1,
+    "minutes": 219,
+    "price": 2.75,
     "risk": "HIGH"
    }
   }
