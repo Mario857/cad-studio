@@ -1,19 +1,22 @@
-# coaster-holder — PASS (3 warn)
+# coaster-holder — PASS (1 warn)
+
+ready to print: yes, but it is a big first print: offer a test piece (audit v2)
 
 | check | status | result |
 |---|---|---|
 | build | OK | B-rep valid |
-| mesh | WARN | 142.21 cm3, bbox 100x100x94 mm, 6 body, 5988 tris — 6 bodies but build() declares 5 parts: smallest is 15889.49 mm3 at (0.0, 0.0, 49.0); stray solid / missing union, or a part is in several pieces |
+| mesh | OK | 134.72 cm3, bbox 193.9x269x94 mm, 5 body, 7040 tris |
 | status | OK | draft |
-| walls | OK | thinnest ~3.00 mm (p2), median 4.0 mm |
-| spec | OK | all dims MEASURED, assumptions+risks stated |
-| fit | OK | 5 parts print separately, closest pair 0.50 mm |
-| use | OK | tips at 39.7 deg toward -X incl. 200 g load (COM margin 49.4 mm) |
-| orient | OK | stable face: support 4.1 cm2, overhang 30.4 cm2, contact 0.0 cm2, h 96 mm [next: stable face 174.4; stable face 174.9] |
-| support | WARN | supports ON (tree), brim on for 4.1 cm2 — redesign (chamfers <=45 deg, teardrops) to avoid; wobbly on bed (tips at 2 deg) |
-| strength | OK | ~0.0 MPa peak vs 50 MPa XY (along layers), safety factor ~3983.3 near [29.5, 0.0, 22.0] [rough beam estimate, solid section] |
-| slice | OK | 3h51m, 114.7 g (0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C) |
-| cost | WARN | cost: ~115 g, 231 min, ~EUR 2.29; first print risk: HIGH; print a small prototype coupon of the critical features first |
+| walls | OK | thinnest ~2.80 mm (p2), median 4.0 mm |
+| spec | OK | no UNVERIFIED dims, assumptions+risks stated |
+| fit | OK | 5 parts print separately, closest pair 2.84 mm |
+| probe | OK | 10 passed: post joined to foot, post hole 1, post hole 2, post hole 3, post hole 4, collar 1, ... |
+| use | SKIP | not free-standing (META standing=False) |
+| orient | OK | fixed rot (0, 0, 0): support 0.0 cm2, overhang 0.2 cm2, contact 345.8 cm2, h 94 mm |
+| support | OK | supports off, brim off |
+| strength | SKIP | see `Loads:` in the docstring |
+| slice | OK | 2h40m, 103.5 g (0.20mm Standard @BBL H2C + Bambu PLA Basic @BBL H2C) |
+| cost | WARN | cost: ~104 g, 160 min, ~EUR 2.07; first print risk: HIGH; offer a test piece of the critical feature first |
 
 ## Files
 
