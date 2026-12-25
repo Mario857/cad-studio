@@ -8,7 +8,7 @@ from build123d import (
     Align, Axis, Box, Circle, Part, Plane, Polygon, Pos, Rot, Text, chamfer, extrude, fillet,
 )
 
-from .fit import HOLE_COMPENSATION
+from .fit import hole_d
 
 ON_BED = (Align.CENTER, Align.CENTER, Align.MIN)
 ELEPHANT_FOOT_CHAMFER = 0.4
@@ -39,7 +39,7 @@ def teardrop_hole(diameter: float, length: float, along: str = "Y", tip: str = "
     `tip` = the model direction that is UP on the print bed (only differs from +Z with a fixed
     print_orientation, e.g. a part printed on its side).
     """
-    r = (diameter + HOLE_COMPENSATION) / 2
+    r = hole_d(diameter) / 2
     k = r / math.sqrt(2)
     profile = Circle(r) + Polygon((0, 0), (k, k), (0, r * math.sqrt(2)), (-k, k), align=None)
     base_axis = "X" if along == "X" else "Y"
@@ -73,7 +73,7 @@ def slot(length: float, width: float, depth: float) -> Part:
     """Stadium-shaped slot cutter pointing down from z=0, long axis X (for adjustable mounting)."""
     from build123d import SlotOverall
 
-    return Pos(0, 0, -depth) * extrude(SlotOverall(length, width + HOLE_COMPENSATION), depth)
+    return Pos(0, 0, -depth) * extrude(SlotOverall(length, hole_d(width)), depth)
 
 
 def at(x: float = 0, y: float = 0, z: float = 0, rx: float = 0, ry: float = 0, rz: float = 0):

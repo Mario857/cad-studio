@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
+import ast
 import importlib.util
 import sys
 import traceback
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .config import REPO, model_dir, out_dir, settings
+from .config import REPO, model_dir, out_dir, settings, slug
 
 META_DEFAULTS = {
     "material": None,
@@ -27,6 +28,9 @@ META_DEFAULTS = {
 }
 
 
+MAX_MESSAGE = 300
+
+
 class BuildError(Exception):
     pass
 
@@ -43,21 +47,67 @@ class BuildResult:
     parts: list = field(default_factory=list)  # individual parts when build() returned a list
     pieces: list = field(default_factory=list)  # parts, or the solids of a single shape made of several
     shape: object = None  # the whole build() result as one shape
+    cut_notes: list[str] = field(default_factory=list)  # subtractions that removed nothing, see cuts.py
 
 
-def load_module(name: str):
+def load_module(name: str, cut_log=None):
+    """Execute model.py with its material selected, so sizes computed at the top of the file use its offsets."""
+    from cadlib.fit import offsets, set_material
+
     path = model_dir(name) / "model.py"
     if not path.exists():
         raise BuildError(f"no such model: {name} (looked for models/*/{name}/model.py; run ./cad new {name} --category <dir>)")
     if str(REPO) not in sys.path:
         sys.path.insert(0, str(REPO))
-    spec = importlib.util.spec_from_file_location(f"models.{name.split('/')[-1].replace('-', '_')}", path)
+    guess = material_key(material_in_source(path.read_text()))
+    set_material(guess)
+    module = execute(name, path)
+    actual = material_key(getattr(module, "META", {}).get("material"))
+    set_material(actual)
+    if offsets(actual) != offsets(guess):  # META's material was computed: run again with the right offsets
+        if cut_log:
+            cut_log.clear()
+        module = execute(name, path)
+    return module, path
+
+
+def execute(name: str, path: Path):
+    """Run model.py from its text: the import system's cache can serve the previous version after a quick edit."""
+    spec = importlib.util.spec_from_file_location(f"models.{slug(name).replace('-', '_')}", path)
     module = importlib.util.module_from_spec(spec)
     try:
-        spec.loader.exec_module(module)
+        exec(compile(path.read_text(), str(path), "exec"), module.__dict__)
     except Exception as error:
         raise BuildError(short_traceback(error, path)) from None
-    return module, path
+    return module
+
+
+def material_in_source(source: str) -> str | None:
+    """META's `material` when it is written as plain text (`{...}` or `dict(...)`), without running the model."""
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return None
+    for node in tree.body:
+        if not (isinstance(node, ast.Assign) and any(getattr(t, "id", "") == "META" for t in node.targets)):
+            continue
+        meta = node.value
+        if isinstance(meta, ast.Dict):
+            pairs = [(getattr(k, "value", None), v) for k, v in zip(meta.keys, meta.values)]
+        else:
+            pairs = [(k.arg, k.value) for k in getattr(meta, "keywords", [])]
+        return next((v.value for k, v in pairs if k == "material" and isinstance(v, ast.Constant)), None)
+    return None
+
+
+def material_key(material: str | None) -> str:
+    """Name under which offsets are stored; an unknown material is reported later by resolve_meta."""
+    from .profiles import PresetError, resolve_material
+
+    try:
+        return resolve_material(material or settings()["defaults"]["material"])[0]
+    except PresetError:
+        return str(material)
 
 
 def short_traceback(error: Exception, model_path: Path) -> str:
@@ -66,8 +116,9 @@ def short_traceback(error: Exception, model_path: Path) -> str:
         frame for frame in traceback.extract_tb(error.__traceback__)
         if frame.filename == str(model_path) or "/cadlib/" in frame.filename
     ]
-    lines = [f"  {f.filename}:{f.lineno} {f.line}" for f in frames[-4:]]
-    return "\n".join([f"{type(error).__name__}: {error}", *lines])
+    lines = [f"  {Path(f.filename).name}:{f.lineno} {f.line}" for f in frames[-4:]]
+    message = (str(error).strip().splitlines() or [""])[0][:MAX_MESSAGE]
+    return "\n".join([f"{type(error).__name__}: {message}", *lines])
 
 
 def resolve_meta(module) -> dict:
@@ -86,17 +137,17 @@ def resolve_meta(module) -> dict:
 def build(name: str) -> BuildResult:
     from build123d import Compound, Shape, export_step, export_stl
 
-    module, path = load_module(name)
-    meta = resolve_meta(module)
-    from cadlib.fit import set_material
+    from .cuts import watch
 
-    set_material(meta["material"])  # per-material offsets from config/calibration.toml
-    if not hasattr(module, "build"):
-        raise BuildError(f"models/{name}/model.py must define build()")
-    try:
-        shape = module.build()
-    except Exception as error:
-        raise BuildError(short_traceback(error, path)) from None
+    with watch(model_dir(name) / "model.py") as cut_log:
+        module, path = load_module(name, cut_log)
+        meta = resolve_meta(module)
+        if not hasattr(module, "build"):
+            raise BuildError(f"{path.name} must define build()")
+        try:
+            shape = module.build()
+        except Exception as error:
+            raise BuildError(short_traceback(error, path)) from None
 
     parts = list(shape) if isinstance(shape, (list, tuple)) else []
     if parts:
@@ -115,12 +166,12 @@ def build(name: str) -> BuildResult:
         notes.append("B-rep reports invalid geometry (usually a failed boolean or fillet)")
 
     target = out_dir(name)
-    step = target / f"{name}.step"
-    stl = target / f"{name}.stl"
+    step = target / f"{slug(name)}.step"
+    stl = target / f"{slug(name)}.stl"
     export_step(shape, str(step))
     export_stl(shape, str(stl), tolerance=0.01, angular_tolerance=0.15)
     pieces = parts
     if not pieces:
         solids = list(shape.solids())
         pieces = solids if len(solids) > 1 else []
-    return BuildResult(name, meta, stl, step, valid, volume, notes, parts, pieces, shape)
+    return BuildResult(name, meta, stl, step, valid, volume, notes, parts, pieces, shape, cut_log.notes())

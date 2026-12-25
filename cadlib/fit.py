@@ -36,6 +36,16 @@ def _offset(key: str) -> float:
         return 0.0
 
 
+def offsets(material: str | None) -> tuple[float, float]:
+    """(hole, wall) offsets that would apply with `material` selected."""
+    global _material
+    selected, _material = _material, material
+    try:
+        return _offset("hole_offset"), _offset("wall_offset")
+    finally:
+        _material = selected
+
+
 def hole_d(nominal: float) -> float:
     """Diameter to model so a printed vertical hole measures `nominal`."""
     return nominal + HOLE_COMPENSATION + _offset("hole_offset")
