@@ -1,6 +1,12 @@
 {
  "model": "socket-box-jig",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec"
+ ],
+ "audit_version": 2,
+ "source": "c0cf0eee0a82cc58",
  "checks": [
   {
    "name": "build",
@@ -11,15 +17,15 @@
   {
    "name": "mesh",
    "status": "OK",
-   "summary": "26.81 cm3, bbox 232x30x4 mm, 1 body, 4548 tris",
+   "summary": "26.72 cm3, bbox 232x30x4 mm, 1 body, 4644 tris",
    "facts": {
     "watertight": true,
     "winding_ok": true,
     "bodies": 1,
     "declared": 1,
     "cavities": 0,
-    "volume_cm3": 26.81,
-    "triangles": 4548,
+    "volume_cm3": 26.72,
+    "triangles": 4644,
     "bbox_mm": [
      232.0,
      30.0,
@@ -38,9 +44,9 @@
   {
    "name": "walls",
    "status": "OK",
-   "summary": "thinnest ~3.76 mm (p2), median 4.0 mm",
+   "summary": "thinnest ~3.83 mm (p2), median 4.0 mm",
    "facts": {
-    "p2_mm": 3.76,
+    "p2_mm": 3.83,
     "median_mm": 4.0,
     "area_pct_below_fail": 0.0,
     "area_pct_below_warn": 0.0,
@@ -56,7 +62,17 @@
    "status": "WARN",
    "summary": "1 UNVERIFIED dim(s): print a fit gauge/coupon first, ask user to confirm",
    "facts": {
-    "unverified": 1
+    "unverified": 1,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "probe",
+   "status": "OK",
+   "summary": "17 passed: wall pin, wall pin, marking hole 1, device screw, box 1, device screw, box 1, V notch, box 1, ...",
+   "facts": {
+    "probes": 17,
+    "failed": 0
    }
   },
   {
@@ -68,7 +84,7 @@
   {
    "name": "orient",
    "status": "OK",
-   "summary": "fixed rot (0, 0, 0): support 0.0 cm2, overhang 0.1 cm2, contact 65.1 cm2, h 4 mm",
+   "summary": "fixed rot (0, 0, 0): support 0.0 cm2, overhang 0.1 cm2, contact 64.9 cm2, h 4 mm",
    "facts": {
     "chosen": "fixed rot (0, 0, 0)",
     "score": 0.0
@@ -86,27 +102,28 @@
   {
    "name": "strength",
    "status": "SKIP",
-   "summary": "no META force/loads declared",
+   "summary": "see `Loads:` in the docstring",
    "facts": {}
   },
   {
    "name": "slice",
    "status": "OK",
-   "summary": "28m, 18.8 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "summary": "29m, 18.8 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
    "facts": {
-    "seconds": 1692,
+    "seconds": 1713,
     "grams": 18.8,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C",
+    "printer": "h2c"
    }
   },
   {
    "name": "cost",
    "status": "OK",
-   "summary": "cost: ~19 g, 28 min, ~EUR 0.41; first print risk: MEDIUM",
+   "summary": "cost: ~19 g, 29 min, ~EUR 0.41; first print risk: MEDIUM",
    "facts": {
     "grams": 18.8,
-    "minutes": 28,
+    "minutes": 29,
     "price": 0.41,
     "risk": "MEDIUM"
    }
