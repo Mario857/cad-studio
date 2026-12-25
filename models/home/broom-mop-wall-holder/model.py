@@ -7,11 +7,14 @@ Two countersunk wood screws, one above the arms and one in the gap between them.
 Dimensions:
   Gap between the arms 31 mm: handle 22-28 mm  UNVERIFIED (common handles; measure the thickest place below the head)
   Broom or mop head wider than 50 mm, parallel to the wall  UNVERIFIED (typical is 200 mm or more)
-  Arms 40 mm deep, 12 mm wide, tips 8 mm above the seat  DESIGN
+  Head at most 50 mm deep (wall to room; household brooms 35-50)  UNVERIFIED: measure it. Deeper: raise ARM_LEN by the
+  difference, otherwise the head lies on the raised tips and can slide off.
+  Arms 65 mm deep with a flat seat of 53 mm, 12 mm wide, tips 8 mm above the seat  DESIGN
   Screws 2x 4 mm countersunk wood screw  STANDARD (DIN 7505), 52 mm apart  DESIGN
   Plate 55 x 85 x 5 mm  DESIGN
 
-Assumptions: broom or mop up to 1.5 kg (a wet mop head). The handle hangs 15-25 mm from the wall.
+Assumptions: broom or mop up to 1.5 kg (a wet mop head). The back of the head touches the plate, so the handle hangs about half
+a head depth (20-25 mm) in front of it.
 Loads: 1.5 kg, permanent, on the two arms (declared at the end of the seat, the worst place).
 Risks: a head narrower than the fork slips through. The arms are printed standing up: a hard knock from the side splits
 them at the root (white line).
@@ -31,7 +34,8 @@ PLATE_T = 5.0
 PLATE_R = 5.0
 HANDLE_GAP = 31.0           # clear width between the arms
 ARM_W = 12.0
-ARM_LEN = 40.0              # from the plate front to the tip
+HEAD_DEPTH = 50.0           # deepest broom head, wall to room
+ARM_LEN = 65.0              # from the plate front to the tip
 SEAT_Z = 55.0               # top of the arms
 ARM_ROOT_H = 28.0           # arm height at the plate
 ARM_TIP_H = 10.0            # arm height below the seat at the tip
@@ -62,7 +66,14 @@ META = dict(
                what="arm joined to the plate") for s in (-1, 1)],
         *[dict(kind="solid", a=(s * ARM_X, END - 2, SEAT_Z - 4), b=(s * ARM_X, END - 2, SEAT_Z + TIP_RISE - 1.5), d=2.0,
                what="raised tip") for s in (-1, 1)],
-        dict(kind="free", a=(0, PLATE_T + 16, -30), b=(0, PLATE_T + 16, PLATE_H + 30), d=29.0, what="handle hanging in the fork"),
+        dict(kind="free", a=(0, PLATE_T + HEAD_DEPTH / 2, -30), b=(0, PLATE_T + HEAD_DEPTH / 2, PLATE_H + 30), d=29.0,
+             what="handle hanging in the fork"),
+        dict(kind="free", a=(-100, PLATE_T + HEAD_DEPTH / 2, SEAT_Z + HEAD_DEPTH / 2 + 0.1),
+             b=(100, PLATE_T + HEAD_DEPTH / 2, SEAT_Z + HEAD_DEPTH / 2 + 0.1), d=HEAD_DEPTH - 0.2, what="broom head behind the tips"),
+        dict(kind="free", a=(-100, PLATE_T + HEAD_DEPTH - 2, SEAT_Z + 2.1), b=(100, PLATE_T + HEAD_DEPTH - 2, SEAT_Z + 2.1), d=4.0,
+             what="front lower edge of a 50 mm deep head"),
+        *[dict(kind="solid", a=(s * ARM_X, PLATE_T, SEAT_Z - 3), b=(s * ARM_X, PLATE_T + HEAD_DEPTH, SEAT_Z - 3), d=4.0,
+               what="flat seat under the whole head") for s in (-1, 1)],
         dict(kind="free", a=(0, PLATE_T + 16, SEAT_Z - 10), b=(0, END + 40, SEAT_Z - 10), d=29.0, what="handle going in from the front"),
     ],
 )
