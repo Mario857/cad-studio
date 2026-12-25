@@ -1,6 +1,12 @@
 {
  "model": "curtain-hook-latch",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec"
+ ],
+ "audit_version": 2,
+ "source": "6b6fb742e4243819",
  "checks": [
   {
    "name": "build",
@@ -11,18 +17,18 @@
   {
    "name": "mesh",
    "status": "OK",
-   "summary": "8.66 cm3, bbox 34.5x36.6x20 mm, 2 body, 3482 tris",
+   "summary": "11.14 cm3, bbox 34.5x35.2x20 mm, 2 body, 3232 tris",
    "facts": {
     "watertight": true,
     "winding_ok": true,
     "bodies": 2,
     "declared": 2,
     "cavities": 0,
-    "volume_cm3": 8.66,
-    "triangles": 3482,
+    "volume_cm3": 11.14,
+    "triangles": 3232,
     "bbox_mm": [
      34.5,
-     36.6,
+     35.2,
      20.0
     ]
    }
@@ -38,25 +44,26 @@
   {
    "name": "walls",
    "status": "OK",
-   "summary": "thinnest ~1.12 mm (p2), median 4.18 mm",
+   "summary": "thinnest ~1.12 mm (p2), median 4.25 mm",
    "facts": {
     "p2_mm": 1.12,
-    "median_mm": 4.18,
+    "median_mm": 4.25,
     "area_pct_below_fail": 0.0,
-    "area_pct_below_warn": 1.1,
+    "area_pct_below_warn": 0.1,
     "thin_example_xyz": [
-     13.6,
-     3.3,
-     9.1
+     14.0,
+     9.6,
+     0.0
     ]
    }
   },
   {
    "name": "spec",
    "status": "WARN",
-   "summary": "docstring lacks Assumptions + Risks (see CLAUDE.md waste prevention)",
+   "summary": "2 UNVERIFIED dim(s): print a fit gauge/coupon first, ask user to confirm",
    "facts": {
-    "unverified": 0
+    "unverified": 2,
+    "mistagged": 0
    }
   },
   {
@@ -64,6 +71,15 @@
    "status": "OK",
    "summary": "2 parts print separately, closest pair 0.21 mm",
    "facts": {}
+  },
+  {
+   "name": "probe",
+   "status": "OK",
+   "summary": "8 passed: frame screw, frame screw head, frame screw driver, rod in the cradle, way in for the rod, latch open, arm to plate, ...",
+   "facts": {
+    "probes": 8,
+    "failed": 0
+   }
   },
   {
    "name": "use",
@@ -74,7 +90,7 @@
   {
    "name": "orient",
    "status": "OK",
-   "summary": "fixed rot (0, 0, 0): support 0.8 cm2, overhang 1.5 cm2, contact 4.7 cm2, h 20 mm",
+   "summary": "fixed rot (0, 0, 0): support 0.8 cm2, overhang 0.9 cm2, contact 5.7 cm2, h 20 mm",
    "facts": {
     "chosen": "fixed rot (0, 0, 0)",
     "score": 0.0
@@ -91,29 +107,39 @@
   },
   {
    "name": "strength",
-   "status": "SKIP",
-   "summary": "no META force/loads declared",
-   "facts": {}
+   "status": "OK",
+   "summary": "~0.2 MPa peak vs 38 MPa XY (along layers), safety factor ~168.2 near [4.2, 2.9, 10.0] [beam at declared root, solid section]",
+   "facts": {
+    "stress_mpa": 0.23,
+    "allowed_mpa": 38.0,
+    "safety_factor": 168.19,
+    "at_xyz": [
+     4.2,
+     2.9,
+     10.0
+    ]
+   }
   },
   {
    "name": "slice",
    "status": "OK",
-   "summary": "26m, 5.7 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
+   "summary": "25m, 6.0 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 1567,
-    "grams": 5.7,
+    "seconds": 1519,
+    "grams": 6.0,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
    }
   },
   {
    "name": "cost",
    "status": "OK",
-   "summary": "cost: ~6 g, 26 min, ~EUR 0.14; first print risk: MEDIUM",
+   "summary": "cost: ~6 g, 25 min, ~EUR 0.13; first print risk: MEDIUM",
    "facts": {
-    "grams": 5.7,
-    "minutes": 26,
-    "price": 0.14,
+    "grams": 6.0,
+    "minutes": 25,
+    "price": 0.13,
     "risk": "MEDIUM"
    }
   }
