@@ -10,21 +10,34 @@ from .report import Check
 
 MAX_THICKNESS_RAYS = 2500
 RAY_EPSILON_MM = 1e-3
+SLIVER_MM3 = 1.0  # a loose body smaller than this is a leftover of a boolean, not a feature
 
 
 def load_mesh(path) -> trimesh.Trimesh:
     mesh = trimesh.load_mesh(path, process=True)
     if isinstance(mesh, trimesh.Scene):
         mesh = mesh.to_mesh()
+    # The STL export of a sphere pole, cone tip or filleted corner holds triangles with two equal corners. They have no
+    # area but count as extra edges, so a sound mesh reads as open. (Collinear ones stay: removing those opens a gap.)
+    a, b, c = mesh.faces.T
+    collapsed = (a == b) | (b == c) | (a == c)
+    if collapsed.any():
+        mesh.update_faces(~collapsed)
+        mesh.remove_unreferenced_vertices()
     return mesh
+
+
+def split_bodies(mesh: trimesh.Trimesh) -> tuple[list[trimesh.Trimesh], list[trimesh.Trimesh]]:
+    """(solid bodies, sealed cavities). A sealed void is its own inward-facing shell (negative volume): not a body."""
+    bodies, cavities = [], []
+    for shell in mesh.split(only_watertight=False):
+        (cavities if shell.is_watertight and shell.volume < 0 else bodies).append(shell)
+    return bodies, cavities
 
 
 def integrity(mesh: trimesh.Trimesh, brep_valid: bool, declared: int = 1) -> Check:
     """`declared` = how many separate pieces build() says it returns (1, or the length of its list)."""
-    shells = mesh.split(only_watertight=False)
-    # A sealed internal void is its own inward-facing shell (negative volume): not a body.
-    cavities = [s for s in shells if s.is_watertight and s.volume < 0]
-    bodies = [s for s in shells if not (s.is_watertight and s.volume < 0)]
+    bodies, cavities = split_bodies(mesh)
     facts = {
         "watertight": bool(mesh.is_watertight),
         "winding_ok": bool(mesh.is_winding_consistent),
@@ -52,9 +65,12 @@ def integrity(mesh: trimesh.Trimesh, brep_valid: bool, declared: int = 1) -> Che
         loose = min(bodies, key=lambda body: abs(body.volume))
         where = ", ".join(f"{v:.1f}" for v in loose.bounds.mean(axis=0))
         facts["smallest_body_mm3"] = round(abs(float(loose.volume)), 2)
+        slivers = sum(abs(float(body.volume)) < SLIVER_MM3 for body in bodies)
+        facts["slivers"] = slivers
+        crumbs = f", {slivers} of them slivers < {SLIVER_MM3:g} mm3" if slivers else ""
         hint = "return a list if they are separate parts" if declared == 1 else "a part is in several pieces"
-        return Check("mesh", "WARN", f"{summary} — {len(bodies)} bodies but build() declares {declared} part"
-                     f"{'s' if declared > 1 else ''}: smallest is {facts['smallest_body_mm3']} mm3 at ({where}); "
+        return Check("mesh", "FAIL", f"{summary} — {len(bodies)} bodies but build() declares {declared} part"
+                     f"{'s' if declared > 1 else ''}{crumbs}: smallest is {facts['smallest_body_mm3']} mm3 at ({where}); "
                      f"stray solid / missing union, or {hint}", facts)
     return Check("mesh", "OK", summary, facts)
 

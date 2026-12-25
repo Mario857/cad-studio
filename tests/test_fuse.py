@@ -45,9 +45,9 @@ def test_fused_set_warns(models_dir):
     assert fit.status == "WARN" and "0.05 mm apart" in fit.summary
 
 
-def test_stray_solid_warns_with_location(models_dir):
+def test_stray_solid_fails_with_location(models_dir):
     mesh = check_of("bad-stray-solid", "mesh")
-    assert mesh.status == "WARN", mesh.summary
+    assert mesh.status == "FAIL", mesh.summary
     assert mesh.facts["bodies"] == 2 and mesh.facts["declared"] == 1
     assert mesh.facts["smallest_body_mm3"] == 27.0
 
@@ -59,3 +59,13 @@ def test_sealed_cavity_is_not_a_body():
     check = integrity(trimesh.util.concatenate([hollow, void]), True)
     assert check.status == "OK", check.summary
     assert check.facts["bodies"] == 1 and check.facts["cavities"] == 1
+
+
+def test_buried_part_is_reported_as_overlap():
+    result = fuse_risks([Box(30, 30, 30), Box(5, 5, 5)])
+    assert result.status == "WARN" and result.facts["overlap_0_1"] == 125.0
+
+
+def test_part_loose_in_a_cavity_is_not_an_overlap():
+    result = fuse_risks([Box(30, 30, 30) - Box(20, 20, 20), Box(5, 5, 5)])
+    assert result.status == "OK", result.summary

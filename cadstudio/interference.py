@@ -21,10 +21,11 @@ def evaluate(parts: list, mates: list[dict], assembly: bool) -> Check | None:
         return None
     fails, warns, facts = [], [], {}
     if assembly:
+        boxes = [part.bounding_box() for part in parts]
         for i in range(len(parts)):
             for j in range(i + 1, len(parts)):
-                if parts[i].distance_to(parts[j]) > 0:
-                    continue
+                if not near(boxes[i], boxes[j], 0.0):
+                    continue  # not distance_to(): that is > 0 for a part buried inside another one
                 vol = overlap_volume(parts[i], parts[j])
                 if vol > MAX_OVERLAP_MM3:
                     fails.append(f"parts {i}&{j} overlap {vol:.2f} mm3")
@@ -50,6 +51,13 @@ def near(a, b, pad: float) -> bool:
     return all(low_a[k] - pad <= high_b[k] and low_b[k] - pad <= high_a[k] for k in range(3))
 
 
+def nested(a, b) -> bool:
+    """One bounding box lies inside the other: only then can a part be buried in its neighbour."""
+    low_a, high_a, low_b, high_b = tuple(a.min), tuple(a.max), tuple(b.min), tuple(b.max)
+    return (all(low_a[k] <= low_b[k] and high_b[k] <= high_a[k] for k in range(3))
+            or all(low_b[k] <= low_a[k] and high_a[k] <= high_b[k] for k in range(3)))
+
+
 def fuse_risks(pieces: list, min_gap: float = FUSE_GAP_MM) -> Check | None:
     """Pieces are sliced exactly where build() put them, so bodies that overlap, touch or sit closer than
     `min_gap` come off the bed as one lump. Pure function over build123d shapes."""
@@ -60,6 +68,8 @@ def fuse_risks(pieces: list, min_gap: float = FUSE_GAP_MM) -> Check | None:
     risks, facts, closest = [], {}, None
     for i, j in pairs[:MAX_PAIRS]:
         gap = float(pieces[i].distance_to(pieces[j]))
+        if gap > 0 and nested(boxes[i], boxes[j]) and overlap_volume(pieces[i], pieces[j]) > MAX_OVERLAP_MM3:
+            gap = 0.0  # buried: the surfaces are apart but the solids share space
         if gap >= min_gap:
             closest = gap if closest is None else min(closest, gap)
             continue
