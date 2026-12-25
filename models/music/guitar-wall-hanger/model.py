@@ -15,9 +15,16 @@ along layers, not across them. The upper prong overhangs the yoke slot in that o
 so that prong underside needs (easy-to-remove) supports — accepted for strength.
 The gusset is a full-width wedge under the solid stem (no overhang when printed on its side).
 
+Dimensions:
+- YOKE_GAP 46 mm clears Fender (42 mm) and Gibson (43 mm) nut widths; range 40-50 mm  UNVERIFIED (measure your nut width)
+- Wall screws: 3x countersunk 4 mm wood screw  STANDARD (DIN 7505), >= 40 mm into stud/plug
+- Plate 80 x 130 x 8 mm, arm 18 mm thick, prongs 55 x 17 mm  DESIGN
+
+Loads: 5 kg at the yoke, permanent (guitar ~4 kg + margin).
+Risks: the upper screws pull out of a weak wall, or the arm whitens at the plate: check both after a day and then monthly.
+Accept: all three screw heads sit flush; hang a 10 kg bag from the yoke for a day before the guitar goes on it.
+
 Assumptions:
-- YOKE_GAP 46 mm clears Fender (42 mm) and Gibson (43 mm) nut widths; range 40-50 mm.
-- Wall screws: 3x countersunk 4 mm wood screws (#8) >= 40 mm into stud/plug; modelled as M4 csk.
 - Felt pads: 1.5 mm self-adhesive felt, cut to FELT_W x FELT_L.
 - Arm length puts the neck ~90 mm off the wall so the body clears it.
 """
@@ -28,25 +35,15 @@ from build123d import *
 
 from cadlib import *
 
-META = dict(
-    material="ABS",
-    quality="Guitar Core ABS+ 0.20mm @BBL H2C",
-    standing=False,
-    loads=[dict(at=(0.0, 68.0, 88.0), grams=5000)],
-    print_orientation=(0, 90, 0),  # model X up: arm + plate bending stress along layers
-    supports="auto",           # WARN accepted: upper prong underside (~11 cm2) needs tree supports on its side
-    brim="auto",
-)
-
 # Parameters — wall plate (wall at y=0, plate front at y=PLATE_T)
 PLATE_W = 80.0
 PLATE_H = 130.0
 PLATE_T = 8.0
 PLATE_R = 6.0              # plate corner radius
-SCREW = "M4"               # proxy for #8 / 4 mm countersunk wood screw
+SCREW = "W4"               # 4 mm (#8) countersunk wood screw
 SCREW_TOP_Z = 112.0
 SCREW_TOP_DX = 26.0        # +/- X of the two top screws
-SCREW_BOT_Z = 18.0
+SCREW_BOT_Z = 10.0         # below the gusset: its foot starts at z 16 on the plate front
 
 # Arm / yoke
 ARM_ANGLE = 10.0           # deg up from horizontal
@@ -72,6 +69,26 @@ GUSSET_H = 48.0            # down the plate
 
 YOKE_W = YOKE_GAP + 2 * PRONG_W
 ARM_L = STEM_L + PRONG_L
+
+SCREWS = [(SCREW, (x, PLATE_T, z), "-Y", PLATE_T)
+          for x, z in ((-SCREW_TOP_DX, SCREW_TOP_Z), (SCREW_TOP_DX, SCREW_TOP_Z), (0, SCREW_BOT_Z))]
+
+META = dict(
+    material="ABS",
+    quality="Guitar Core ABS+ 0.20mm @BBL H2C",
+    standing=False,
+    loads=[dict(at=(0.0, 68.0, 88.0), grams=5000, root=((0, PLATE_T + GUSSET_L + 1, 75), (0, 1, 0)))],
+    print_orientation=(0, 90, 0),  # model X up: arm + plate bending stress along layers
+    supports="auto",           # WARN accepted: upper prong underside (~11 cm2) needs tree supports on its side
+    brim="auto",
+    probes=[
+        *screw_probes(*SCREWS[0], what="upper left screw"),
+        *screw_probes(*SCREWS[1], what="upper right screw"),
+        *screw_probes(*SCREWS[2], what="bottom screw"),
+        dict(kind="solid", a=(0, 0.5, ARM_Z + 6), b=(0, PLATE_T + STEM_L - 6, ARM_Z + 10), d=8.0, what="arm joined to the plate"),
+        dict(kind="free", a=(0, PLATE_T + 58, 0), b=(0, PLATE_T + 58, 160), d=43.0, what="guitar neck"),
+    ],
+)
 
 
 def _arm() -> Part:
@@ -112,6 +129,6 @@ def build() -> Part:
     part = plate + arm
     part = part + extrude(Plane.YZ * tri, YOKE_W / 2, both=True)
 
-    for x, z in ((-SCREW_TOP_DX, SCREW_TOP_Z), (SCREW_TOP_DX, SCREW_TOP_Z), (0, SCREW_BOT_Z)):
-        part = part - Pos(x, PLATE_T, z) * Rot(-90, 0, 0) * bolt_hole(SCREW, PLATE_T + 2, head="csk")
+    for screw in SCREWS:
+        part = part - wall_screw(*screw)
     return part

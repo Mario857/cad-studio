@@ -1,111 +1,81 @@
-"""bike-helmet-hook: wall-mounted J-hook for hanging bike helmets by their straps.
+"""bike-helmet-hook: wall-mounted J-hook for hanging a bike helmet by its straps.
 
-Spec: Holds a bike helmet (200-350g) by its chin strap or webbing. Projects 95mm from wall,
-  hook opening 40mm, two M4 mounting holes 45mm apart vertically. Smooth rounded surfaces
-  prevent strap damage.
+Spec: a flat J-hook, one profile of constant width. It reaches 95 mm from the wall and its tip rises, so the strap cannot
+slide off. One screw above the tip, one below the arm: both are reached straight from the front.
 
 Dimensions:
-  - Hook opening: 40mm  MEASURED (standard helmet straps 20-30mm wide, need clearance)
-  - Hook projection: 95mm  MEASURED (clears typical helmet depth ~150mm when hung)
-  - Screw holes: M4, 45mm spacing  MEASURED (cadlib.METRIC + standard spacing)
-  - Helmet weight: 300g typical  MEASURED (standard adult bike helmet range)
-  - Back plate: 60mm tall, 45mm wide, 5mm thick  MEASURED (structural)
-  - Hook arm: 10mm thick  MEASURED (structural, resists bending)
+  Hook width 24 mm: carries a 15-25 mm chin strap flat  DESIGN
+  Reach 95 mm from the wall, 78 mm of seat  DESIGN (the helmet turns flat to the wall if it is deeper)
+  Tip rises 20 mm above the seat  DESIGN
+  Screws 2x 4 mm countersunk wood screw  STANDARD (DIN 7505), 64 mm apart  DESIGN
+  Plate 24 x 84 x 6 mm, arm 10 mm thick  DESIGN
 
-Assumptions: User mounts with M4 or M5 screws into wall studs or anchors. One helmet per hook.
-  Helmet hung by chin strap or internal webbing, not by shell vents.
+Assumptions: one helmet of 200-500 g, hung by the closed chin strap or the webbing, not by the vents.
+Loads: 0.5 kg helmet, permanent, declared at the tip (worst place).
+Risks: someone hangs a bag or leans on it: the arm bends at the root or the upper screw pulls out of the wall. Use plugs or a stud.
+Accept: screw heads sit flush; the helmet hangs by its strap and stays on when bumped.
 
-Risks: If overloaded (>500g) or mounted into drywall without anchors, the hook may pull out
-  or the wall mount may fail. Plastic arm may fatigue if repeatedly bent to test strength.
-  User will notice helmet on floor or hook loose from wall.
-
-Note: Tree supports (~6.8 cm²) are needed for the curved hook geometry. This is acceptable
-  because the hook must curl back to retain the helmet strap, and printing on its side gives
-  optimal layer strength along the arm (resisting the bending load).
+Print: on its side, so the load runs along the layers. No supports.
 """
-
-from math import cos, radians, sin
 
 from build123d import *
 
 from cadlib import *
 
-# Coordinates = in-use orientation, Z up, mm. The audit picks the print orientation.
+# Coordinates = in-use orientation, Z up, mm. Wall at y=0, room at +Y.
+WIDTH = 24.0
+PLATE_H = 84.0
+PLATE_T = 6.0
+HOOK_REACH = 95.0           # wall to the front of the tip
+ARM_T = 10.0
+SEAT_Z = 40.0               # top of the arm
+TIP_RISE = 20.0             # above the seat
+TIP_T = 8.0
+GUSSET = 10.0               # 45 degree wedge under the arm
+SEAT_R = 8.0                # inner radius between arm and tip
+EDGE = 1.5                  # edges softened for the strap
+SCREW_LOW_Z = 10.0
+SCREW_TOP_Z = 74.0
+
+SCREW_LOW = ("W4", (0, PLATE_T, SCREW_LOW_Z), "-Y", PLATE_T)
+SCREW_TOP = ("W4", (0, PLATE_T, SCREW_TOP_Z), "-Y", PLATE_T)
+TIP_Y = HOOK_REACH - TIP_T / 2
+
 META = dict(
-    material="PLA",
+    material="PETG",        # permanent load
     quality="standard",
     standing=False,
-    loads=[dict(at=(95, 0, 15), grams=300)],  # helmet on hook tip
-    force=[],
-    print_orientation="auto",
-    supports="auto",
+    loads=[dict(at=(0, HOOK_REACH - TIP_T, SEAT_Z), grams=500, root=((0, PLATE_T + GUSSET + 1, SEAT_Z - ARM_T / 2), (0, 1, 0)))],
+    print_orientation=(0, 90, 0),   # on its side: load along the layers
+    supports="off",
     brim="auto",
+    probes=[
+        *screw_probes(*SCREW_LOW, what="lower screw"),
+        *screw_probes(*SCREW_TOP, what="upper screw"),
+        dict(kind="solid", a=(0, 0.5, SEAT_Z - ARM_T / 2), b=(0, HOOK_REACH - 4, SEAT_Z - ARM_T / 2), d=6.0, what="arm joined to the plate"),
+        dict(kind="solid", a=(0, TIP_Y, SEAT_Z - 5), b=(0, TIP_Y, SEAT_Z + TIP_RISE - 4), d=5.0, what="raised tip"),
+        dict(kind="free", a=(-30, HOOK_REACH / 2, SEAT_Z + 11), b=(30, HOOK_REACH / 2, SEAT_Z + 11), d=20.0, what="strap"),
+    ],
 )
-
-# Parameters - all MEASURED
-PLATE_WIDTH = 45.0
-PLATE_HEIGHT = 60.0
-PLATE_THICK = 5.0
-HOOK_PROJECTION = 95.0
-HOOK_ARM_THICK = 10.0
-HOOK_OPENING = 40.0
-HOOK_CURL_RADIUS = 25.0
-HOOK_TIP_RADIUS = 8.0
-SCREW_SPACING = 45.0
-MOUNT_HOLE_SIZE = "M4"
 
 
 def build() -> Part:
-    # Back plate with mounting holes (centered XY, on z=0 by default)
-    plate = rounded_box(
-        PLATE_WIDTH,
-        PLATE_THICK,
-        PLATE_HEIGHT,
-        radius=2,
-        bottom_chamfer=0.4,
-    )
+    base = SEAT_Z - ARM_T
+    side = Polygon(
+        (0, 0), (PLATE_T, 0), (PLATE_T, base - GUSSET), (PLATE_T + GUSSET, base), (HOOK_REACH, base),
+        (HOOK_REACH, SEAT_Z + TIP_RISE), (HOOK_REACH - TIP_T, SEAT_Z + TIP_RISE), (HOOK_REACH - TIP_T, SEAT_Z),
+        (PLATE_T, SEAT_Z), (PLATE_T, PLATE_H), (0, PLATE_H), align=None)
 
-    # Two mounting holes vertically centered
-    hole_y = PLATE_THICK / 2
-    for z_offset in [-SCREW_SPACING / 2, SCREW_SPACING / 2]:
-        hole = Pos(0, hole_y, PLATE_HEIGHT / 2 + z_offset) * bolt_hole(
-            MOUNT_HOLE_SIZE, PLATE_THICK + 1, head="csk"
-        )
-        plate -= hole
+    def corners(y, z):
+        return side.vertices().filter_by(lambda v: abs(v.X - y) < 0.01 and abs(v.Y - z) < 0.01)
 
-    # Hook arm and curl - single continuous path
-    arm_start_y = PLATE_THICK / 2
-    arm_z = PLATE_HEIGHT / 2
-    arm_end_y = arm_start_y + (HOOK_PROJECTION - HOOK_CURL_RADIUS)
-
-    # Create complete path: straight arm + curved hook
-    # Straight part
-    path_points = [(0, arm_start_y, arm_z), (0, arm_end_y, arm_z)]
-
-    # Curved hook part (180 degrees from forward to back)
-    curl_center_y = arm_end_y + HOOK_CURL_RADIUS
-    n_segments = 20
-    for i in range(n_segments + 1):
-        angle = -90 + i * 180 / n_segments  # -90 to +90 degrees
-        y = curl_center_y + HOOK_CURL_RADIUS * cos(radians(angle))
-        z = arm_z + HOOK_CURL_RADIUS * sin(radians(angle))
-        path_points.append((0, y, z))
-
-    # Create path and sweep
-    hook_path = Spline(*path_points)
-    hook_profile = Plane.XZ * Circle(HOOK_ARM_THICK / 2)
-    hook_arm = sweep(hook_profile, path=hook_path)
-
-    # Fillet the edges where arm meets plate for strength
-    hook = plate + hook_arm
-    # Try to fillet the connection edges
-    try:
-        connection_edges = hook.edges().filter_by(
-            lambda e: e.center().Y < arm_start_y + 2 and e.center().Z > arm_z - 2 and e.center().Z < arm_z + 2
-        )
-        if connection_edges:
-            hook = fillet(connection_edges, radius=3)
-    except:
-        pass  # Skip fillet if it fails
-
+    side = fillet(corners(HOOK_REACH, base), ARM_T)
+    side = fillet(corners(HOOK_REACH - TIP_T, SEAT_Z), SEAT_R)
+    side = fillet(corners(PLATE_T, SEAT_Z), 4)
+    side = fillet(corners(HOOK_REACH, SEAT_Z + TIP_RISE) + corners(HOOK_REACH - TIP_T, SEAT_Z + TIP_RISE), TIP_T / 2 - 0.2)
+    hook = extrude(Plane.YZ * side, WIDTH / 2, both=True)
+    faces = hook.faces().filter_by(Axis.X)
+    hook = chamfer(faces.sort_by(Axis.X)[0].edges() + faces.sort_by(Axis.X)[-1].edges(), EDGE)
+    for screw in (SCREW_LOW, SCREW_TOP):
+        hook -= wall_screw(*screw)
     return hook

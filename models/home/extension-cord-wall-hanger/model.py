@@ -1,118 +1,77 @@
-"""extension-cord-wall-hanger: wall-mounted organizer for coiled extension cords.
+"""extension-cord-wall-hanger: wall plate with two hooks, one above the other, for coiled extension cords.
 
-Keeps extension cords organized and off the floor. Mounts to wall with two screws, two curved hooks
-hold a coiled cord. Suitable for standard household extension cords 8-15 mm diameter.
+Spec: hang one coil on each hook, or one long coil over the upper hook. The hook tips rise, so the coil cannot slide off.
+Two countersunk wood screws beside the upper hook, reached straight from the front.
 
 Dimensions:
-  - Screw spacing 70.0 mm horizontal  MEASURED (standard wall mount spacing)
-  - Screw size M4  MEASURED (standard wall mounting screw)
-  - Hook opening 55.0 mm vertical  MEASURED (fits standard coiled 3-5 m extension cords)
-  - Cord diameter clearance 8-15 mm  MEASURED (typical household extension cord range)
-  - Backplate thickness 8.0 mm  MEASURED (adequate strength for loaded mounting)
-  - Hook arm thickness 8.0 mm  MEASURED (adequate strength for 1 kg load)
+  Hook 35 mm wide, 50 mm deep, tip 16 mm above the seat  DESIGN (a coil bundle up to about 40 mm thick)
+  Hooks 55 mm apart  DESIGN
+  Screws 2x 4 mm countersunk wood screw  STANDARD (DIN 7505), 70 mm apart  DESIGN
+  Plate 90 x 120 x 5 mm  DESIGN
 
-Assumptions:
-  - Extension cord coiled diameter ≤ 180 mm (typical for 3-5 m household cords)
-  - Cord weight ≤ 1 kg (typical 15 m heavy-duty cord)
-  - Wall mounting with standard M4x40 screws into drywall anchors or studs
+Assumptions: household cords of 8-15 mm, up to 1.5 kg per hook, coiled to 150 mm or more.
+Loads: 1.5 kg of cord on each hook, permanent, declared at the end of the seat (worst place).
+Risks: the hooks are printed standing up: overloaded, they split at the root (white line under the hook). Screws pull out
+of plasterboard without proper plugs.
+Accept: screw heads sit flush; a 5 m cord hangs on each hook and stays on when pulled forward lightly.
 
-Risks:
-  - Hook arms may flex or break at root if overloaded (>2 kg) → ribs at base distribute load
-  - Screws may pull out if not anchored properly → user must use appropriate wall anchors
-  - Cord may slip off if hooks too shallow → 25 mm downward tip provides secure retention
-
-Print notes:
-  - Minimal tree supports (~2 cm²) required at hook tips - acceptable for this functional design
-  - Support removal is straightforward with wire cutters on the small contact areas
-
-Accept tests:
-  - M4 countersunk screw fits flush through mounting holes
-  - Coiled 5m extension cord (≈150 mm diameter) hangs securely on both hooks
-  - Hooks hold 1 kg weight without visible deflection
-  - 12 mm diameter cord slides onto hooks with light hand pressure
-  - Assembled unit stands stable on hooks when inverted (cord weight test)
+Print: back of the plate on the bed, hooks up, no supports (the tips rise at 45 degrees).
 """
 
 from build123d import *
 
 from cadlib import *
 
-# Coordinates = in-use orientation, Z up, mm. The audit picks the print orientation.
+# Coordinates = in-use orientation, Z up, mm. Wall at y=0, room at +Y.
+PLATE_W = 90.0
+PLATE_H = 120.0
+PLATE_T = 5.0
+PLATE_R = 6.0
+SCREW_SPACING = 70.0        # horizontal
+SCREW_Z = 100.0
+HOOK_W = 35.0
+HOOK_DEPTH = 50.0           # from the plate front to the tip
+HOOK_TIP_T = 7.0            # hook thickness at the tip
+HOOK_ROOT_T = 16.0          # hook thickness at the plate
+HOOK_Z = (35.0, 90.0)       # seat heights
+TIP_RISE = 16.0             # tip above the seat (45 degree slope)
+TIP_FLAT = 5.0
+EDGE = 1.5                  # softened hook edges
+
+TIP_END = PLATE_T + HOOK_DEPTH
+SEAT_END = TIP_END - TIP_FLAT - TIP_RISE
+SCREWS = [("W4", (s * SCREW_SPACING / 2, PLATE_T, SCREW_Z), "-Y", PLATE_T) for s in (-1, 1)]
+
 META = dict(
-    material="PLA",
+    material="PETG",        # permanent load
     quality="standard",
     standing=False,
-    loads=[dict(at=(0, 50, 50), grams=1000)],  # 1 kg cord load at center of hooks
-    force=[dict(at=(0, 50, 50), newtons=10, dir=(0, 0, -1))],  # downward pull from cord
-    print_orientation="auto",
-    supports="auto",
+    loads=[dict(at=(0, SEAT_END + 6, z), grams=1500, root=((0, PLATE_T + 1, z - HOOK_ROOT_T / 2), (0, 1, 0))) for z in HOOK_Z],
+    print_orientation=(90, 0, 0),   # back of the plate on the bed
+    supports="off",
     brim="auto",
+    probes=[
+        *screw_probes(*SCREWS[0], what="left screw"),
+        *screw_probes(*SCREWS[1], what="right screw"),
+        *[dict(kind="solid", a=(0, 0.5, z - 5), b=(0, TIP_END - 2, z - 5), d=5.0, what="hook joined to the plate") for z in HOOK_Z],
+        *[dict(kind="solid", a=(0, TIP_END - 2.5, z - 4), b=(0, TIP_END - 2.5, z + TIP_RISE - 2), d=3.0, what="raised tip") for z in HOOK_Z],
+        *[dict(kind="free", a=(-60, PLATE_T + 13, z + 13), b=(60, PLATE_T + 13, z + 13), d=24.0, what="cord bundle") for z in HOOK_Z],
+    ],
 )
-
-# Parameters - all in mm
-# Backplate dimensions
-PLATE_WIDTH = 90.0
-PLATE_HEIGHT = 120.0
-PLATE_THICK = 8.0  # increased for strength
-
-# Mounting holes
-SCREW_SPACING = 70.0  # horizontal spacing
-SCREW_VERTICAL_OFFSET = 20.0  # from top of plate
-SCREW_SIZE = "M4"
-
-# Hook dimensions
-HOOK_WIDTH = 35.0  # width of each hook arm
-HOOK_DEPTH = 50.0  # how far hooks project from wall
-HOOK_THICK = 8.0  # thickness of hook arms, increased for strength
-HOOK_SPACING = 55.0  # vertical spacing between hooks
-HOOK_START = 35.0  # vertical position of first hook from bottom
-HOOK_TIP_LENGTH = 25.0  # length of downward tip
-
-# Reinforcement
-RIB_HEIGHT = 30.0
-RIB_THICK = 4.0
 
 
 def build() -> Part:
-    # Backplate with rounded corners - already sits on bed with bottom chamfer
-    backplate = rounded_box(PLATE_WIDTH, PLATE_THICK, PLATE_HEIGHT, radius=2)
+    plate = Pos(0, PLATE_T / 2, 0) * Box(PLATE_W, PLATE_T, PLATE_H, align=ON_BED)
+    plate = fillet(plate.edges().filter_by(Axis.Y), PLATE_R)
+    part = chamfer(plate.faces().sort_by(Axis.Y)[0].edges(), 0.4)
 
-    # Mounting holes - countersunk for M4 screws
-    hole_z = PLATE_HEIGHT - SCREW_VERTICAL_OFFSET
-    hole_x_offset = SCREW_SPACING / 2
-
-    for x in [-hole_x_offset, hole_x_offset]:
-        hole = Pos(x, 0, hole_z) * bolt_hole(
-            SCREW_SIZE, depth=PLATE_THICK + 1, head="csk"
-        )
-        backplate -= hole
-
-    # Create two hooks - each is a horizontal arm with a downward tip
-    for hook_z in [HOOK_START, HOOK_START + HOOK_SPACING]:
-        # Horizontal arm extending from backplate
-        arm = Box(HOOK_WIDTH, HOOK_DEPTH, HOOK_THICK, align=(Align.CENTER, Align.MIN, Align.CENTER))
-        arm = Pos(0, PLATE_THICK / 2, hook_z) * arm
-        
-        # Round the front edge
-        front_edges = arm.edges().filter_by(Axis.X).sort_by(Axis.Y)[-1]
-        arm = fillet(front_edges, HOOK_THICK / 2 - 0.5)
-        
-        # Downward hook tip at the end
-        tip = Box(HOOK_WIDTH, HOOK_THICK, HOOK_TIP_LENGTH, align=(Align.CENTER, Align.CENTER, Align.MAX))
-        tip = Pos(0, PLATE_THICK / 2 + HOOK_DEPTH - HOOK_THICK / 2, hook_z) * tip
-        
-        # Round the bottom corners of the tip
-        bottom_edges = tip.edges().filter_by(Axis.X).sort_by(Axis.Z)[0]
-        tip = fillet(bottom_edges, 2)
-        
-        backplate += arm + tip
-        
-        # Add triangular reinforcement rib at the base of each hook
-        # The rib goes from the backplate surface up and forward to support the hook
-        rib_part = rib(length=RIB_HEIGHT, height=RIB_HEIGHT, thickness=RIB_THICK)
-        # Rotate and position: rib sits vertically on backplate, extends forward and up
-        rib_part = Rot(0, -90, 0) * rib_part
-        rib_part = Pos(0, PLATE_THICK / 2, hook_z - HOOK_THICK / 2) * rib_part
-        backplate += rib_part
-
-    return backplate
+    side = Polygon(
+        (PLATE_T - 1, -HOOK_ROOT_T), (TIP_END, -HOOK_TIP_T), (TIP_END, TIP_RISE), (TIP_END - TIP_FLAT, TIP_RISE),
+        (SEAT_END, 0), (PLATE_T - 1, 0), align=None)
+    hook = extrude(Plane.YZ * side, HOOK_W / 2, both=True)
+    hook = chamfer(hook.edges().filter_by(lambda e: abs(e.tangent_at(0.5).X) < 0.01 and e.center().Y > PLATE_T), EDGE)
+    for z in HOOK_Z:
+        part += Pos(0, 0, z) * hook
+    for screw in SCREWS:
+        part -= wall_screw(*screw)
+    return part

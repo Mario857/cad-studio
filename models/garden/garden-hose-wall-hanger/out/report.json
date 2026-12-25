@@ -1,6 +1,10 @@
 {
  "model": "garden-hose-wall-hanger",
  "verdict": "PASS",
+ "ready": true,
+ "open": [],
+ "audit_version": 2,
+ "source": "689dbf1a800fd186",
  "checks": [
   {
    "name": "build",
@@ -11,19 +15,19 @@
   {
    "name": "mesh",
    "status": "OK",
-   "summary": "270.19 cm3, bbox 94x197x110 mm, 1 body, 582 tris",
+   "summary": "123.48 cm3, bbox 50x92x140 mm, 1 body, 2660 tris",
    "facts": {
     "watertight": true,
     "winding_ok": true,
     "bodies": 1,
     "declared": 1,
     "cavities": 0,
-    "volume_cm3": 270.19,
-    "triangles": 582,
+    "volume_cm3": 123.48,
+    "triangles": 2660,
     "bbox_mm": [
-     94.0,
-     197.0,
-     110.0
+     50.0,
+     92.0,
+     140.0
     ]
    }
   },
@@ -38,25 +42,30 @@
   {
    "name": "walls",
    "status": "OK",
-   "summary": "thinnest ~9.61 mm (p2), median 13.96 mm",
+   "summary": "thinnest ~6.70 mm (p2), median 12.48 mm",
    "facts": {
-    "p2_mm": 9.61,
-    "median_mm": 13.96,
+    "p2_mm": 6.7,
+    "median_mm": 12.48,
     "area_pct_below_fail": 0.0,
-    "area_pct_below_warn": 0.0,
-    "thin_example_xyz": [
-     40.5,
-     -40.4,
-     0.1
-    ]
+    "area_pct_below_warn": 0.0
    }
   },
   {
    "name": "spec",
-   "status": "WARN",
-   "summary": "1 UNVERIFIED dim(s): print a fit gauge/coupon first, ask user to confirm",
+   "status": "OK",
+   "summary": "no UNVERIFIED dims, assumptions+risks stated",
    "facts": {
-    "unverified": 1
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "probe",
+   "status": "OK",
+   "summary": "9 passed: lower screw, lower screw head, lower screw driver, upper screw, upper screw head, upper screw driver, ...",
+   "facts": {
+    "probes": 9,
+    "failed": 0
    }
   },
   {
@@ -68,55 +77,56 @@
   {
    "name": "orient",
    "status": "OK",
-   "summary": "+Y down: support 12.2 cm2, overhang 12.4 cm2, contact 25.1 cm2, h 197 mm [next: stable face 169.5; stable face 169.7]",
+   "summary": "fixed rot (0, 90, 0): support 0.3 cm2, overhang 2.2 cm2, contact 13.4 cm2, h 50 mm",
    "facts": {
-    "chosen": "+Y down",
-    "score": 116.81
+    "chosen": "fixed rot (0, 90, 0)",
+    "score": 0.0
    }
   },
   {
    "name": "support",
-   "status": "WARN",
-   "summary": "supports ON (tree), brim off for 12.2 cm2 \u2014 redesign (chamfers <=45 deg, teardrops) to avoid",
+   "status": "OK",
+   "summary": "supports off, brim off",
    "facts": {
-    "supports": true,
+    "supports": false,
     "brim": false
    }
   },
   {
    "name": "strength",
-   "status": "WARN",
-   "summary": "~20.5 MPa peak vs 45 MPa XY (along layers), safety factor ~2.2 near [-0.0, -67.8, 8.3] [rough beam estimate, solid section] \u2014 below target 3",
+   "status": "OK",
+   "summary": "~1.4 MPa peak vs 45 MPa XY (along layers), safety factor ~31.5 near [0.0, 24.0, 66.1] [beam at declared root, solid section]",
    "facts": {
-    "stress_mpa": 20.48,
+    "stress_mpa": 1.43,
     "allowed_mpa": 45.0,
-    "safety_factor": 2.2,
+    "safety_factor": 31.5,
     "at_xyz": [
-     -0.0,
-     -67.8,
-     8.3
+     0.0,
+     24.0,
+     66.1
     ]
    }
   },
   {
    "name": "slice",
    "status": "OK",
-   "summary": "4h29m, 202.3 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "summary": "1h52m, 94.9 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
    "facts": {
-    "seconds": 16123,
-    "grams": 202.3,
+    "seconds": 6717,
+    "grams": 94.9,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C",
+    "printer": "h2c"
    }
   },
   {
    "name": "cost",
    "status": "WARN",
-   "summary": "cost: ~202 g, 269 min, ~EUR 4.45; first print risk: HIGH; print a small prototype coupon of the critical features first",
+   "summary": "cost: ~95 g, 112 min, ~EUR 2.09; first print risk: HIGH; offer a test piece of the critical feature first",
    "facts": {
-    "grams": 202.3,
-    "minutes": 269,
-    "price": 4.45,
+    "grams": 94.9,
+    "minutes": 112,
+    "price": 2.09,
     "risk": "HIGH"
    }
   }
