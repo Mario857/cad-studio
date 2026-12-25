@@ -50,6 +50,15 @@ def slicer_install() -> SlicerInstall | None:
     return install if install.binary.exists() and install.profiles.exists() else None
 
 
+def slug(name: str) -> str:
+    """`<category>/<name>` or `<name>` -> `<name>`: use it for every output file name."""
+    return name.split("/")[-1]
+
+
+def use_printer(name: str | None) -> None:
+    """Select the printer for this process (None = the default). Real implementation: printer workstream."""
+
+
 def model_dir(name: str) -> Path:
     """models/<category>/<name>; `name` may also be `<category>/<name>`."""
     direct = MODELS_DIR / name
