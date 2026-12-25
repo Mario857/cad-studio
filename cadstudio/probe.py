@@ -26,6 +26,7 @@ RING_MM = 1.2         # a wall is looked for this far around the probe (d/4 on l
 MIN_ENGAGE_MM = 0.5   # common stretch that counts as a wall: any printable plate, not a sliver
 NOISE_MM = 0.02       # length of probe (full cross-section) treated as numerical noise; absolute, so a long probe hides nothing
 END_MM = 0.1          # an end is "outside" when the hole has stopped this far beyond it
+MIN_FLOOR_MM = 0.4    # a blind hole needs at least this much floor (or a shoulder worth as much)
 SLOT_REACH = 4        # a slot must close within this many diameters
 RAYS, SECTOR = 32, 4  # directions tested; a hole is open where a whole 45 deg sector finds no wall (a saw kerf is not a gap)
 MAX_TILT = 1.75       # tan 60 deg: steepest wall a hole may cross
@@ -188,7 +189,7 @@ def walled_in(parts: list, place, probe: dict, length: float) -> tuple[bool, str
         return False, f"starts inside the hole at {point(0)}: put `a` outside the part", 0
     if kind == "blind":
         stop = max(3.0, d)
-        if common_volume(parts, probe_cylinder(place, d, stop, start=length)) < 0.1 * stop * math.pi * d * d / 4:
+        if common_volume(parts, probe_cylinder(place, d, stop, start=length)) < MIN_FLOOR_MM * math.pi * d * d / 4:
             return False, f"no floor within {stop:g} mm beyond b {point(length)}: it goes through (kind=hole)", 0
     elif walls[:, -1].all():
         return False, f"ends inside the hole at {point(length)}: put `b` outside the part, or kind=blind if it has a floor", 0

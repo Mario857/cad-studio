@@ -203,3 +203,9 @@ def test_one_probe_through_two_ears_counts_twice():
     source = "for z in (-12, 12):\n    p -= Pos(0, 0, z) * bolt_hole('M4', 9)"
     probe = {**DOWN, "a": (0, 0, 20), "b": (0, 0, -20)}
     assert probe_check(result(ears, [probe]), source).status == "OK"
+
+
+def test_blind_accepts_a_wide_pocket_with_a_thin_floor():
+    pocket = Box(50, 50, 12) - Pos(0, 0, 3) * Box(35, 35, 10)  # 4 mm floor would be easy; this leaves 4 - 2
+    pocket -= Pos(0, 0, -5) * Box(35, 35, 2.0001)
+    assert run([pocket], dict(kind="blind", a=(0, 0, 7), b=(0, 0, -1.9), d=30))[0]

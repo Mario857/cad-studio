@@ -91,8 +91,9 @@ def parse_slice_info(three_mf: Path) -> dict:
         text = archive.read(SLICE_INFO).decode()
     seconds = sum(int(v) for v in re.findall(r'key="prediction"\s+value="(\d+)"', text))
     grams = sum(float(v) for v in re.findall(r'key="weight"\s+value="([\d.]+)"', text))
+    objects = len(re.findall(r"<object ", text))
     warnings = sorted(set(re.findall(r'<warning msg="([^"]+)"', text)) - IGNORED_WARNINGS)
-    return {"seconds": seconds, "grams": round(grams, 1), "warnings": warnings}
+    return {"seconds": seconds, "grams": round(grams, 1), "warnings": warnings, "objects": objects}
 
 
 def duration(seconds: int) -> str:
@@ -132,7 +133,7 @@ def slice_model(name: str, meta: dict, plan: PrintPlan, work: Path, out: Path) -
         "--export-3mf", target.name,
     ]
     if copies > 1:
-        command += ["--clone-objects", str(copies - 1)]
+        command += ["--clone-objects", str(copies)]  # the total, not the extra ones
     command.append(str(stl))
 
     timeout = settings()["slicer"]["timeout_s"]
@@ -147,6 +148,8 @@ def slice_model(name: str, meta: dict, plan: PrintPlan, work: Path, out: Path) -
     shutil.move(produced, target)
 
     info = parse_slice_info(target)
+    if info["objects"] < copies and copies > 1:
+        return Check("slice", "FAIL", f"asked for {copies} copies, the plate holds {info['objects']} object(s)", info)
     facts = {**info, "preset": preset_label, "printer": printer_id()}
     prefix = "" if printer_id() == default_printer() else f"{printer_id()}: "
     summary = "; ".join([f"{prefix}{duration(info['seconds'])}, {info['grams']} g ({preset_label})", *replaced_presets(meta)])
