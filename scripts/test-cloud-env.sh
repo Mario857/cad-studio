@@ -10,7 +10,7 @@ docker rm -f "$NAME" >/dev/null 2>&1 || true
 docker run --rm --name "$NAME" --platform linux/amd64 -e MODEL="$MODEL" -v "$PWD":/src:ro ubuntu:24.04 bash -c '
 set -euo pipefail
 apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq python3 python3-pip curl git >/dev/null
-mkdir /work && cd /src && tar --exclude=.venv --exclude="models/*/out" -cf - . | tar -xf - -C /work && cd /work
+mkdir /work && cd /src && tar --exclude=.venv --exclude="./models/*/*/out" -cf - . | tar -xf - -C /work && cd /work
 echo "== setup.sh"; time bash scripts/setup.sh
 echo "== waiting for slicer install"; sleep 2
 flock "$HOME/.cache/cad-studio/install-slicer.lock" true; cat /tmp/cad-install-slicer.log

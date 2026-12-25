@@ -12,4 +12,4 @@ What a photo can/cannot give
 - Can: shape, feature layout, what mates with what. Error ≈ ±1–2 mm with reference, unbounded without.
 - Cannot: hidden faces, thickness, tolerances, hole diameters that must fit something → measure with calipers.
 
-Agent rules: all photo-derived sizes are `UNVERIFIED ±err`; fit-critical ones go through a fit gauge first.
+Agent rules: see the `fromphoto` skill.

@@ -1,6 +1,7 @@
 # cad-studio
 
-Design 3D-printable parts by talking to Claude Code (from your phone), print them on a **Bambu Lab H2C**.
+Design 3D-printable parts by talking to Claude Code (from your phone), print them on a
+**Bambu Lab** printer: H2C by default, also P1S, X1C, A1 and A1 mini.
 
 Claude writes a small parametric [build123d](https://github.com/gumyr/build123d) script; deterministic,
 free tools in this repo do the rest and hand back a ~10-line verdict:
@@ -9,24 +10,27 @@ free tools in this repo do the rest and hand back a ~10-line verdict:
 |---|---|
 | build | runs `models/<category>/<name>/model.py`, exports STEP + STL, B-rep validity |
 | mesh | watertight, winding, volume, size, stray bodies (more bodies than `build()` returns parts) |
+| cuts | subtractions that removed nothing: a hole or slot that exists only in the code |
 | walls | ray-cast wall thickness (fail < 0.6 mm, warn < 1.2 mm) |
 | fit | parts of one print that overlap, touch or sit < 0.2 mm apart (they would print fused); assembly overlaps, mate gaps |
 | probe | what the part must do, tested on the exact geometry: screw holes open, driver access free, loaded roots solid (`META probes`) |
 | use (gravity) | in-use tip-over angle incl. carried loads, weak side to widen |
 | orient (gravity) | searches stable resting poses for least support / overhang, best bed contact |
 | support | floating bodies, auto tree supports, auto brim for small/tall footprints |
-| slice | headless Bambu Studio, H2C presets → ready-to-print `.3mf`, time + grams |
-| preview | 4-view PNG for you (Claude doesn't read it unless asked: images cost tokens) |
+| slice | headless Bambu Studio, presets of the chosen printer → ready-to-print `.3mf`, time + grams |
+| preview | 4-view PNG for you (Claude looks once per new part: images cost tokens) |
 | render (on demand) | `./cad render`: ray-traced 8-view sheet with a section cut, via Blender (not part of `check`) |
 
 ## From your phone
 
 1. Open the Claude app → **Code** → choose this GitHub repo.
 2. Type `/design wall bracket for a 25 mm pipe, two M4 screws` (or just describe it).
-3. Claude iterates until `PASS`, commits `models/<category>/<name>/` and pushes a branch.
+3. Claude iterates until the check says `ready to print: yes` (`PASS` only means
+   that nothing failed), commits `models/<category>/<name>/` and pushes a branch.
 4. In the GitHub app, open `models/<category>/<name>/out/`: `<name>.stl` renders as a rotatable 3D view,
    `preview.png` shows all views, `<name>.3mf` is the sliced print file
-   (`git pull`, open it in Bambu Studio, press Print — it is already sliced for the H2C).
+   (`git pull`, open it in Bambu Studio, press Print: it is already sliced). It fits only the printer it was sliced
+   for; name yours in the request if it is not the H2C.
 
 Other skills: `/fromphoto <image>` (photo or sketch → fit gauge first), `/tweak <name> <change>`, `/printed <name> ok|fail|tweak <note>`
 (log the real print result → lessons), `/look <name>` (visual review, costs image tokens). Plain language works too:
@@ -39,9 +43,10 @@ Other skills: `/fromphoto <image>` (photo or sketch → fit gauge first), `/twea
 ./cad check my-part        # full pipeline (add --no-slice for fast iteration)
 ./cad preview my-part      # only the PNG
 ./cad render my-part       # Blender review sheet -> out/render.png (--cut z=12, --hero for out/hero.png)
-./cad probe my-part "hole:0,-1,20>0,9,20:4"   # can a 4 mm screw pass from a to b? (also free: / solid:)
+./cad probe my-part "hole:0,-1,20>0,9,20:4"   # can a 4 mm screw pass from a to b? (also blind: free: solid:)
 ./cad list [word]          # models + last verdict
 ./cad doctor               # toolchain status
+./cad -h                   # the rest: many models at once, coupons, calibration, objects
 scripts/test-cloud-env.sh  # replay a fresh cloud session in Docker (x86_64 Ubuntu 24.04)
 ```
 
@@ -64,7 +69,7 @@ a 2-core cloud machine). `CAD_TEST_BLENDER=1 uv run pytest tests/test_render.py`
 ## Keeping Claude cheap
 
 - `.claude/settings.json` defaults to **Sonnet**; switch to Opus with `/model` only for hard geometry.
-- `CLAUDE.md` has token-budget rules: no reading meshes/3MF/images, iterate with `--no-slice`,
+- `CLAUDE.md` has token-budget rules: no reading meshes or 3MF, one preview image per part, iterate with `--no-slice`,
   max 5 iterations, short replies, the cadlib + build123d API inline so nothing needs exploring.
 - Read-deny rules block STL/3MF/STEP/`.work`/`.venv` reads.
 - All heavy lifting (audit, orientation search, slicing) is local CPU, not tokens.
@@ -85,14 +90,14 @@ scripts/            setup.sh (SessionStart), install-slicer.sh, test-cloud-env.s
 
 ## Changing printer setup
 
-Edit `config/printer.toml`: nozzle profile (`machine`), `plate`, material → filament preset,
+Edit `config/printer.toml`: the default printer (`machine`), `plate`, material → filament preset,
 quality → process preset (+ overrides like the `strong` quality), audit thresholds.
 
-## Your own Bambu Studio presets
+## Your own filaments and presets
 
-`profiles/filament/` and `profiles/process/` hold the user presets from Bambu Studio (H2C ones only).
-Use them by exact name in `META`, e.g. `material="Hyperspeed PETG", quality="Small stuff"`;
-`./cad materials` lists everything usable with the configured nozzle. Inheritance from Bambu system
+Models name only a material family (`material="ABS"`), so they print on any printer and for anyone. Which of your own filaments
+stands for that family is set per printer in `config/filaments.toml`; `./cad materials` lists the presets you can put there.
+The presets themselves live in `profiles/filament/` and `profiles/process/`. Inheritance from Bambu system
 presets (including per-nozzle `"nil"` entries) is resolved at slice time, so they work in the cloud too.
 Supports are still switched on/off by the gravity audit (META `supports`); the rest of the process
 preset is kept.

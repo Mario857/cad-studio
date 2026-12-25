@@ -1,118 +1,107 @@
 # cad-studio
 
-Code-first design of FDM parts for a **Bambu Lab H2C** (0.4 mm nozzle, 300×320×320 mm usable).
-Each part is one parametric build123d script: `models/<category>/<name>/model.py`. `./cad check <name>` does
-everything else (build, mesh + wall checks, gravity audit, print orientation, supports, Bambu Studio slice).
+Code-first design of FDM parts for Bambu Lab printers: default **H2C** (0.4 mm nozzle, 300x320x320 mm usable); for another one
+add `--printer p1s|x1c|a1|a1-mini` to `./cad check`. One part = one parametric build123d script,
+`models/<category>/<name>/model.py`. `./cad check <name>` builds, audits, orients and slices it; commands take `<name>` or
+`<category>/<name>`. New part: `design` skill. Change: `tweak` skill.
 
-## Token budget rules (important — sessions are paid per token)
+## Token rules (sessions are paid per token)
 
-- Do NOT read anything in `models/*/out/` except `report.md`; never open STL/3MF/STEP/G-code or `.work/`.
-- Do NOT open `preview.png` / `render.png` / `hero.png` unless the user asks you to look at it; `./cad render`
-  (Blender sheet, slow) only on request or via `/look`.
-- Do NOT explore `cadstudio/`, `cadlib/`, `.venv/` or build123d sources — the API you need is below.
-  If a build123d call fails, fix it from the error message; look up source only after two failed tries.
-- Do NOT read other models unless the user references them, or `./cad list` shows one that may already do the job
-  (then its docstring only: `sed -n '1,/^"""$/p'`).
-- Iterate with `./cad check <name> --no-slice` (fast); run the full `./cad check <name>` once at the end.
-- At most 5 check iterations. If still FAIL, stop and report what blocks it and the options.
-- Ask a question only if a critical dimension is unknowable; otherwise assume, and write assumptions
-  in the model docstring.
-- Final reply: ≤ 6 lines (what was made, key dims, print time/grams, UNVERIFIED sizes and assumptions, open WARNs, path to `.3mf`).
+- In `models/*/*/out/` read only `report.md`; never STL/3MF/STEP/G-code or `.work/`.
+- Images: ONE look at `out/preview.png` per new part, once the check is clean. Otherwise none, and no `./cad render`,
+  unless the user asks (`/look`).
+- Do not explore `cadstudio/`, `cadlib/`, `.venv/` or build123d sources: the API is below. Fix a failed call from its
+  error message; look up source only after two failed tries.
+- Other models: only if the user names one or `./cad list` shows one that may do the job, docstring only (`sed -n '1,/^"""$/p'`).
+- At most 5 check iterations. Still FAIL → stop, report what blocks it and the options.
+- Ask only if a critical dimension is unknowable; otherwise assume and write it under `Assumptions:`.
+- Final reply ≤ 6 lines: what, key dims, time/grams, UNVERIFIED sizes and assumptions, open WARNs, path to the `.3mf`.
 
-## Real-world waste prevention (a part that passes `./cad check` can still be trash)
+## Waste prevention (a part that passes the check can still be trash)
 
-The audit proves it slices and prints. Only the `probe` line says anything about whether it works, and only for the
-probes you declare. Before the full design:
+Only the `probe` line says whether a part works, and only for the probes you declare.
 
-1. **Read `docs/lessons.md`** (short) and `models/*/*/PRINTLOG.md` only for the model you are tweaking.
-2. **Tag every dimension in the docstring**, on its line:
-   `MEASURED` = the user measured it, or a print confirmed it. `STANDARD` = published, name the source (M4 ISO 7046, 608; for
-   `./cad objects` copy the status it prints). A nominal size from the user ("25 mm pipe") is UNVERIFIED if something must fit it.
-   `DESIGN` = free choice, nothing real mates with it (plate thickness, radius). `UNVERIFIED` = everything else: photo,
-   memory, "typical", "common", "should fit". Never tag a choice or a guess MEASURED: that switches the gate below off
-   (the `spec` check WARNs about it).
-3. **Gate on risk** (the check prints a `spec` line counting UNVERIFIED items):
-   - Nothing UNVERIFIED that mates: design the real part directly. Soft or loose things (a robe loop, a cord with 5 mm of
-     play) do not need a gauge: choose the size, tag it DESIGN, say so.
-   - Any UNVERIFIED mating dimension (bore, slot, rod, frame thickness, shaft): do NOT make the final part first.
-     Make a **fit gauge/coupon** (`./cad coupon <name> --feature "<desc>"`; graded sizes, numbered, ≤ ~15 min, ≤ ~10 g, only the mating feature) as its own
-     model, and tell the user what to measure/try. Design the real part afterwards with the confirmed value.
-   - `cost` line says risk HIGH (≥ 40 g or ≥ 60 min, never printed): finish the part, and offer a cut-down test piece in the
-     reply (just the clip, 10 mm of the rail). Not a reason to stop.
-4. **State the failure modes** in the docstring (`Risks:` line: what breaks first, how the user will find out).
-5. **Prove the function with `probes`** (META, below): every screw/rod/pin hole along its real axis, driver access, loaded roots.
-   A failed probe means the part does not work: fix the geometry, never move the probe to make it pass. The missing-probe WARN
-   does not see every hole, so count them yourself.
-6. **After the user prints it**, they run `./cad log <name> ok|fail|tweak "<note>"`. On `fail`/`tweak`, distil a
-   rule into `docs/lessons.md`. Parts with an `ok` log are `validated`: change their dimensions only with a reason.
-7. Pick material from `docs/materials.md` and the mechanism from `docs/mechanisms.md` (read only the relevant rows); `/design` runs the full staged protocol incl. an independent review subagent.
+1. Read `docs/lessons.md`, the matching rows of `docs/materials.md` and `docs/mechanisms.md`, and `PRINTLOG.md` of a model you change.
+2. Tag every dimension in the docstring, on its line:
+   - `MEASURED`: the user measured it, or a print confirmed it. Never a choice or a guess: that switches off the gate in 3.
+   - `STANDARD`: published, name the source (M4 ISO 7046, 608). From `./cad objects`: copy the status it prints.
+   - `DESIGN`: free choice, nothing real mates with it (plate thickness, radius; a robe loop or cord with 5 mm of play).
+   - `UNVERIFIED`: everything else: photo, memory, "typical", "should fit", a nominal size ("25 mm pipe") that something must fit.
+3. Gate. An UNVERIFIED **mating** size (bore, slot, rod, shaft) → do not make the final part. Make a fit gauge
+   (`./cad coupon <name> --feature "<desc>"`: graded, numbered, ≤ 15 min, ≤ 10 g), say what to try, and design the
+   part with the confirmed size. `cost` risk HIGH → finish the part and offer a cut-down test piece; not a reason to stop.
+4. Docstring lines: `Assumptions:`, `Risks:` (what breaks first, how the user notices), `Accept:` (tests on the real part) and
+   `Loads:` (what it carries, where, permanent or not; or "none"). Loads neither stated nor declared in META → WARN.
+5. Probe every screw/rod/pin hole, driver access and loaded root. A failed probe means the part does not work: fix the
+   geometry, never move the probe. CI refuses holes without probes, but it does not
+   see every hole: count them yourself.
+6. Print results: `/printed`. A `validated` part (`ok` log) fits: change its dimensions only with a reason.
 
 ## Workflow
 
-0. `./cad list <word>`: does a model for this already exist? Then change that one.
-1. `./cad new <kebab-name> --category <dir>` (dirs: bathroom christmas construction garden home kitchen money music office outdoor pet phone) → edit `models/<category>/<name>/model.py` (docstring spec, `META`, params, `build()`).
-2. `./cad check <name> --no-slice` → fix every FAIL; fix WARNs unless the reason is stated in META/docstring.
-3. `./cad check <name>` (slices, give it 10 minutes; a fresh cloud session may wait for the slicer install).
-   PASS only means "no FAIL". Done = no unexplained WARN, `slice` is not SKIP, the `.3mf` exists.
-4. Commit `models/<category>/<name>/` including `out/` (`.3mf` is the print file) with message
-   `<name>: <what changed>`, push a branch (never the default one) and offer a pull request: only pull requests run the
-   model audit in CI. One commit per finished design, not per iteration.
+0. `./cad list <word>`: a model for this exists → change that one.
+1. `./cad new <kebab-name> --category <dir>`: bathroom christmas construction garden home kitchen money music office outdoor
+   pet phone, else misc. Edit its `model.py`.
+2. `./cad check <name> --no-slice` until only slicing is open; a WARN you keep needs its reason in the docstring.
+   Clearances: once with `--sweep` (CLEAR/GAP/TOL float parameters ±0.1 mm).
+3. `./cad check <name>` once (allow 10 minutes; a new cloud session may first install the slicer). Done = it prints
+   `ready to print: yes`. PASS alone is not done; `no — ...` names what is open.
+4. Commit the model folder with `out/` as `<name>: <what changed>`, push a branch (never the default one), offer a pull request
+   (CI audits models only there). One commit per finished design.
+
+Many models → `./cad recheck [names|--all|--stale]` (one process, no slicing), never a loop of checks.
 
 ## Model contract
 
-- Units mm. Model coordinates = in-use orientation, Z up, part resting on z=0 if it stands.
-- `build()` returns a build123d `Part` (or list of parts → printed together).
-- `META`: `material` (PLA, PLA-MATTE, PLA-TOUGH, PETG, ABS, ASA, TPU, PC, or the exact name of one of
-  the user's own presets), `quality` (draft | standard | strong | fine, or a user process preset name).
-  When the user names a brand/colour/preset, run `./cad materials` once and use the exact name.
-  `standing` (tip-over audit in use), `loads`
-  (`[dict(at=(x,y,z), grams=g)]` carried in use), `print_orientation` ("auto" or `(rx, ry, rz)` deg),
-  `supports`/`brim` ("auto" | "on" | "off"), `copies`, `assembly` (True = listed parts are in use positions: FAIL on overlap > 0.5 mm3),
-  `mates` (`[dict(a=0, b=1, clearance=(min, max))]` part indices: WARN if the measured gap is outside the band).
-- `probes=[dict(kind="hole", a=(x,y,z), b=(x,y,z), d=4.0, what="top wall screw")]`: a cylinder of diameter d from a to b, tested
-  on the exact geometry (FAIL if not true). `hole` = open AND surrounded by material; `free` = nothing in the way; `solid` =
-  completely filled; optional `part=i`. Build a/b from the parameters. Through holes: start and end outside the part. Blind holes: start outside, end 0.1 mm above the floor.
-  Ad hoc: `./cad probe <name> "hole:0,-1,20>0,9,20:4"`. Holes without probes → WARN (CI refuses them).
-- `force=[dict(at=(x,y,z), newtons=N, dir=(dx,dy,dz), root=((x,y,z),(nx,ny,nz)))]` (+ `loads`, also with `root`) runs the `strength` check.
-  `root` = a point inside the section that carries the load (arm meets plate) + its normal: stress from the real section, WARN SF<3, FAIL <1.5.
-  Each entry is checked on its own; they are not added up. Without `root` it only guesses where the part breaks. Creep, notches and infill are never included.
-- `./cad check <name> --sweep` rebuilds with CLEAR/GAP/TOL float params ±0.1 mm and re-checks mesh + walls.
-- A list is sliced exactly as placed: `fit` WARNs when parts overlap, touch or are < 0.2 mm apart (they print
-  fused; threshold `fuse_gap_mm`, skipped with `assembly=True`). `mesh` WARNs on more bodies than declared parts (stray solid).
-- Keep all dimensions as named UPPER_CASE parameters at the top so changes are one-line edits.
+- mm. Coordinates = in-use orientation, Z up, standing on z=0 if it stands. Every dimension is an UPPER_CASE parameter at the top.
+- `build()` returns a `Part`, or a list printed together exactly as placed (< 0.2 mm apart → fused, WARN).
+- `META`: `material` = a family (PLA PLA-MATTE PLA-TOUGH PETG ABS ASA TPU PC), never a brand or preset. The user names a
+  filament → write its family; `config/filaments.toml` maps families to the user's own filaments per printer.
+  `quality` draft | standard | strong | fine. `standing` (tip-over audit).
+  `print_orientation` "auto" | `(rx, ry, rz)`. `supports`/`brim` "auto" | "on" | "off". `copies`.
+  `assembly=True`: parts are in use positions, overlap FAILs. `mates=[dict(a=0, b=1, clearance=(min, max))]` (part indices).
+- `loads=[dict(at=(x,y,z), grams=g)]`, `force=[dict(at=(x,y,z), newtons=N, dir=(dx,dy,dz))]` → `strength`. Give each
+  `root=((x,y,z),(nx,ny,nz))`: a point inside the section that carries it (arm meets plate) + its normal; without it the result is
+  a guess. Needed safety factor: 3, permanent loads 5 (creep). Entries are not added up; notches and infill are ignored.
+- `probes=[dict(kind="hole", a=(x,y,z), b=(x,y,z), d=4.0, what="hinge pin")]`: a cylinder from a to b, tested on the exact
+  geometry; optional `part=i`. Build a/b from the parameters.
+  `hole`: open at both ends, surrounded by material (start and end outside the part). `blind`: open at a, material beyond b
+  (inserts; b 0.1 mm above the floor). `free`: nothing in the way. `solid`: all material.
+  Ad hoc: `./cad probe <name> "hole:0,-1,20>0,9,20:4"`.
+- `cuts` WARN = a subtraction removed nothing: the cutter misses the part. Fix it; harmless → `# cut: optional` on that line.
 
-## FDM design rules (the audit enforces most of these)
+## FDM rules
 
-- Walls ≥ 1.2 mm (≥ 2 mm structural); fail < 0.6 mm. Min feature ~0.8 mm. Text ≥ 5 mm tall, 0.6 mm deep.
-- Overhangs ≤ 45° from vertical. Replace flat ceilings with 45° chamfers; holes that lie horizontal
-  *as printed* and are > 10 mm → `teardrop_hole`.
-- Bottom edges: 0.4 mm chamfer (elephant foot), never a fillet on the bed. Fillets fine elsewhere.
-- Bridges ≤ 15 mm. Prefer designs that print with zero supports.
-- Layers are weak in Z: for hooks/brackets/clips under bending, set `print_orientation` so the load
-  runs along layers (the auto orientation optimizes printability, not strength).
-- Fits: use `clearance(size, fit)`; vertical holes via `hole_d()`/`pin_hole()`. Threads: use heat-set
-  inserts (`insert_hole`) or nut traps, not printed threads below M8.
-- Free-standing parts need tip angle ≥ 12° incl. loads; widen the base on the reported weak side.
+NOT checked, so check them yourself: bridges, text size, bed chamfer, food/heat/electrical safety.
+- Walls ≥ 1.2 mm (< 0.6 FAILs), ≥ 2 mm structural or around screws. Features ≥ 0.8 mm. Text ≥ 5 mm tall, 0.6 deep.
+- Overhangs ≤ 45° from vertical: chamfer instead of flat ceilings; holes lying horizontal *as printed* and > 10 mm →
+  `teardrop_hole`. Bridges ≤ 15 mm. Prefer zero supports.
+- Bed edges: 0.4 mm chamfer, never a fillet.
+- Layers are weak in Z: hooks/brackets/clips need a `print_orientation` with the load along the layers; auto ignores strength.
+- Below M8 no printed threads: `insert_hole` or nut trap.
+- Free-standing: tip angle ≥ 12° incl. loads; widen the reported weak side.
 
 ## cadlib (`from cadlib import *`)
 
-Cutters point down (-Z) from z=0: place on the surface, then subtract. **Only right for a horizontal top face.** Any other
-face needs a rotation, or the hole runs inside the plate or misses it.
-With `c = bolt_hole(...)`, entering from:
-top `Pos(x,y,z_top)*c`; bottom `Pos(x,y,z_bot)*Rot(180,0,0)*c`; +Y face `Pos(x,y_max,z)*Rot(-90,0,0)*c`;
--Y face `Pos(x,y_min,z)*Rot(90,0,0)*c`; +X face `Pos(x_max,y,z)*Rot(0,90,0)*c`; -X face `Pos(x_min,y,z)*Rot(0,-90,0)*c`.
-- `rounded_box(l, w, h, radius=2, top_radius=0, bottom_chamfer=0.4)` → on bed, centered XY
-- `teardrop_hole(d, length, along="Y"|"X")` → centered horizontal support-free hole
-- `rib(length, height, thickness)` → triangular gusset, corner at origin, +X/+Z legs, centered on Y
-- `label(text, size=6, depth=0.6)` → text solid z 0..depth
-- `slot(length, width, depth)` → stadium slot cutter, long axis X
-- `bolt_hole(size, depth, head="socket"|"csk"|None)`, `nut_trap(size, depth=None, rotation=0)`,
-  `insert_hole(size, depth=None)` (short inserts; standard ones: depth = length + 1), `pin_hole(d, depth)`; sizes "M2".."M8";
-  wood/wall screws `bolt_hole("W3.5"|"W4"|"W4.5"|"W5", depth, head="csk")`; `METRIC[size]` dims
-- `clearance(size, fit="slide")`, `hole_d(nominal)`, `FIT` = press .10 (light push, not a real press) / snug .15 / slide .25 / loose .40
-- `at(x, y, z, rx, ry, rz) * shape`, `ON_BED` align tuple
-- `obj("aa-battery")["d"]` / `./cad objects [query]` = real-world mating dimensions (batteries, coins, bearings, phone, fasteners...).
-  Check it BEFORE guessing a dimension; add new verified objects to `cadlib/objects.py`.
+**Screws** (sizes "W3.5" "W4" "W4.5" "W5" wood/wall, "M2".."M8"): always this pair, already turned the right way.
+```python
+S = ("W4", (0, PLATE_T, 40), "-Y", PLATE_T)   # size, `at`, `into`, thickness; define it above META
+part -= wall_screw(*S)                        # head="csk"
+probes=[*screw_probes(*S, what="top screw")]  # in META: hole + driver access
+```
+`at` = where the head sits, on the surface facing the person with the screwdriver (room side). `into` = the way the screw is
+driven, "+X".."-Z": towards the wall. Both use the same `S`, so a wrong `into` passes the probes: check it against the use.
+Other cutters point down (-Z) from z=0: place on a top face, subtract. Side or bottom face: `Rot` first, then prove it with a probe.
+- `insert_hole(size, depth=None)` (short inserts; standard ones: depth = length + 1), `nut_trap(size, depth=None, rotation=0)`,
+  `pin_hole(d, depth)`, `slot(length, width, depth)` long axis X; `METRIC[size]` dims
+- `rounded_box(l, w, h, radius=2, top_radius=0, bottom_chamfer=0.4)` on bed, centred XY
+- `teardrop_hole(d, length, along="Y"|"X", tip="+Z")` centred; tip = up as printed
+- `rib(length, height, thickness)` gusset: corner at origin, legs +X/+Z, centred on Y; `label(text, size=6, depth=0.6)` z 0..depth
+- `clearance(size, fit="slide")` = size + play; per side: press .10 (light push) snug .15 slide .25 loose .40. `hole_d(nominal)`
+  for vertical holes
+- `at(x, y, z, rx, ry, rz) * shape`; `ON_BED` align tuple
+- `obj("aa-battery")["d"]` / `./cad objects [query]`: real mating sizes (batteries, bearings, phones...). Look BEFORE guessing;
+  add new verified ones to `cadlib/objects.py`.
 
 ## build123d cheat sheet (algebra mode)
 

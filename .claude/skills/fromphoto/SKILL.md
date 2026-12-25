@@ -14,9 +14,9 @@ Design from image: $ARGUMENTS
    - each dimension as `value ±error`. `MEASURED` only if the number is written in the image, `STANDARD` if it is a
      named standard part (M4, 608, `./cad objects`), otherwise `UNVERIFIED`;
    - what the photo cannot show (back face, depth, wall thickness) as an explicit assumption. Never invent it silently.
-3. Several unknowns → ask for the ONE or TWO that everything else follows from (usually the mating bore/width and the depth).
-4. Any UNVERIFIED mating dimension → fit gauge/coupon FIRST, its range covering the whole ±error
-   (`/design` stage 2; error above ±0.5 mm → ask for a caliper reading first, a gauge that wide is useless), then stop and ask the user to measure/test. Never design the final part from photo sizes alone.
-   Once the sizes are confirmed, continue with `/design` from stage 3.
-5. No scale reference → do not guess sizes: reply with the list of dimensions to measure (calipers) and a
-   one-line photo tip. At most 6 lines.
+3. No scale reference, or a mating size with an error above ±0.5 mm (a gauge that wide is useless) → stop: reply in ≤ 6 lines
+   with the ONE or TWO sizes everything follows from (usually the mating bore/width and the depth), where to put the
+   calipers, and a one-line photo tip. Do not guess.
+4. Any other UNVERIFIED mating size → fit gauge, its range covering the whole ±error (`/design` stage 2). It is delivered
+   without waiting for an answer; ask for the result and the missing sizes in that same reply.
+5. Nothing UNVERIFIED that mates, or the sizes are confirmed → `/design` from stage 1, with the notes from step 2 as the brief.

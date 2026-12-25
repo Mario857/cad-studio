@@ -1,8 +1,8 @@
 # Mechanism rules of thumb (FDM, 0.4 mm nozzle). Not yet confirmed by prints: update after real results.
 
 - **Press/slip fit**: use `clearance()` / `hole_d()`; `"press"` is only a light push (it is still clearance), so secure or glue it; calibrate once with `./cad calibrate`. Print a gauge when mate is UNVERIFIED.
-- **Which cutter**: machine screw + nut/insert → `bolt_hole("M4", ...)`. Wall, wood, anchor → wood screw `bolt_hole("W4", t, head="csk")`,
-  sizes W3.5 W4 W4.5 W5; a 4.5 mm wood screw does not fit the M4 cutter.
+- **Which screw size**: machine screw + nut/insert → "M4". Wall, wood, anchor → wood screw "W4"; a 4.5 mm wood screw does not
+  fit the M4 cutter.
 - **Screw into plastic**: heat-set insert (`insert_hole`) for reuse; boss wall ≥ 2 mm around hole; never < 1.2 mm.
 - **Cantilever snap-fit**: strain ≈ 1.5·t·δ / L² (t arm thickness, δ deflection, L length). Keep ≤ ~1% for PLA-TOUGH/PETG/ABS,
   avoid PLA. Arm length ≥ 8·t; root fillet ≥ 0.5·t; arm runs ALONG layers (print the arm lying down). Add a 1-2 mm lead-in ramp.

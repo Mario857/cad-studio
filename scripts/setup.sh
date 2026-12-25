@@ -16,4 +16,14 @@ if [[ "$(uname -s)" == "Linux" && ! -x "${CAD_CACHE_DIR:-$HOME/.cache/cad-studio
   nohup bash scripts/install-slicer.sh >/tmp/cad-install-slicer.log 2>&1 &
   slicer="installing in background"
 fi
-echo "cad-studio ready: use ./cad (slicer $slicer). Follow CLAUDE.md."
+
+# A stale branch redesigns parts that already exist. At most 3 s for a quiet fetch; offline, the last fetch counts.
+behind=""
+if upstream="$(git rev-parse --abbrev-ref '@{upstream}' 2>/dev/null)"; then
+  if command -v timeout >/dev/null; then
+    GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND="ssh -oBatchMode=yes" timeout -k 1 3 git fetch -q </dev/null >/dev/null 2>&1 || true
+  fi
+  count="$(git rev-list --count 'HEAD..@{upstream}' 2>/dev/null || echo 0)"
+  if [[ "$count" -gt 0 ]]; then behind=" WARNING: $count commit(s) behind $upstream, run git pull --ff-only first."; fi
+fi
+echo "cad-studio ready: use ./cad (slicer $slicer). Follow CLAUDE.md.$behind"

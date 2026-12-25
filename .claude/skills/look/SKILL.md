@@ -6,7 +6,7 @@ argument-hint: <model-name> [what to look for]
 Review this model visually: $ARGUMENTS
 
 1. If the question is really yes/no geometry (does the hole go through, does it clear), answer it with
-   `./cad probe <name> "hole|free|solid:x,y,z>x,y,z:d"` first: exact, and no image tokens.
+   `./cad probe <name> "hole|blind|free|solid:x,y,z>x,y,z:d"` first: exact, and no image tokens.
 2. Read the docstring and note what must be visible: each mating feature, the load path, what faces the user.
 3. Run `./cad render <name>`; add `--cut x|y|z[=mm]` through the feature in question when it is about the inside
    (default cut: middle of the biggest body). Open `models/<category>/<name>/out/render.png` ONCE.

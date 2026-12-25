@@ -8,8 +8,8 @@ Rows (each feature numbered 1..n with a raised label below it, bottom to top as 
   Row 4 bridge ladder (1.2 mm deck), free span:    1=5  2=10  3=15 mm (no supports)
 
 How to use (once per material):
-  1. ./cad calibrate                      (creates this model; edit META material= to the filament you load)
-  2. ./cad check calibration-coupon       and print the .3mf with that filament.
+  1. ./cad calibrate                      (creates this model; set META material= to the family you load)
+  2. ./cad check calibration-coupon       and print the .3mf with that filament, on the printer you use.
   3. Measure with calipers: hole diameters, peg diameters, which walls printed solid, the steepest
      overhang / longest bridge without sag.
   4. Record the average error (nominal - measured; positive = hole too small / peg or wall too thin):
@@ -17,7 +17,12 @@ How to use (once per material):
      This writes config/calibration.toml; cadlib.hole_d()/clearance()/wall_t() then compensate for that
      material in every model. Values are residuals on top of the current calibration, so they accumulate;
      re-print the coupon after recording to confirm both offsets are near 0 (use --set to overwrite).
+Dimensions: every size here is DESIGN; the print is compared with it.
 Assumptions: 0.4 mm nozzle, draft (0.24 mm) quality, PLA unless META says otherwise.
+Loads: none, it is only measured.
+Risks: the 0.4 mm wall and the 60 deg overhang may print badly, which is a result and not a fault. Measuring the first
+  layer reads too tight (elephant foot): measure holes from the top face.
+Accept: every number is readable; after recording the offsets a second print measures within 0.1 mm of nominal.
 Intended WARNs: "needs support but supports=off" (overhangs and bridges are what is tested) and thin walls
 (the 1.2 mm plate and the 0.4-1.0 mm test walls).
 """
@@ -109,3 +114,10 @@ def build() -> Part:
     for cut in cuts:
         part -= cut
     return part
+
+
+# The holes are the reference, so prove that each one is open.
+META["probes"] = [
+    dict(kind="hole", a=(x, ROWS_Y[0], -1), b=(x, ROWS_Y[0], PLATE_T + 1), d=d, what=f"{d:g} mm hole")
+    for d, x in zip(DIAMETERS, centres(DIAMETERS, LEFT))
+]
