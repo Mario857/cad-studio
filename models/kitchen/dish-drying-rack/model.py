@@ -1,140 +1,129 @@
-"""dish-drying-rack: compact countertop rack for drying plates and cups with drainage.
+"""dish-drying-rack: compact countertop rack for 3 plates and 2 cups in a closed drip tray.
 
-Spec: Holds 3-4 plates vertically in angled slots and 2 cups on pegs; water drains to sides.
-      Base 220×180 mm, plate ribs 3mm thick spaced every 40mm, cup pegs 18mm tall.
-Dimensions: All self-contained, no mating parts. Standard dinner plates ~250-270 mm diameter rest on ribs.
-  Plate rib thickness 3.5  MEASURED (design parameter, structural ribs)
-  Rib spacing 40.0  MEASURED (design parameter, standard plate spacing)
-  Cup peg height 18.0  MEASURED (design parameter, adequate for mug handles)
-Assumptions: Printed in PLA for indoor kitchen use (not near dishwasher heat). Plates lean against
-  ribs at slight angle for drainage; user empties water from base periodically. No load-bearing requirement
-  beyond typical dish weight (plates ~300g each, mugs ~250g).
-Risks: May wobble if wall thickness drops below 1.2 mm (audit catches this); water pools in base
-  if not emptied; part may slide on wet counter (add rubber feet if needed).
+Spec: Plates stand on edge in the notches of a middle rail and lean back 10 deg against two rows of tapered fins. In front,
+two cups hang upside down over pegs and stand on raised crosses, clear of the water. Tray 220 x 216 x 15 mm without
+holes: tip it out over the sink.
+Dimensions (nothing has to fit exactly):
+  Fin pitch 32 mm, 60 mm high, 10 deg lean  DESIGN
+  Rail notch 12 mm wide, 5 mm above the floor  DESIGN
+  Cup pegs 12 mm, 35 mm high, room for cups up to 84 mm across  DESIGN
+  Tray depth 216 mm  DESIGN (was 180 mm: plates and cups needed the same space)
+Assumptions: Plates 200 to 270 mm across, up to 500 g, cups up to 84 mm across without handle; handles point outwards.
+Loads: 3 plates of 500 g on the rail, leaning on the fins, for hours; 2 cups of 350 g on the tray floor.
+Risks: A fin snaps off at the foot when a pan is pushed against it (crack along a layer); water left standing goes smelly.
+  PETG softens near 70-75 degC: fine for hand-washed dishes, not for pots off the stove.
+Accept: three dinner plates stand without touching the cups, one plate alone in the last slot does not tip the rack.
+Print: flat as it stands, no supports, 63 mm high (it was sliced on edge, 220 mm tall).
 """
+
+from math import radians, tan
 
 from build123d import *
 
 from cadlib import *
 
-# Coordinates = in-use orientation, Z up, mm. The audit picks the print orientation.
+# Tray
+TRAY_X = 220.0
+TRAY_Y = 216.0
+TRAY_H = 15.0
+TRAY_WALL = 2.4
+FLOOR_T = 2.4
+TRAY_R = 8.0
+
+# Plates
+SLOTS = 3
+PITCH = 32.0
+LEAN = 10.0
+FIN_Y0 = -84.0  # back of the first fin at the floor
+FIN_X = 55.0
+FIN_W = 18.0
+FIN_H = 62.4
+FIN_FOOT = 8.0
+FIN_TIP = 5.0
+RAIL_W = 8.0
+RAIL_H = 18.0
+NOTCH_W = 12.0
+NOTCH_Z = FLOOR_T + 5.0
+NOTCH_OFFSET = 14.0  # notch centre in front of the fin's back
+DRAIN_W = 10.0
+DRAIN_H = 5.0  # pointed roof, prints without support
+
+# Cups
+CUP_X = 54.0
+CUP_Y = 63.0
+CUP_ROOM = 84.0
+PEG_D = 12.0
+PEG_H = 35.0
+CROSS_L = 84.0
+CROSS_W = 3.0
+CROSS_H = 5.0
+
+SLOPE = tan(radians(LEAN))
+FIN_Y = [FIN_Y0 + i * PITCH for i in range(SLOTS + 1)]
+NOTCH_Y = [y + NOTCH_OFFSET for y in FIN_Y[:SLOTS]]
+REAL_LEAN = tan(radians(20))  # plates are not flat: allow twice the fin angle for tipping and fin load
+FIN_PUSH = 500 * 9.81 / 1000 * 125 * REAL_LEAN / 60 / 2  # N on one fin tip
+
+
+def fin_mid(y: float, z: float) -> float:
+    return y + FIN_FOOT / 2 - (z - FLOOR_T) * SLOPE
+
+
 META = dict(
-    material="PLA",
+    material="PETG",
     quality="standard",
     standing=True,
-    loads=[
-        dict(at=(0, 0, 25), grams=300),
-        dict(at=(0, 40, 25), grams=300),
-        dict(at=(0, -40, 25), grams=300),
-        dict(at=(80, 50, 30), grams=250),
-        dict(at=(80, -50, 30), grams=250),
-    ],
-    print_orientation="auto",
-    supports="auto",
+    loads=[dict(at=(0, y - 125 * REAL_LEAN, 135), grams=500, root=((0, 0, FLOOR_T / 2), (0, 0, 1))) for y in NOTCH_Y],
+    force=[dict(at=(FIN_X, fin_mid(FIN_Y[0], FIN_H - 2), FIN_H - 2), newtons=FIN_PUSH, dir=(0, -1, 0),
+                root=((FIN_X, fin_mid(FIN_Y[0], FLOOR_T + 1), FLOOR_T + 1), (0, 0, 1)))],
+    print_orientation=(0, 0, 0),
+    supports="off",
     brim="auto",
-    # NOTE: 3-body warning: cup pegs are separate from main body but print together as one part
+    probes=[
+        *[dict(kind="solid", a=(s * CUP_X, CUP_Y, 0.5), b=(s * CUP_X, CUP_Y, FLOOR_T + PEG_H - 2), d=PEG_D - 3, what=f"peg {n} on the floor")
+          for s, n in ((-1, "left"), (1, "right"))],
+        *[dict(kind="solid", a=(s * FIN_X, fin_mid(y, 1), 1), b=(s * FIN_X, fin_mid(y, FIN_H - 2) , FIN_H - 2), d=2.5, what=f"fin {i + 1} {n}")
+          for i, y in enumerate(FIN_Y) for s, n in ((-1, "left"), (1, "right"))],
+        *[dict(kind="free", a=(0, y, NOTCH_Z + NOTCH_W / 2), b=(0, y - 200 * SLOPE, NOTCH_Z + 200), d=NOTCH_W - 1, what=f"plate slot {i + 1}")
+          for i, y in enumerate(NOTCH_Y)],
+        *[dict(kind="free", a=(s * FIN_X, y, 16), b=(s * FIN_X, y - 180 * SLOPE, 196), d=NOTCH_W - 1, what=f"plate edge {i + 1} {n}")
+          for i, y in enumerate(NOTCH_Y) for s, n in ((-1, "left"), (1, "right"))],
+        *[dict(kind="free", a=(s * CUP_X, CUP_Y, FLOOR_T + PEG_H + 0.2), b=(s * CUP_X, CUP_Y, 140), d=CUP_ROOM, what=f"cup {n}")
+          for s, n in ((-1, "left"), (1, "right"))],
+        dict(kind="solid", a=(-100, 0, FLOOR_T / 2), b=(100, 0, FLOOR_T / 2), d=1.4, what="floor closed"),
+    ],
 )
-
-# Base dimensions
-BASE_LENGTH = 220.0
-BASE_WIDTH = 180.0
-BASE_THICKNESS = 4.0
-
-# Walls
-WALL_HEIGHT = 12.0
-WALL_THICKNESS = 3.0
-
-# Plate support ribs
-RIB_COUNT = 5
-RIB_THICKNESS = 3.5
-RIB_HEIGHT = 25.0
-RIB_SPACING = 40.0
-
-# Cup pegs
-CUP_PEG_DIAMETER = 12.0
-CUP_PEG_HEIGHT = 18.0
-CUP_PEG_X_OFFSET = 80.0
-CUP_PEG_Y_SPACING = 100.0
-
-# Drainage channels (around perimeter)
-DRAIN_CHANNEL_WIDTH = 3.0
-DRAIN_CHANNEL_DEPTH = 1.0
 
 
 def build() -> Part:
-    base = rounded_box(
-        BASE_LENGTH,
-        BASE_WIDTH,
-        BASE_THICKNESS,
-        radius=4,
-        bottom_chamfer=0.4,
-    )
-    
-    front_wall = Pos(-BASE_LENGTH / 2 + WALL_THICKNESS / 2, 0, BASE_THICKNESS + WALL_HEIGHT / 2) * Box(
-        WALL_THICKNESS,
-        BASE_WIDTH,
-        WALL_HEIGHT
-    )
-    
-    back_wall = Pos(BASE_LENGTH / 2 - WALL_THICKNESS / 2, 0, BASE_THICKNESS + WALL_HEIGHT / 2) * Box(
-        WALL_THICKNESS,
-        BASE_WIDTH,
-        WALL_HEIGHT
-    )
-    
-    left_wall = Pos(0, -BASE_WIDTH / 2 + WALL_THICKNESS / 2, BASE_THICKNESS + WALL_HEIGHT / 2) * Box(
-        BASE_LENGTH - 2 * WALL_THICKNESS,
-        WALL_THICKNESS,
-        WALL_HEIGHT
-    )
-    
-    right_wall = Pos(0, BASE_WIDTH / 2 - WALL_THICKNESS / 2, BASE_THICKNESS + WALL_HEIGHT / 2) * Box(
-        BASE_LENGTH - 2 * WALL_THICKNESS,
-        WALL_THICKNESS,
-        WALL_HEIGHT
-    )
-    
-    part = base + front_wall + back_wall + left_wall + right_wall
-    
-    start_y = -(RIB_COUNT - 1) * RIB_SPACING / 2
-    for i in range(RIB_COUNT):
-        y_pos = start_y + i * RIB_SPACING
-        rib_part = rib(
-            BASE_LENGTH - 2 * WALL_THICKNESS,
-            RIB_HEIGHT,
-            RIB_THICKNESS
-        )
-        rib_positioned = Pos(-(BASE_LENGTH - 2 * WALL_THICKNESS) / 2, y_pos, BASE_THICKNESS) * rib_part
-        part = part + rib_positioned
-    
-    peg_left = Pos(
-        CUP_PEG_X_OFFSET,
-        -CUP_PEG_Y_SPACING / 2,
-        BASE_THICKNESS
-    ) * Cylinder(
-        CUP_PEG_DIAMETER / 2,
-        WALL_HEIGHT + CUP_PEG_HEIGHT,
-        align=ON_BED
-    )
-    
-    peg_right = Pos(
-        CUP_PEG_X_OFFSET,
-        CUP_PEG_Y_SPACING / 2,
-        BASE_THICKNESS
-    ) * Cylinder(
-        CUP_PEG_DIAMETER / 2,
-        WALL_HEIGHT + CUP_PEG_HEIGHT,
-        align=ON_BED
-    )
-    
-    part = part + peg_left + peg_right
-    
-    perimeter_channel = Pos(0, 0, BASE_THICKNESS - DRAIN_CHANNEL_DEPTH / 2) * Box(
-        BASE_LENGTH - 2 * WALL_THICKNESS - 2 * DRAIN_CHANNEL_WIDTH,
-        BASE_WIDTH - 2 * WALL_THICKNESS - 2 * DRAIN_CHANNEL_WIDTH,
-        DRAIN_CHANNEL_DEPTH + 0.5
-    )
-    
-    part = part - perimeter_channel
-    
+    part = rounded_box(TRAY_X, TRAY_Y, TRAY_H, radius=TRAY_R) - Pos(0, 0, FLOOR_T) * rounded_box(
+        TRAY_X - 2 * TRAY_WALL, TRAY_Y - 2 * TRAY_WALL, TRAY_H, radius=TRAY_R - TRAY_WALL, bottom_chamfer=0)
+
+    # Fins: tapered, leaning back
+    base, rise = FLOOR_T - 0.5, FIN_H - FLOOR_T
+    shift = -rise * SLOPE + (FIN_FOOT - FIN_TIP) / 2
+    for y in FIN_Y:
+        fin = Polygon((y, base), (y + FIN_FOOT, base), (y + FIN_FOOT, FLOOR_T), (y + shift + FIN_TIP, FIN_H), (y + shift, FIN_H), (y, FLOOR_T),
+                      align=None)
+        fin = extrude(Plane.YZ * fin, FIN_W / 2, both=True)
+        part += Pos(-FIN_X, 0, 0) * fin + Pos(FIN_X, 0, 0) * fin
+
+    # Middle rail with a notch per plate and gaps for the water
+    rail_from, rail_to = NOTCH_Y[0] - 16, NOTCH_Y[-1] + 16
+    rail = Pos(0, (rail_from + rail_to) / 2, base) * Box(RAIL_W, rail_to - rail_from, RAIL_H + 0.5, align=ON_BED)
+    for y in NOTCH_Y:
+        notch = Polygon((y - NOTCH_W / 2, NOTCH_Z), (y + NOTCH_W / 2, NOTCH_Z), (y + NOTCH_W / 2 + 4, 40), (y - NOTCH_W / 2 - 4, 40), align=None)
+        rail -= extrude(Plane.YZ * notch, RAIL_W, both=True)
+    for y in NOTCH_Y[:-1]:
+        mid = y + PITCH / 2
+        gap = Polygon((mid - DRAIN_W / 2, FLOOR_T), (mid + DRAIN_W / 2, FLOOR_T), (mid, FLOOR_T + DRAIN_H), align=None)
+        rail -= extrude(Plane.YZ * gap, RAIL_W, both=True)
+    part += rail
+
+    # Cups: peg on a raised cross that keeps the rim out of the water
+    cross = Box(CROSS_L, CROSS_W, CROSS_H + 0.5, align=ON_BED)
+    peg = chamfer(Cylinder(PEG_D / 2, PEG_H + 0.5, align=ON_BED).edges().group_by(Axis.Z)[-1], 1.5)
+    stand = Rot(0, 0, 45) * cross + Rot(0, 0, -45) * cross + peg
+    for side in (-1, 1):
+        part += Pos(side * CUP_X, CUP_Y, base) * stand
     return part
