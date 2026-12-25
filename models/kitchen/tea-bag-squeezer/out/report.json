@@ -1,6 +1,10 @@
 {
  "model": "tea-bag-squeezer",
  "verdict": "PASS",
+ "ready": true,
+ "open": [],
+ "audit_version": 2,
+ "source": "40e282dbb56b0196",
  "checks": [
   {
    "name": "build",
@@ -11,15 +15,15 @@
   {
    "name": "mesh",
    "status": "OK",
-   "summary": "21.28 cm3, bbox 50x140x8 mm, 1 body, 6656 tris",
+   "summary": "22.54 cm3, bbox 50x140x8 mm, 1 body, 8068 tris",
    "facts": {
     "watertight": true,
     "winding_ok": true,
     "bodies": 1,
     "declared": 1,
     "cavities": 0,
-    "volume_cm3": 21.28,
-    "triangles": 6656,
+    "volume_cm3": 22.54,
+    "triangles": 8068,
     "bbox_mm": [
      50.0,
      140.0,
@@ -38,10 +42,10 @@
   {
    "name": "walls",
    "status": "OK",
-   "summary": "thinnest ~3.00 mm (p2), median 3.0 mm",
+   "summary": "thinnest ~3.00 mm (p2), median 3.82 mm",
    "facts": {
     "p2_mm": 3.0,
-    "median_mm": 3.0,
+    "median_mm": 3.82,
     "area_pct_below_fail": 0.0,
     "area_pct_below_warn": 0.0
    }
@@ -49,9 +53,19 @@
   {
    "name": "spec",
    "status": "OK",
-   "summary": "all dims MEASURED, assumptions+risks stated",
+   "summary": "no UNVERIFIED dims, assumptions+risks stated",
    "facts": {
-    "unverified": 0
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "probe",
+   "status": "OK",
+   "summary": "7 passed: drain hole -12/12, drain hole 12/12, drain hole -12/-12, drain hole 12/-12, handle joined to paddle, gusset left, ...",
+   "facts": {
+    "probes": 7,
+    "failed": 0
    }
   },
   {
@@ -63,10 +77,10 @@
   {
    "name": "orient",
    "status": "OK",
-   "summary": "as modeled: support 0.0 cm2, overhang 0.3 cm2, contact 37.8 cm2, h 8 mm [next: +Y down 28.9; -Y down 29.8]",
+   "summary": "fixed rot (0, 0, 0): support 0.0 cm2, overhang 0.2 cm2, contact 39.2 cm2, h 8 mm",
    "facts": {
-    "chosen": "as modeled",
-    "score": -7.29
+    "chosen": "fixed rot (0, 0, 0)",
+    "score": 0.0
    }
   },
   {
@@ -80,29 +94,39 @@
   },
   {
    "name": "strength",
-   "status": "SKIP",
-   "summary": "no META force/loads declared",
-   "facts": {}
+   "status": "OK",
+   "summary": "~3.8 MPa peak vs 45 MPa XY (along layers), safety factor ~11.8 near [0.0, -8.2, 1.5] [beam at declared root, solid section]",
+   "facts": {
+    "stress_mpa": 3.83,
+    "allowed_mpa": 45.0,
+    "safety_factor": 11.76,
+    "at_xyz": [
+     0.0,
+     -8.2,
+     1.5
+    ]
+   }
   },
   {
    "name": "slice",
    "status": "OK",
-   "summary": "23m, 13.1 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
+   "summary": "31m, 20.6 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
    "facts": {
-    "seconds": 1369,
-    "grams": 13.1,
+    "seconds": 1851,
+    "grams": 20.6,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C",
+    "printer": "h2c"
    }
   },
   {
    "name": "cost",
    "status": "OK",
-   "summary": "cost: ~13 g, 23 min, ~EUR 0.29; first print risk: MEDIUM",
+   "summary": "cost: ~21 g, 31 min, ~EUR 0.45; first print risk: MEDIUM",
    "facts": {
-    "grams": 13.1,
-    "minutes": 23,
-    "price": 0.29,
+    "grams": 20.6,
+    "minutes": 31,
+    "price": 0.45,
     "risk": "MEDIUM"
    }
   }
