@@ -15,7 +15,7 @@ from build123d import *
 from cadlib import *
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="strong",
     standing=False,
     loads=[dict(at=(0, 70, -84), grams=1000)],

@@ -44,7 +44,7 @@ def _world(y, z):
 
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="strong",
     standing=True,
     loads=[dict(at=(0, *_world(DEV_L / 2 - LEDGE_D, DEV_T / 2)), grams=400)],

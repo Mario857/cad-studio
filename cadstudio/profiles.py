@@ -3,17 +3,21 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from functools import cache
 from pathlib import Path
 
-from .config import REPO, settings, slicer_install
+from .config import AUTO, REPO, printer_cfg, printer_id, printers, settings, slicer_install
 
 USER_PROFILES = REPO / "profiles"
 BAMBU_USER_DIR = Path.home() / "Library/Application Support/BambuStudio/user"
 KINDS = ("filament", "process")
 NIL = "nil"
 DEFAULT_DENSITY = 1.25
+VENDORS = ("Bambu", "Generic")  # system presets to pick from, best first
+# What a process preset of another printer still says about the part; its speeds belong to that printer.
+CARRIED = ("wall_loops", "sparse_infill_density", "sparse_infill_pattern", "top_shell_layers", "bottom_shell_layers")
 
 
 class PresetError(Exception):
@@ -75,15 +79,79 @@ def known(kind: str, name: str) -> bool:
     return preset_path(kind, name, system) is not None or system is None
 
 
+def product_of(preset: str) -> str:
+    """Product line without vendor and printer: "Bambu PETG HF @BBL X1C" -> "PETG HF"."""
+    product = preset.split(" @")[0]
+    for vendor in VENDORS:
+        product = product.removeprefix(f"{vendor} ")
+    return product
+
+
+def fits_printer(kind: str, name: str) -> bool:
+    """False only when the preset is known to be for other printers; what cannot be read is reported by the slicer."""
+    try:
+        return compatible(flatten(kind, name), printer_cfg()["machine"])
+    except PresetError:
+        return True
+
+
+@cache
+def system_filament(products: tuple[str, ...], machine: str, system: Path) -> str | None:
+    """Bambu's preset of the first product line that lists `machine`, else the generic one. Read from
+    `compatible_printers`, because printers share presets (a P1S uses X1C ones) and names do not follow a rule."""
+    paths = sorted((system / "filament").glob("*.json"))
+    for vendor in VENDORS:
+        for product in products:
+            for path in paths:
+                if path.stem.split(" @")[0] != f"{vendor} {product}":
+                    continue
+                preset = flatten("filament", path.stem, system)
+                if preset["instantiation"] == "true" and machine in (preset.get("compatible_printers") or []):
+                    return path.stem
+    return None
+
+
+def family_of(material: str) -> str | None:
+    """Material family (key of [materials]) of a family name or a filament preset name."""
+    table = settings()["materials"]
+    if material.upper() in table:
+        return material.upper()
+    product = product_of(material)
+    named = next((key for key, entry in table.items() if product in entry["products"]), None)
+    if named:
+        return named
+    try:
+        kind = flatten("filament", material).get("filament_type", [""])[0].upper()
+        return next((key for key in (kind, kind.split("-")[0]) if key in table), None)
+    except PresetError:
+        words = set(re.split(r"[^A-Z0-9]+", material.upper()))
+        return next((key for key in sorted(table, key=len, reverse=True) if set(key.split("-")) <= words), None)
+
+
+def family_filament(family: str) -> str:
+    """filaments.toml, else the printer's default (settings() merged both), else a compatible system preset."""
+    entry, system = settings()["materials"][family], system_dir()
+    if entry["filament"] != AUTO or system is None:
+        return entry["filament"]
+    found = system_filament(tuple(entry["products"]), printer_cfg()["machine"], system)
+    if found is None:
+        raise PresetError(f"Bambu Studio has no {family} preset for {printer_cfg()['machine']}: choose another material or "
+                          f"printer, or name a preset in config/filaments.toml [{printer_id()}]")
+    return found
+
+
 def resolve_material(material: str) -> tuple[str, str]:
-    """META material → (alias key or preset name, filament preset name)."""
-    aliases = settings()["materials"]
-    if material.upper() in aliases:
-        key = material.upper()
-        return key, aliases[key]["filament"]
-    if known("filament", material):
+    """META material → (family or preset name, filament preset name for the selected printer)."""
+    if material.upper() in settings()["materials"]:
+        return material.upper(), family_filament(material.upper())
+    if not known("filament", material):
+        raise PresetError(f"unknown material {material!r}; run ./cad materials")
+    if fits_printer("filament", material):
         return material, material
-    raise PresetError(f"unknown material {material!r}; run ./cad materials")
+    family = family_of(material)
+    if family is None:
+        raise PresetError(f"filament preset {material!r} is not for {printer_id()} and its material has no family to fall back to")
+    return material, family_filament(family)
 
 
 def resolve_quality(quality: str) -> tuple[str, str, dict]:
@@ -91,9 +159,23 @@ def resolve_quality(quality: str) -> tuple[str, str, dict]:
     qualities = settings()["qualities"]
     if quality in qualities:
         return quality, qualities[quality], settings().get("quality_overrides", {}).get(quality, {})
-    if known("process", quality):
+    if not known("process", quality):
+        raise PresetError(f"unknown quality {quality!r}; run ./cad materials")
+    if fits_printer("process", quality):
         return quality, quality, {}
-    raise PresetError(f"unknown quality {quality!r}; run ./cad materials")
+    preset = flatten("process", quality)
+    return quality, qualities["standard"], {key: preset[key] for key in CARRIED if key in preset}
+
+
+def replaced_presets(meta: dict) -> list[str]:
+    """One note per preset named in META that was swapped because it belongs to another printer."""
+    notes = []
+    material, quality = meta["material"], meta["quality"]
+    if material not in settings()["materials"] and resolve_material(material)[1] != material:
+        notes.append(f"{material!r} is not for {printer_id()}: {family_of(material)} used")
+    if quality not in settings()["qualities"] and resolve_quality(quality)[1] != quality:
+        notes.append(f"{quality!r} is not for {printer_id()}: standard used with its walls and infill")
+    return notes
 
 
 def density(material: str) -> float:
@@ -112,12 +194,17 @@ def compatible(preset: dict, machine: str) -> bool:
     return not printers or machine in printers
 
 
+def printer_models() -> tuple[str, ...]:
+    """Machine names of all configured printers without the nozzle: "Bambu Lab H2C "."""
+    return tuple(re.sub(r"[\d.]+ nozzle$", "", settings(p)["printer"]["machine"]) for p in printers())
+
+
 def sync_from_bambu() -> tuple[list[str], list[str]]:
-    """Copy H2C-compatible user presets from the local Bambu Studio install into profiles/."""
+    """Copy user presets for the configured printers from the local Bambu Studio install into profiles/."""
     system = system_dir()
     if system is None or not BAMBU_USER_DIR.exists():
         raise PresetError("needs Bambu Studio on this machine (macOS user presets folder)")
-    imported, skipped = [], []
+    imported, skipped, models = [], [], printer_models()
     for kind in KINDS:
         target = USER_PROFILES / kind
         if target.exists():
@@ -130,10 +217,10 @@ def sync_from_bambu() -> tuple[list[str], list[str]]:
         user_index.cache_clear()
         for name, path in list(user_index(kind).items()):
             try:
-                printers = flatten(kind, name, system).get("compatible_printers") or []
+                fits = flatten(kind, name, system).get("compatible_printers") or []
             except PresetError:
-                printers = []
-            if not any("H2C" in printer for printer in printers):
+                fits = []
+            if not any(printer.startswith(models) for printer in fits):
                 path.unlink()
                 skipped.append(f"{kind}: {name}")
             else:

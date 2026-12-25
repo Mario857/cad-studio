@@ -62,7 +62,7 @@ from build123d import *
 from cadlib import *
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="fine",               # windway + labium need 0.12 mm layers
     standing=False,
     loads=[],

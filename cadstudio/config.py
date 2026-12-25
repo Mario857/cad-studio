@@ -10,16 +10,74 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 MODELS_DIR = Path(os.environ.get("CAD_MODELS_DIR") or REPO / "models")
 CONFIG_FILE = REPO / "config" / "printer.toml"
+PRINTERS_DIR = REPO / "config" / "printers"
+FILAMENTS_FILE = REPO / "config" / "filaments.toml"
+AUTO = "auto"  # materials[F]["filament"] when nothing is configured: profiles.py looks for a compatible system preset
 CACHE_DIR = Path(os.environ.get("CAD_CACHE_DIR", Path.home() / ".cache" / "cad-studio"))
 
 MAC_APP = Path("/Applications/BambuStudio.app")
 LINUX_SLICER_DIR = CACHE_DIR / "bambu-studio"
 
 
-@cache
-def settings() -> dict:
-    with CONFIG_FILE.open("rb") as handle:
+_selected: str | None = None  # set by use_printer()
+
+
+def _toml(path: Path) -> dict:
+    with path.open("rb") as handle:
         return tomllib.load(handle)
+
+
+def printers() -> list[str]:
+    return sorted(path.stem for path in PRINTERS_DIR.glob("*.toml"))
+
+
+def _known_printer(name: str) -> str:
+    # SystemExit: a typo in --printer or CAD_PRINTER ends the command with one line instead of a traceback.
+    if name not in printers():
+        raise SystemExit(f"unknown printer {name!r}; known: {', '.join(printers())}")
+    return name
+
+
+@cache
+def default_printer() -> str:
+    return _toml(CONFIG_FILE)["default"]
+
+
+def printer_id() -> str:
+    return _selected or _known_printer(os.environ.get("CAD_PRINTER") or default_printer())
+
+
+def use_printer(name: str | None) -> None:
+    """Select the printer for this process (None = CAD_PRINTER, else the default)."""
+    global _selected
+    _selected = _known_printer(name) if name else None
+
+
+def settings(printer: str | None = None) -> dict:
+    """Shared config merged with the selected printer's; cached per printer, so use_printer() works at any time."""
+    return _load(printer or printer_id())
+
+
+def _own_filaments(families: set[str]) -> dict:
+    """filaments.toml, refusing misspelt tables and families: ignoring one would silently slice for another filament."""
+    tables = _toml(FILAMENTS_FILE) if FILAMENTS_FILE.exists() else {}
+    for printer, chosen in tables.items():
+        _known_printer(printer)
+        if unknown := set(chosen) - families:
+            raise SystemExit(f"{FILAMENTS_FILE.name} [{printer}]: unknown material {', '.join(sorted(unknown))}; "
+                             f"known: {', '.join(sorted(families))}")
+    return tables
+
+
+@cache
+def _load(printer: str) -> dict:
+    merged = _toml(CONFIG_FILE)
+    own = _toml(PRINTERS_DIR / f"{printer}.toml")
+    filaments = {**own.pop("filaments", {}), **_own_filaments(set(merged["materials"])).get(printer, {})}
+    for family, entry in merged["materials"].items():
+        entry["filament"] = filaments.get(family, AUTO)
+    own["printer"]["id"] = printer
+    return {**merged, **own}
 
 
 def audit_cfg() -> dict:
@@ -55,8 +113,10 @@ def slug(name: str) -> str:
     return name.split("/")[-1]
 
 
-def use_printer(name: str | None) -> None:
-    """Select the printer for this process (None = the default). Real implementation: printer workstream."""
+def print_file(name: str) -> str:
+    """File name of the sliced plate: `<name>.3mf` for the default printer, `<name>.<printer>.3mf` for another."""
+    suffix = "" if printer_id() == default_printer() else f".{printer_id()}"
+    return f"{slug(name)}{suffix}.3mf"
 
 
 def model_dir(name: str) -> Path:

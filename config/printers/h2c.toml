@@ -1,0 +1,28 @@
+# Preset names must match Bambu Studio system presets (resources/profiles/BBL/...).
+[printer]
+machine = "Bambu Lab H2C 0.4 nozzle"
+nozzle_mm = 0.4
+# Cool Plate | Engineering Plate | High Temp Plate | Textured PEI Plate | Supertack Plate
+plate = "Textured PEI Plate"
+# Volume reachable by both H2C nozzles (left: x 0-325, right: x 25-330; z 320/325).
+bed_x_mm = 300
+bed_y_mm = 320
+bed_z_mm = 320
+bed_center_mm = [175, 160]
+enclosed = true
+
+[qualities]
+draft = "0.24mm Standard @BBL H2C"
+standard = "0.20mm Standard @BBL H2C"
+strong = "0.20mm Standard @BBL H2C"
+fine = "0.12mm High Quality @BBL H2C"
+
+[filaments]
+PLA = "Bambu PLA Basic @BBL H2C"
+PLA-MATTE = "Bambu PLA Matte @BBL H2C"
+PLA-TOUGH = "Bambu PLA Tough+ @BBL H2C"
+PETG = "Bambu PETG HF @BBL H2C"
+ABS = "Bambu ABS @BBL H2C"
+ASA = "Bambu ASA @BBL H2C"
+TPU = "Bambu TPU 95A HF @BBL H2C 0.4 nozzle"
+PC = "Bambu PC @BBL H2C"

@@ -63,7 +63,7 @@ COL_TOP = BLOCK_H + WIDTH_MAX + SLEEVE_H
 CAV_W = CS_FOOT_W + 0.6
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="strong",
     standing=False,
     loads=[],

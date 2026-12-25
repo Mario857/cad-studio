@@ -33,7 +33,7 @@ DEPTH = N_SLOTS * PITCH + DIV_BOT + 2 * MARGIN
 SHIFT = DIV_H * math.tan(math.radians(LEAN))
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="standard",
     standing=True,
     loads=[dict(at=(0, (i - (N_SLOTS - 1) / 2) * PITCH + SHIFT, 180), grams=BOARD_G)

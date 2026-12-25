@@ -2,16 +2,19 @@
 
 from __future__ import annotations
 
+import os
 import re
 import tomllib
+from pathlib import Path
 
-from .config import MODELS_DIR, REPO, model_dir
+from .config import MODELS_DIR, REPO, model_dir, printer_id
 
 CALIBRATION_FILE = REPO / "config" / "calibration.toml"
 TEMPLATES = REPO / "templates"
 KEBAB = re.compile(r"[a-z0-9][a-z0-9-]*")
 HEADER = (
-    "# Per-material measured offsets (mm), written by `./cad calibration`; read by cadlib.fit.\n"
+    "# Measured offsets (mm) per \"<printer>/<material>\", written by `./cad calibration`; read by cadlib.fit.\n"
+    "# A table named after the material alone (older files) applies to every printer without its own.\n"
     "# hole_offset: added by hole_d()/clearance(). wall_offset: added by wall_t().\n"
 )
 
@@ -46,6 +49,16 @@ def load_calibration(path=CALIBRATION_FILE) -> dict:
         return tomllib.load(handle)
 
 
+def printer_key(material: str) -> str:
+    return f"{printer_id()}/{material}"
+
+
+def offset_key(material: str) -> str:
+    """Table that holds the offsets for `material` on the selected printer: pass it to cadlib.fit.set_material()."""
+    data = load_calibration(Path(os.environ.get("CAD_CALIBRATION_FILE", CALIBRATION_FILE)))
+    return printer_key(material) if printer_key(material) in data else material
+
+
 def _quote(text: str) -> str:
     return '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
@@ -59,15 +72,16 @@ def write_calibration(data: dict, path=CALIBRATION_FILE) -> None:
     path.write_text("\n".join(lines) + "\n")
 
 
-def record(data: dict, material: str, hole=None, wall=None, note=None, absolute=False) -> dict:
-    """Return `data` with the material's offsets updated (residuals accumulate unless `absolute`)."""
-    entry = dict(data.get(material, {}))
-    for key, value in (("hole_offset", hole), ("wall_offset", wall)):
+def record(data: dict, key: str, hole=None, wall=None, note=None, absolute=False) -> dict:
+    """Return `data` with the offsets of `<printer>/<material>` updated (residuals accumulate unless `absolute`).
+    The first residual of a printer adds to the material-only entry, because the coupon was built with that one."""
+    entry = dict(data.get(key) or data.get(key.split("/", 1)[-1], {}))
+    for field, value in (("hole_offset", hole), ("wall_offset", wall)):
         if value is not None:
-            entry[key] = round(value if absolute else entry.get(key, 0.0) + value, 4)
+            entry[field] = round(value if absolute else entry.get(field, 0.0) + value, 4)
     if note:
         entry["note"] = note
-    return {**data, material: entry}
+    return {**data, key: entry}
 
 
 def cmd_calibration(args) -> int:
@@ -85,15 +99,16 @@ def cmd_calibration(args) -> int:
     except PresetError as error:
         print(error)
         return 2
-    data = record(load_calibration(), material, args.hole_offset, args.wall_offset, args.note, args.set)
+    key = printer_key(material)
+    data = record(load_calibration(), key, args.hole_offset, args.wall_offset, args.note, args.set)
     write_calibration(data)
-    print(f"{_rel(CALIBRATION_FILE)}: {material}: " + ", ".join(f"{k}={v}" for k, v in data[material].items()))
+    print(f"{_rel(CALIBRATION_FILE)}: {key}: " + ", ".join(f"{k}={v}" for k, v in data[key].items()))
     return 0
 
 
 def add_commands(commands) -> None:
     commands.add_parser("calibrate", help="scaffold models/misc/calibration-coupon").set_defaults(run=cmd_calibrate)
-    cal = commands.add_parser("calibration", help="record measured per-material offsets (config/calibration.toml)")
+    cal = commands.add_parser("calibration", help="record measured offsets per printer and material (config/calibration.toml)")
     cal.add_argument("material", nargs="?", default="PLA")
     cal.add_argument("--hole-offset", type=float, help="mm to add to holes (nominal - measured)")
     cal.add_argument("--wall-offset", type=float, help="mm to add to pegs/walls (nominal - measured)")

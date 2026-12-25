@@ -81,7 +81,7 @@ YB = -PH / 2                 # phone bottom edge (plate centre = phone centre = 
 PLATE_Y0, PLATE_Y1 = YB - LIP_T - PHONE_GAP, YB + PH - CAM_FROM_TOP
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="strong",
     standing=False,
     loads=[dict(at=(0, 0, PLATE_T + PT / 2), grams=4 * (PHONE_G + 30))],

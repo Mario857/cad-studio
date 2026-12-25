@@ -23,7 +23,7 @@ from cadlib import *
 
 # Coordinates = in-use orientation, Z up, mm. Pointer is laid flat beside the body for printing.
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="standard",
     standing=True,
     loads=[dict(at=(0, 0, 20), grams=800)],

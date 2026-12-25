@@ -1,4 +1,4 @@
-"""Headless Bambu Studio slicing with flattened H2C system presets."""
+"""Headless Bambu Studio slicing with flattened presets of the selected printer."""
 
 from __future__ import annotations
 
@@ -10,13 +10,15 @@ import subprocess
 import zipfile
 from pathlib import Path
 
-from .config import CACHE_DIR, REPO, settings, slicer_install
+from .config import CACHE_DIR, REPO, default_printer, print_file, printer_cfg, printer_id, settings, slicer_install, slug
 from .gravity import PrintPlan
-from .profiles import PresetError, compatible, flatten, resolve_material, resolve_quality
+from .profiles import PresetError, compatible, family_of, flatten, replaced_presets, resolve_material, resolve_quality
 from .report import Check
 
 SLICE_INFO = "Metadata/slice_info.config"
 BRIM_WIDTH_MM = "5"
+IGNORED_WARNINGS = {"not_support_traditional_timelapse"}  # every A1 plate has it and it says nothing about the part
+KEEP_PLACE, ARRANGE = "0", "1"  # values of --arrange
 
 
 def ensure_installed():
@@ -58,12 +60,38 @@ def build_presets(profiles: Path, meta: dict, plan: PrintPlan, work: Path) -> tu
     return paths[0], paths[1], paths[2], f"{process_name} + {filament_name}"
 
 
+def enclosure_check(material: str) -> Check | None:
+    """WARN when the material shrinks and the selected printer has no enclosure to keep it warm."""
+    family, printer = family_of(material), printer_cfg()
+    if printer["enclosed"] or not settings()["materials"].get(family, {}).get("enclosure"):
+        return None
+    return Check("printer", "WARN", f"{family} on {printer['id']} (open printer): warps and splits; use PETG or an "
+                 "enclosed printer", {"printer": printer["id"], "family": family})
+
+
+def place(plan: PrintPlan, copies: int) -> tuple[object, str]:
+    """Mesh to slice and the --arrange value.
+
+    Arranging keeps the parts of one plate together but also turns the plate, often by an odd angle. So a single plate that
+    fits is centred here and left alone; only copies, or a plate that fits just when turned, need the arranger."""
+    printer = printer_cfg()
+    margin = 2 * float(BRIM_WIDTH_MM) if plan.brim else 0
+    low, high = plan.mesh.bounds
+    size = high - low + margin
+    if copies > 1 or size[0] > printer["bed_x_mm"] or size[1] > printer["bed_y_mm"]:
+        return plan.mesh, ARRANGE
+    x, y = printer["bed_center_mm"]
+    mesh = plan.mesh.copy()
+    mesh.apply_translation([x - (low[0] + high[0]) / 2, y - (low[1] + high[1]) / 2, 0])
+    return mesh, KEEP_PLACE
+
+
 def parse_slice_info(three_mf: Path) -> dict:
     with zipfile.ZipFile(three_mf) as archive:
         text = archive.read(SLICE_INFO).decode()
     seconds = sum(int(v) for v in re.findall(r'key="prediction"\s+value="(\d+)"', text))
     grams = sum(float(v) for v in re.findall(r'key="weight"\s+value="([\d.]+)"', text))
-    warnings = sorted(set(re.findall(r'<warning msg="([^"]+)"', text)))
+    warnings = sorted(set(re.findall(r'<warning msg="([^"]+)"', text)) - IGNORED_WARNINGS)
     return {"seconds": seconds, "grams": round(grams, 1), "warnings": warnings}
 
 
@@ -73,18 +101,22 @@ def duration(seconds: int) -> str:
 
 
 def slice_model(name: str, meta: dict, plan: PrintPlan, work: Path, out: Path) -> Check:
+    target = out / print_file(name)
+    produced, result_file = work / target.name, work / "result.json"
+    for stale in (target, produced, result_file):  # a failed run must not leave an older plate that looks current
+        stale.unlink(missing_ok=True)
     install = ensure_installed()
     if install is None:
-        return Check("slice", "SKIP", "Bambu Studio not installed (scripts/install-slicer.sh)")
+        return Check("slice", "FAIL", "Bambu Studio not installed (scripts/install-slicer.sh); geometry only: --no-slice")
 
-    stl = work / f"{name}.stl"
-    plan.mesh.export(stl)
+    stl = work / f"{slug(name)}.stl"
+    copies = meta.get("copies", 1)
+    mesh, arrange = place(plan, copies)
+    mesh.export(stl)
     try:
         machine, process, filament, preset_label = build_presets(install.profiles, meta, plan, work)
     except PresetError as error:
         return Check("slice", "FAIL", str(error))
-    target = out / f"{name}.3mf"
-    target.unlink(missing_ok=True)
     datadir = CACHE_DIR / "bambu-datadir"
     datadir.mkdir(parents=True, exist_ok=True)
 
@@ -92,15 +124,15 @@ def slice_model(name: str, meta: dict, plan: PrintPlan, work: Path, out: Path) -
         str(install.binary),
         "--datadir", str(datadir),
         "--orient", "0",
-        "--arrange", "1",
+        "--arrange", arrange,
         "--load-settings", f"{machine};{process}",
         "--load-filaments", str(filament),
         "--slice", "0",
         "--outputdir", str(work),
         "--export-3mf", target.name,
     ]
-    if meta.get("copies", 1) > 1:
-        command += ["--clone-objects", str(meta["copies"] - 1)]
+    if copies > 1:
+        command += ["--clone-objects", str(copies - 1)]
     command.append(str(stl))
 
     timeout = settings()["slicer"]["timeout_s"]
@@ -108,19 +140,20 @@ def slice_model(name: str, meta: dict, plan: PrintPlan, work: Path, out: Path) -
         result = subprocess.run(command, capture_output=True, text=True, timeout=timeout, cwd=work)
     except subprocess.TimeoutExpired:
         return Check("slice", "FAIL", f"slicer timed out after {timeout}s")
-    produced = work / target.name
     if result.returncode != 0 or not produced.exists():
         log = work / "slicer.log"
         log.write_text(result.stdout + "\n" + result.stderr)
-        return Check("slice", "FAIL", f"slicer exit {result.returncode}: {slicer_error(work, result)} (log: {log.relative_to(REPO)})")
+        return Check("slice", "FAIL", f"slicer exit {result.returncode}: {slicer_error(work, result)} (log: {log.relative_to(REPO) if log.is_relative_to(REPO) else log})")
     shutil.move(produced, target)
 
     info = parse_slice_info(target)
-    facts = {**info, "preset": preset_label}
-    summary = f"{duration(info['seconds'])}, {info['grams']} g ({preset_label})"
-    if info["warnings"]:
-        return Check("slice", "WARN", f"{summary}; slicer warnings: {'; '.join(info['warnings'])}", facts)
-    return Check("slice", "OK", summary, facts)
+    facts = {**info, "preset": preset_label, "printer": printer_id()}
+    prefix = "" if printer_id() == default_printer() else f"{printer_id()}: "
+    summary = "; ".join([f"{prefix}{duration(info['seconds'])}, {info['grams']} g ({preset_label})", *replaced_presets(meta)])
+    warnings = [f"slicer warnings: {'; '.join(info['warnings'])}"] if info["warnings"] else []
+    if (unsuitable := enclosure_check(meta["material"])):
+        warnings.insert(0, unsuitable.summary)
+    return Check("slice", "WARN" if warnings else "OK", "; ".join([summary, *warnings]), facts)
 
 
 def slicer_error(work: Path, result: subprocess.CompletedProcess) -> str:

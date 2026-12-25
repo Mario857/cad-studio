@@ -62,7 +62,7 @@ from build123d import *
 from cadlib import *
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="standard",        # lip-buzzed, no windway; rim gets beeswax (see docstring)
     standing=False,            # hand-held
     loads=[],

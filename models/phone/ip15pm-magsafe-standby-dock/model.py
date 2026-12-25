@@ -76,7 +76,7 @@ _c, _s = math.cos(math.radians(ANGLE)), math.sin(math.radians(ANGLE))
 _pc = (_c * PW / 2 - _s * PT / 2, LEDGE_Z + _s * PW / 2 + _c * PT / 2)
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="standard",
     standing=True,
     loads=[dict(at=(_pc[0], 0, _pc[1]), grams=PHONE_G + CASE_G)],

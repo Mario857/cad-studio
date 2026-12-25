@@ -51,7 +51,7 @@ SCREW_Z = TOTAL_H / 2
 
 # Coordinates = in-use orientation, Z up, mm. y=0 is the face against the rail.
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="strong",
     standing=False,            # screwed to the rail
     loads=[dict(at=(0, BACK_T + SEAT_D / 2, FLOOR_T), grams=40000)],

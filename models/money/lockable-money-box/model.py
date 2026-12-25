@@ -21,7 +21,7 @@ from cadlib import *
 
 # Coordinates = in-use orientation, Z up, mm. Lid is laid top-down beside the base for printing.
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="strong",
     standing=True,
     loads=[dict(at=(0, 0, 20), grams=1000)],

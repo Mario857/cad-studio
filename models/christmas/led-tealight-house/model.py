@@ -26,7 +26,7 @@ from build123d import *
 from cadlib import *
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="standard",
     standing=False,  # house alone stands on its full 80x70 rim (COM ~50 mm high -> very stable);
                      # the audit would treat house+base side-by-side print layout as one body

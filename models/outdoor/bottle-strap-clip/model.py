@@ -61,7 +61,7 @@ YC = Y_FRONT + R_OUT + 2.0                 # C centre
 OPEN_W = NECK_D - SNAP
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="strong",
     standing=False,
     loads=[dict(at=(0, YC, FORK_T), grams=1000)],

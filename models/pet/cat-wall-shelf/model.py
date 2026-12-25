@@ -54,7 +54,7 @@ TOP_Z0 = BACK_H - TOP_T
 
 # Coordinates = in-use orientation, Z up, mm.
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="strong",
     standing=False,            # screwed to the wall
     loads=[dict(at=(0.0, FRONT_Y, BACK_H), grams=15000)],

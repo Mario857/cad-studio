@@ -38,7 +38,7 @@ BOTTOM_CHAMFER = 0.4   # elephant foot
 SLOT_FLOOR_Z = STAR_H - SLOT_DEPTH
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="standard",
     standing=True,
     loads=[dict(at=(0.0, 0.0, SLOT_FLOOR_Z + CARD_H / 2), grams=CARD_GRAMS)],
