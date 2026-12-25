@@ -26,7 +26,7 @@ SCREW_Z = (9.0, PLATE_H - 9.0)
 LOAD_G = 2000
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="strong",
     standing=False,
     loads=[dict(at=(0, LOW_D - T, LOW_Z + T), grams=LOAD_G),

@@ -1,0 +1,5 @@
+# Your own filament per printer and material family: wins over the printer's default. One table per config/printers/<id>.
+# Any Bambu Studio system preset or preset in profiles/filament/ that fits the printer (`./cad materials`).
+
+[h2c]
+ABS = "AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"

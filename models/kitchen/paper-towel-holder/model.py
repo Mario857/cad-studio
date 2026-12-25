@@ -49,7 +49,7 @@ GAP = ROLL_L + 2 * END_PLAY
 SPINDLE_L = GAP - 2 * 0.5
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="strong",
     standing=False,
     loads=[dict(at=(0, 0, AXIS_Z), grams=ROLL_G / 2)],   # per bracket

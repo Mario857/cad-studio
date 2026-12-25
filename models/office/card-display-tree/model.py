@@ -73,7 +73,7 @@ def card_positions():
 
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="standard",
     standing=True,
     loads=[

@@ -1,0 +1,18 @@
+# Preset names must match Bambu Studio system presets (resources/profiles/BBL/...).
+[printer]
+machine = "Bambu Lab P2S 0.4 nozzle"
+nozzle_mm = 0.4
+# Cool Plate | Engineering Plate | High Temp Plate | Textured PEI Plate | Supertack Plate
+plate = "Textured PEI Plate"
+# Whole bed.
+bed_x_mm = 256
+bed_y_mm = 256
+bed_z_mm = 256
+bed_center_mm = [128, 128]
+enclosed = true
+
+[qualities]
+draft = "0.24mm Standard @BBL P2S"
+standard = "0.20mm Standard @BBL P2S"
+strong = "0.20mm Standard @BBL P2S"
+fine = "0.12mm High Quality @BBL P2S"

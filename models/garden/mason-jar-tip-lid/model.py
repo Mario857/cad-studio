@@ -20,7 +20,7 @@ from cadlib import *
 
 # Coordinates = in-use orientation, Z up, mm. Parts laid out side by side in print orientation.
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="standard",
     standing=False,
     loads=[],

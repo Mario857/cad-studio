@@ -29,7 +29,7 @@ from cadlib import *
 
 # Coordinates = in-use orientation, Z up, mm. Heel end at x=0, toe toward +X.
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="strong",
     standing=True,
     loads=[dict(at=(140, 50, 120), grams=1500)],

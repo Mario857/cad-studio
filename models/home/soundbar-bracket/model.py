@@ -42,7 +42,7 @@ LOAD_G = 2000
 ARM_L = PLATE_T + SOUNDBAR_DEPTH + ARM_CLEAR + LIP_T  # total arm length from wall
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="strong",
     standing=False,
     loads=[dict(at=(0, PLATE_T + SOUNDBAR_DEPTH / 2, PLATE_H), grams=LOAD_G)],

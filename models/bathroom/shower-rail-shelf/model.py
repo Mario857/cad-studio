@@ -70,7 +70,7 @@ EAR_X = SPLIT_GAP / 2 + EAR_T
 TRAY_Y0 = COLLAR_R - TRAY_WALL  # tray back wall inner face tangent to collar
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="strong",
     standing=False,  # clamped to the rail
     loads=[dict(at=(0, TRAY_Y0 + TRAY_D / 2, 8), grams=500)],

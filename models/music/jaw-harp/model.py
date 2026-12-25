@@ -50,7 +50,7 @@ from build123d import *
 from cadlib import *
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="fine",
     standing=False,
     loads=[],                  # walls WARN (<1.2 mm) is the 0.92 mm reed: thin by design, it must flex

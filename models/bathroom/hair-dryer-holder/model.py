@@ -32,7 +32,7 @@ RING_OD = RING_ID + 2 * RING_WALL
 RING_Y = PLATE_T + WALL_GAP + RING_OD / 2
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="strong",
     standing=False,
     loads=[dict(at=(0, RING_Y, RING_H), grams=DRYER_G)],

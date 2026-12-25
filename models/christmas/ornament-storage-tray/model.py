@@ -69,7 +69,7 @@ def cell_centers():
 
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="standard",
     standing=True,
     loads=[dict(at=(x, y, FLOOR + BAUBLE_D / 2), grams=30) for x, y in cell_centers()],

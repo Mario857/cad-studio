@@ -64,7 +64,7 @@ OW = IW + 2 * WALL
 RISE = ID * math.tan(math.radians(FLOOR_SLOPE))
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="strong",
     standing=False,
     loads=[dict(at=(0, BACK_T + ID / 2, FLOOR_T + 95), grams=PHONE_G + POUCH_G)],

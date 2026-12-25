@@ -34,7 +34,7 @@ from build123d import *
 from cadlib import *
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="standard",
     standing=False,            # wall mounted
     loads=[],                  # heads weigh ~3 g each, negligible

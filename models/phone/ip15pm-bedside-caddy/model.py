@@ -71,7 +71,7 @@ XP = -CW / 2 + WALL + P_IW / 2           # phone pocket centre
 XG = CW / 2 - WALL - G_IW / 2            # glasses pocket centre
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="standard",
     standing=False,
     loads=[dict(at=(XP, -PLATE_T - P_ID / 2, FLOOR_T + PHONE_H / 2), grams=PHONE_G + CASE_G)],

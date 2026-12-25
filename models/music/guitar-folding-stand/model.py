@@ -106,7 +106,7 @@ Q0 = on_rail(_t0, RAIL_D / 2)
 GUITAR_COM = Q0 + NF * GUITAR_COM_FWD - UF * GUITAR_COM_UP
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="Guitar Core ABS+ 0.20mm @BBL H2C",
     standing=True,
     loads=[dict(at=(0.0, round(GUITAR_COM.Y, 1), round(GUITAR_COM.Z, 1)), grams=GUITAR_G)],

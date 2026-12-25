@@ -138,7 +138,7 @@ MARK_D = 0.6
 HOLE_Y = -50.0          # sound hole centre
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="Guitar Core ABS+ 0.20mm @BBL H2C",
     standing=False,
     # tine clamp preload (~0.5 kgf per tine, 17 tines) carried by the two bolt columns

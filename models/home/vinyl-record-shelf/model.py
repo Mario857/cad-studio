@@ -53,7 +53,7 @@ EDGE_CH = 0.4            # elephant-foot chamfer on bed (end) faces
 LAYOUT_GAP = 15.0        # print layout gap between the halves (Y)
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="strong",
     standing=False,          # wall mounted with screws
     loads=[dict(at=(HALF_W, BACK_T + CHANNEL / 2, 160.0), grams=1000)],  # 1 kg of sleeves

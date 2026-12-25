@@ -66,7 +66,7 @@ EF = 0.4             # elephant-foot chamfer on the print-bed face
 Z_TOP = JAW_BOT_T + GAP + JAW_TOP_T
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="strong",
     standing=False,           # clamped to the shelf
     loads=[dict(at=(0, -SPINE_T - (HOOK_REACH - LIP_T) / 2, HOOK_T), grams=2000)],

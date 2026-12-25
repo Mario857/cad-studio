@@ -34,7 +34,7 @@ LID_G = 600
 HEIGHT = (TIERS - 1) * TIER_PITCH + TOP_MARGIN + LIP_H
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="strong",
     standing=False,
     loads=[dict(at=(0, LEDGE_D / 2, i * TIER_PITCH + LEDGE_T), grams=LID_G) for i in range(TIERS)],

@@ -30,7 +30,7 @@ from cadlib import *
 
 # Coordinates = in-use orientation, Z up, mm.
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",  # print in white for diffusion
+    material="ABS",  # print in white for diffusion
     quality="standard",
     standing=False,            # hangs from the tent ceiling
     loads=[dict(at=(0, 0, 100), grams=100)],  # headlamp in the sleeve

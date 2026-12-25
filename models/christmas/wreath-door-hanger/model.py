@@ -41,7 +41,7 @@ GAP = DOOR_T + DOOR_CLR
 TOP = DROP + HOOK_T    # z of the door top (underside of strap)
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="strong",
     standing=False,
     loads=[dict(at=(GAP + OUTER_LEG_T + HOOK_REACH / 2, 0, HOOK_T), grams=LOAD_G)],

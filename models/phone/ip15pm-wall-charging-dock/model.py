@@ -57,7 +57,7 @@ IW, ID = PW + POCKET_GAP, PT + POCKET_GAP
 OW = IW + 2 * WALL
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="strong",
     standing=False,
     loads=[dict(at=(0, BACK_T + ID / 2, FLOOR_T + (PHONE_H + 2 * CASE) / 2), grams=PHONE_G + CASE_G)],

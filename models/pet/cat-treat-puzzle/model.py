@@ -70,7 +70,7 @@ TOP = BASE_H
 DISC_Z0 = TOP - POCKET_DEPTH
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="standard",
     standing=True,
     loads=[dict(at=(BASE_R, 0, BASE_H), grams=1500)],  # cat paw leaning on the rim

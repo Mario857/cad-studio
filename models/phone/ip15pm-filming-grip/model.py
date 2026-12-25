@@ -50,7 +50,7 @@ CAV_W = CS_FOOT_W + 0.6
 TOP = GRIP_L + PLAT_T
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="strong",
     standing=False,
     loads=[dict(at=(SCREW_X, 0, TOP + 50), grams=CLAMP_G + PHONE_G),

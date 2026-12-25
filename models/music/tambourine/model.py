@@ -48,7 +48,7 @@ from build123d import *
 from cadlib import *
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="Guitar Core ABS+ 0.20mm @BBL H2C",   # pinned/jingle (tension-free but impact) part
     standing=False,
     loads=[],

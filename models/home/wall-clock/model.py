@@ -23,7 +23,7 @@ from cadlib import *
 # Coordinates = in-use orientation: dial vertical in the XZ plane, back against the wall at y=0,
 # face toward -Y, 12 o'clock up (+Z), bottom of the dial at z=0.
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="standard",
     standing=False,              # hangs on a wall screw
     loads=[],

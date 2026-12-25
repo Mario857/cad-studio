@@ -142,7 +142,7 @@ BRIDGE_LEN = 160.0
 BRIDGE_BASE, BRIDGE_TOP = 14.0, 3.0
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="Guitar Core ABS+ 0.20mm @BBL H2C",
     standing=False,  # held on the lap; not free-standing
     loads=[dict(at=(0.0, 77.0, 420.0), grams=41000)],  # total string tension on the yoke

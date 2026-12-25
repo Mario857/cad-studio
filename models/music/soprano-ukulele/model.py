@@ -235,7 +235,7 @@ def _solve_hole():
 HOLE_R = _solve_hole()
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="Guitar Core ABS+ 0.20mm @BBL H2C",
     standing=False,
     # total string tension (~14.1 kgf) at the two anchors: saddle and nut/headstock

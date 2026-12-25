@@ -22,7 +22,7 @@ from build123d import *
 from cadlib import *
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="standard",
     standing=False,            # rests on the sofa arm, not free-standing on a flat surface
     loads=[],                  # filled in below from the cup position

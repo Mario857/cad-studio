@@ -29,7 +29,7 @@ DEPTH = STEPS * TREAD_D + T
 TOTAL_D = DEPTH + FOOT
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="strong",
     standing=True,
     loads=[dict(at=(0, i * TREAD_D + TREAD_D / 2, (i + 1) * RISE), grams=JAR_G * JARS_PER_TREAD)

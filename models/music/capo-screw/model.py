@@ -97,7 +97,7 @@ BAR_END = NECK_OFFSET + NECK_W_MAX + BAR_OVERHANG
 ARM_END = SCREW_X + ARM_TIP
 
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="Guitar Core ABS+ 0.20mm @BBL H2C",
     standing=False,
     # clamping reaction: 15 kg on the pad and on the bar

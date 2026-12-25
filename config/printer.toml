@@ -1,15 +1,8 @@
-# Single source of truth for the printer, materials and audit thresholds.
-# Profile names must match Bambu Studio system presets (resources/profiles/BBL/...).
+# Shared settings: materials, audit thresholds, cost, slicer version. What depends on the printer is in printers/<id>.toml,
+# your own filament per printer in filaments.toml. settings() returns the three merged.
 
-[printer]
-machine = "Bambu Lab H2C 0.4 nozzle"
-nozzle_mm = 0.4
-# Cool Plate | Engineering Plate | High Temp Plate | Textured PEI Plate | Supertack Plate
-plate = "Textured PEI Plate"
-# Volume reachable by both H2C nozzles (left: x 0-325, right: x 25-330; z 320/325).
-bed_x_mm = 300
-bed_y_mm = 320
-bed_z_mm = 320
+# Printer used unless `use_printer()` or the environment variable CAD_PRINTER names another file of config/printers/.
+default = "h2c"
 
 [slicer]
 # Pinned Linux build used in cloud sessions (macOS uses the installed app).
@@ -22,12 +15,6 @@ timeout_s = 600
 material = "PLA"
 quality = "standard"
 
-[qualities]
-draft = "0.24mm Standard @BBL H2C"
-standard = "0.20mm Standard @BBL H2C"
-strong = "0.20mm Standard @BBL H2C"
-fine = "0.12mm High Quality @BBL H2C"
-
 # Process overrides applied on top of the quality preset.
 [quality_overrides.strong]
 wall_loops = "4"
@@ -35,53 +22,58 @@ sparse_infill_density = "40%"
 top_shell_layers = "6"
 bottom_shell_layers = "5"
 
+# products: Bambu product lines of the family, best first; used to find a preset when neither filaments.toml nor the
+# printer file names one ("Bambu <product>" first, then "Generic <product>"). enclosure: warps on an open printer.
 # strength_*_mpa: allowable BENDING stress for the strength check, along layers (xy) / across layers (z). For a straight pull
 # (rod, strap) they are too high: Bambu's PLA Basic data sheet gives 39 / 35 MPa tensile, solid and annealed.
 [materials.PLA]
+products = ["PLA Basic", "PLA"]
 price_per_kg = 20  # EUR
-filament = "Bambu PLA Basic @BBL H2C"
 density = 1.26
 strength_xy_mpa = 50
 strength_z_mpa = 25
 [materials.PLA-MATTE]
+products = ["PLA Matte", "PLA"]
 price_per_kg = 22  # EUR
-filament = "Bambu PLA Matte @BBL H2C"
 density = 1.32
 strength_xy_mpa = 45
 strength_z_mpa = 22
 [materials.PLA-TOUGH]
+products = ["PLA Tough+", "PLA Tough", "PLA"]
 price_per_kg = 28  # EUR
-filament = "Bambu PLA Tough+ @BBL H2C"
 density = 1.26
 strength_xy_mpa = 45
 strength_z_mpa = 25
 [materials.PETG]
+products = ["PETG HF", "PETG Basic", "PETG"]
 price_per_kg = 22  # EUR
-filament = "Bambu PETG HF @BBL H2C"
 density = 1.25
 strength_xy_mpa = 45
 strength_z_mpa = 22
 [materials.ABS]
+products = ["ABS"]
+enclosure = true
 price_per_kg = 22  # EUR
-filament = "Bambu ABS @BBL H2C"
 density = 1.05
 strength_xy_mpa = 38
 strength_z_mpa = 18
 [materials.ASA]
+products = ["ASA"]
+enclosure = true
 price_per_kg = 28  # EUR
-filament = "Bambu ASA @BBL H2C"
 density = 1.07
 strength_xy_mpa = 38
 strength_z_mpa = 18
 [materials.TPU]
+products = ["TPU 95A HF", "TPU 95A", "TPU"]
 price_per_kg = 35  # EUR
-filament = "Bambu TPU 95A HF @BBL H2C"
 density = 1.22
 strength_xy_mpa = 25
 strength_z_mpa = 12
 [materials.PC]
+products = ["PC"]
+enclosure = true
 price_per_kg = 45  # EUR
-filament = "Bambu PC @BBL H2C"
 density = 1.20
 strength_xy_mpa = 60
 strength_z_mpa = 30

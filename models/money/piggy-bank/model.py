@@ -19,7 +19,7 @@ from cadlib import *
 
 # Coordinates = in-use orientation, Z up, mm.
 META = dict(
-    material="AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    material="ABS",
     quality="standard",
     standing=True,
     loads=[dict(at=(-5, 0, 20), grams=600)],   # coins pile on the belly
