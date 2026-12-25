@@ -7,31 +7,30 @@ loaded strand pins the tail into the tapering wedge (mouth CORD_D+0.6 -> CAM_GAP
 locks; lifting the TAB end (free end) tilts the plate and the cord slides to re-tension.
 Tent end at x=0, stake/tab end at x=+46. Overall ~46 x 20 x 3.5 mm. Printed flat (in-use orientation) so line pull runs along layers.
 
+Sizes:
+- Plate 46 x 20 x 3.5 mm, crossbar 4 mm: DESIGN
+- Cord 2-3 mm, wedge 3.6 mm at the mouth to 1.3 mm at its end: UNVERIFIED (nobody measured the cord)
 Assumptions:
-- Cord 2-3 mm (CORD_D = 3.0 nominal max); CAM_GAP 1.3 mm pinches 2 mm cord (compressible
-  sheath) and 3 mm cord sits higher in the taper. Tune CAM_GAP for your cord.
+- CAM_GAP 1.3 mm pinches 2 mm cord (compressible sheath) and 3 mm cord sits higher in the taper.
+  Tune CAM_GAP for your cord.
 - Tent loop/webbing <= 9 mm wide x 3 mm thick fits ATTACH slot; a cord loop also works.
 - Loaded sections (rails around window/slot, around attach slot) >= 2.5 mm wide x 3.5 mm thick.
 - Cord-contact edges filleted (EDGE_R) to protect the line; bottom 0.4 mm chamfer.
 - Tab has a lightening/finger hole; non-load material removed there.
 - Min loaded section: crossbar 4 mm, rail under wedge ~8 mm, around attach slot ~3 mm (x 3.5 thick).
 - Wedge cam edges left unfilleted (cut after fillet/chamfer) for grip.
+- ABS is what the user has; it yellows and gets brittle after seasons of sun: ASA is better if available.
+Risks: the cord creeps through the wedge (line goes slack: lower CAM_GAP) or cannot be freed (raise it);
+the crossbar cracks first when overloaded.
+Accept: print ONE, thread it as described, hang 5 kg on the line for 10 minutes: no slip; lifting the tab frees it.
+Loads: about 100 N line pull in a gust (assumed), on the crossbar, not permanent.
 """
+
+from math import radians, tan
 
 from build123d import *
 
 from cadlib import *
-
-META = dict(
-    material="ABS",
-    quality="standard",
-    standing=False,
-    loads=[],
-    print_orientation=(0, 0, 0),  # flat: guyline pull along X runs along layers
-    supports="off",
-    brim="auto",
-    copies=8,
-)
 
 # Parameters
 CORD_D = 3.0          # max cord diameter
@@ -49,13 +48,51 @@ ATTACH_W = 3.6        # slot width (X)
 
 WINDOW_X0 = 13.0      # cord window (through)
 WINDOW_LEN = CORD_D + 3.0
-WINDOW_W = 10.0
+WINDOW_W = 6.5         # was 10: narrower = stiffer rails, the 3 mm cord has room
 BAR = 4.0             # crossbar width (X) cord wraps around
+
+PULL_N = 100.0        # line pull in a gust
 
 WEDGE_ANGLE = -15.0   # slot leans toward stake/tab end (deg from Y axis) so pull drags cord into taper
 WEDGE_DEPTH = 11.0    # from +Y edge inward
 TAB_HOLE_D = 6.0      # finger/lightening hole in tab
 TAB_HOLE_X = LENGTH - 7.0
+
+# wedge centre line: from the +Y edge (mouth) inward to CAM_GAP, leaning toward the stake end
+WEDGE_X = WINDOW_X0 + WINDOW_LEN + BAR + WEDGE_MOUTH / 2
+WEDGE_Y0, WEDGE_Y1 = WIDTH / 2 + 1.0, WIDTH / 2 - WEDGE_DEPTH
+WEDGE_X1 = WEDGE_X - (WEDGE_Y0 - WEDGE_Y1) * tan(radians(WEDGE_ANGLE))
+BAR_X = WINDOW_X0 + WINDOW_LEN + BAR / 2
+WINDOW_X = WINDOW_X0 + WINDOW_LEN / 2
+
+
+def _through(x, y, d, what, kind="hole") -> dict:
+    return dict(kind=kind, a=(x, y, -1), b=(x, y, THICK + 1), d=d, what=what)
+
+
+META = dict(
+    material="ABS",
+    quality="standard",
+    standing=False,
+    loads=[],
+    # the line pulls the crossbar toward the stake; each rail beside the window holds its half of the bar
+    force=[dict(at=(BAR_X, s * WINDOW_W / 4, THICK / 2), newtons=PULL_N / 2, dir=(1, 0, 0),
+                root=((WINDOW_X, s * (WINDOW_W + WIDTH) / 4, THICK / 2), (1, 0, 0))) for s in (1, -1)],
+    print_orientation=(0, 0, 0),  # flat: guyline pull along X runs along layers
+    supports="off",
+    brim="auto",
+    copies=8,
+    probes=[
+        _through(WINDOW_X, 0, WINDOW_LEN - 0.3, "cord window"),
+        _through(ATTACH_X, 0, ATTACH_W - 0.6, "tent loop slot", "slot"),
+        _through(WEDGE_X1, WEDGE_Y1, 0.9 * CAM_GAP, "wedge, narrow end", "free"),
+        dict(kind="free", a=(WEDGE_X, WEDGE_Y0, THICK / 2), b=(WEDGE_X1, WEDGE_Y1, THICK / 2), d=0.9 * CAM_GAP,
+             what="wedge, way in from the edge"),
+        dict(kind="solid", a=(BAR_X, -WINDOW_W / 2, THICK / 2), b=(BAR_X, WINDOW_W / 2, THICK / 2), d=1.8,
+             what="crossbar"),
+        _through(TAB_HOLE_X, 0, TAB_HOLE_D - 0.5, "tab hole"),
+    ],
+)
 
 
 def build() -> Part:
@@ -66,16 +103,11 @@ def build() -> Part:
     window = Pos(WINDOW_X0 + WINDOW_LEN / 2, 0, 0) * extrude(
         RectangleRounded(WINDOW_LEN, WINDOW_W, 1.2), THICK)
 
-    # wedge slot: tapers from the +Y edge (mouth) inward to CAM_GAP, leaning toward stake end
-    wx = WINDOW_X0 + WINDOW_LEN + BAR + WEDGE_MOUTH / 2  # mouth centre x at edge
-    y0, y1 = WIDTH / 2 + 1.0, WIDTH / 2 - WEDGE_DEPTH
-    import math
-    dx = (y0 - y1) * math.tan(math.radians(WEDGE_ANGLE))
-    wedge_sk = Polygon(
-        (wx - WEDGE_MOUTH / 2, y0), (wx + WEDGE_MOUTH / 2, y0),
-        (wx - dx + CAM_GAP / 2, y1), (wx - dx - CAM_GAP / 2, y1), align=None)
-    wedge = extrude(wedge_sk, THICK)
-    wedge_end = Pos(wx - dx, y1, 0) * Cylinder(CAM_GAP / 2, THICK, align=ON_BED)
+    # counter-clockwise, else extrude goes down and the slot misses the plate
+    wedge = extrude(Polygon(
+        (WEDGE_X1 - CAM_GAP / 2, WEDGE_Y1), (WEDGE_X1 + CAM_GAP / 2, WEDGE_Y1),
+        (WEDGE_X + WEDGE_MOUTH / 2, WEDGE_Y0), (WEDGE_X - WEDGE_MOUTH / 2, WEDGE_Y0), align=None), THICK)
+    wedge_end = Pos(WEDGE_X1, WEDGE_Y1, 0) * Cylinder(CAM_GAP / 2, THICK, align=ON_BED)
 
     tab_hole = Pos(TAB_HOLE_X, 0, 0) * Cylinder(TAB_HOLE_D / 2, THICK, align=ON_BED)
 
