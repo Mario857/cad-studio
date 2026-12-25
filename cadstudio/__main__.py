@@ -11,6 +11,8 @@ from .config import MODELS_DIR, REPO, audit_cfg, model_dir, out_dir, settings, s
 from .report import Check, Report
 
 TEMPLATE = REPO / "templates" / "model.py"
+# Words that give away a chosen or guessed value behind a MEASURED tag.
+NOT_MEASURED = re.compile(r"design|typical|adequate|structural|strength|common|average|estimate|assum|comfort", re.I)
 
 
 def rel(path) -> str:
@@ -45,13 +47,18 @@ def spec_check(name: str, grams: float | None = None) -> Check:
     doc = text.split('"""')[1] if text.count('"""') >= 2 else ""
     unverified = len(re.findall(r"UNVERIFIED", doc))
     missing = [k for k in ("Assumptions", "Risks") if k not in doc]
-    facts = {"unverified": unverified}
+    mistagged = [l.strip() for l in doc.splitlines()
+                 if re.search(r"\bMEASURED\b", l) and "UNVERIFIED" not in l and NOT_MEASURED.search(l)]
+    facts = {"unverified": unverified, "mistagged": len(mistagged)}
     if missing:
         return Check("spec", "WARN", f"docstring lacks {' + '.join(missing)} (see CLAUDE.md waste prevention)", facts)
     if unverified:
         return Check("spec", "WARN", f"{unverified} UNVERIFIED dim(s): print a fit gauge/coupon first, "
                      "ask user to confirm", facts)
-    return Check("spec", "OK", "all dims MEASURED, assumptions+risks stated", facts)
+    if mistagged:
+        return Check("spec", "WARN", f"{len(mistagged)} dim(s) tagged MEASURED but described as chosen/typical "
+                     f"(e.g. '{mistagged[0][:60]}'): retag DESIGN if nothing mates with it, else UNVERIFIED", facts)
+    return Check("spec", "OK", "no UNVERIFIED dims, assumptions+risks stated", facts)
 
 
 def run_check(name: str, do_slice: bool, do_preview: bool, do_sweep: bool = False) -> Report:
@@ -82,6 +89,9 @@ def run_check(name: str, do_slice: bool, do_preview: bool, do_sweep: bool = Fals
 
     if (fit := check_fit(result)):
         report.add(fit)
+    from .probe import probe_check
+
+    report.add(probe_check(result, (model_dir(name) / "model.py").read_text()))
     estimated_grams = mesh.volume / 1000 * density(result.meta["material"]) * audit_cfg()["fill_fraction"]
     use_index = len(report.checks)
     report.add(use_stability(mesh, result.meta, estimated_grams))
@@ -106,6 +116,9 @@ def run_check(name: str, do_slice: bool, do_preview: bool, do_sweep: bool = Fals
     else:
         reason = "--no-slice" if not do_slice else "fix FAILs first" if blocked else "does not fit bed"
         report.add(Check("slice", "SKIP", reason))
+        from .lifecycle import early_cost_check
+
+        report.add(early_cost_check(name, result.meta, estimated_grams))
         (out / f"{name}.3mf").unlink(missing_ok=True)
 
     if do_sweep:
@@ -124,7 +137,37 @@ def cmd_check(args) -> int:
     report = run_check(args.name, do_slice=not args.no_slice, do_preview=not args.no_preview, do_sweep=args.sweep)
     report.write(out_dir(args.name))
     print(report.terminal())
-    return 1 if report.verdict == "FAIL" else 0
+    unproven = args.strict and any(c.facts.get("missing") for c in report.checks if c.name == "probe")
+    return 1 if report.verdict == "FAIL" or unproven else 0
+
+
+def cmd_probe(args) -> int:
+    """Run functional probes (META probes, or the ones on the command line). Writes nothing."""
+    from .build import BuildError, resolve_meta, load_module
+    from .probe import ProbeError, label_of, parse, run
+
+    try:
+        probes = [parse(text) for text in args.probes]
+        module, _ = load_module(args.name)
+        meta = resolve_meta(module)
+        from cadlib.fit import set_material
+
+        set_material(meta["material"])
+        shape = module.build()
+        parts = list(shape) if isinstance(shape, (list, tuple)) else [shape]
+        probes = probes or meta["probes"]
+        if not probes:
+            print("no META probes; pass some, e.g. \"hole:0,-1,20>0,9,20:4\" (kind:from>to:diameter)")
+            return 2
+        failed = 0
+        for probe in probes:
+            ok, detail = run(parts, probe)
+            failed += not ok
+            print(f"  {'OK' if ok else 'FAIL':<4} {label_of(probe)}: {detail}")
+    except (BuildError, ProbeError) as error:
+        print(f"probe FAIL: {error}")
+        return 1
+    return 1 if failed else 0
 
 
 def cmd_preview(args) -> int:
@@ -168,13 +211,15 @@ def cmd_render(args) -> int:
     return 0
 
 
-def cmd_list(_args) -> int:
+def cmd_list(args) -> int:
     from .lifecycle import effective_status
 
     for path in sorted(MODELS_DIR.glob("*/*/model.py")):
         report = path.parent / "out" / "report.json"
         verdict = json.loads(report.read_text())["verdict"] if report.exists() else "-"
         doc = (path.read_text().split('"""')[1].strip().splitlines() or [""])[0] if '"""' in path.read_text() else ""
+        if not all(word.lower() in f"{path.parent.name} {doc}".lower() for word in args.query):
+            continue
         printed = last_print_result(path)
         status = effective_status(path.parent)
         print(f"{path.parent.parent.name + "/" + path.parent.name:<36} {verdict:<5} {status:<9} {printed:<6} {doc}")
@@ -287,7 +332,13 @@ def main() -> int:
     check.add_argument("--no-slice", action="store_true", help="skip slicing (fast geometry iteration)")
     check.add_argument("--no-preview", action="store_true")
     check.add_argument("--sweep", action="store_true", help="rebuild with CLEAR/GAP/TOL params +-0.1 mm, re-check mesh/walls")
+    check.add_argument("--strict", action="store_true", help="also exit 1 when screw/pin holes have no META probes (CI)")
     check.set_defaults(run=cmd_check)
+
+    probe = commands.add_parser("probe", help="is the hole open / path free / root solid? (exact geometry, writes nothing)")
+    probe.add_argument("name")
+    probe.add_argument("probes", nargs="*", metavar="KIND:x,y,z>x,y,z:d", help="hole | free | solid; default: META probes")
+    probe.set_defaults(run=cmd_probe)
 
     preview = commands.add_parser("preview", help="render out/preview.png only")
     preview.add_argument("name")
@@ -307,7 +358,9 @@ def main() -> int:
     log.add_argument("note", help="what happened / what to change")
     log.set_defaults(run=cmd_log)
 
-    commands.add_parser("list", help="models, last verdict, last real-print result").set_defaults(run=cmd_list)
+    listing = commands.add_parser("list", help="models, last verdict, last real-print result")
+    listing.add_argument("query", nargs="*", help="only models whose name/first line contains every word")
+    listing.set_defaults(run=cmd_list)
     commands.add_parser("materials", help="filament/process presets usable in META").set_defaults(run=cmd_materials)
     commands.add_parser("profiles-sync", help="import your Bambu Studio user presets (macOS)").set_defaults(
         run=cmd_profiles_sync)

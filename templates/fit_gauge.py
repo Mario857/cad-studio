@@ -7,6 +7,7 @@ Sizes are the modelled diameters (no extra compensation added): that is what the
 TODO (agent): replace test_cutter() with the real mating feature (slot, nut trap, snap, ...), keep the
 gauge small (<= ~10 g, <= 15 min) and list the number -> size table in this docstring.
 Assumptions: none yet.
+Risks: a number printed on the block is misread, or the mate is tested cold/dirty: try the neighbours of the best size too.
 """
 
 from build123d import *

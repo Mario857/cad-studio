@@ -35,7 +35,8 @@ sparse_infill_density = "40%"
 top_shell_layers = "6"
 bottom_shell_layers = "5"
 
-# strength_*_mpa: typical printed tensile strength along layers (xy) / across layers (z) for the strength check.
+# strength_*_mpa: allowable BENDING stress for the strength check, along layers (xy) / across layers (z). For a straight pull
+# (rod, strap) they are too high: Bambu's PLA Basic data sheet gives 39 / 35 MPa tensile, solid and annealed.
 [materials.PLA]
 price_per_kg = 20  # EUR
 filament = "Bambu PLA Basic @BBL H2C"

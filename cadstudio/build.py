@@ -21,6 +21,7 @@ META_DEFAULTS = {
     "brim": "auto",
     "copies": 1,
     "mates": [],
+    "probes": [],  # functional probes, see probe.py
     "assembly": False,
     "status": None,  # draft | proto | validated (a PRINTLOG.md ending in `ok` implies validated)
 }
@@ -41,6 +42,7 @@ class BuildResult:
     notes: list[str] = field(default_factory=list)
     parts: list = field(default_factory=list)  # individual parts when build() returned a list
     pieces: list = field(default_factory=list)  # parts, or the solids of a single shape made of several
+    shape: object = None  # the whole build() result as one shape
 
 
 def load_module(name: str):
@@ -121,4 +123,4 @@ def build(name: str) -> BuildResult:
     if not pieces:
         solids = list(shape.solids())
         pieces = solids if len(solids) > 1 else []
-    return BuildResult(name, meta, stl, step, valid, volume, notes, parts, pieces)
+    return BuildResult(name, meta, stl, step, valid, volume, notes, parts, pieces, shape)

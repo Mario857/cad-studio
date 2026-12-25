@@ -15,11 +15,14 @@ PRINTLOG = "PRINTLOG.md"
 
 
 def log_ok(directory: Path) -> bool:
-    """True when PRINTLOG.md exists and its last non-empty line is `ok`."""
+    """True when the last PRINTLOG.md entry is an `ok` (`- <date> ok <note>`, or a bare line ending in ok)."""
     log = directory / PRINTLOG
     if not log.exists():
         return False
     lines = [l.strip().lower().rstrip(".!") for l in log.read_text().splitlines() if l.strip()]
+    entry = re.match(r"- \d{4}-\d{2}-\d{2} (ok|fail|tweak)\b", lines[-1]) if lines else None
+    if entry:
+        return entry.group(1) == "ok"
     return bool(lines) and (lines[-1] == "ok" or lines[-1].endswith(" ok") or lines[-1].endswith(": ok"))
 
 
@@ -80,6 +83,17 @@ def price_per_kg(material: str) -> float:
     cfg = settings()
     entry = cfg["materials"].get(str(material).upper(), {})
     return float(entry.get("price_per_kg", cfg.get("cost", {}).get("default_price_per_kg", 25)))
+
+
+def early_cost_check(name: str, meta: dict, estimated_grams: float) -> Check:
+    """Before slicing: is this first print big enough to deserve a test piece? (time is only known after slicing)"""
+    limit = settings().get("cost", {}).get("risk_grams", 40)
+    validated = effective_status(model_dir(name), meta.get("status")) == "validated"
+    facts = {"estimated_grams": round(estimated_grams)}
+    if estimated_grams >= limit and not validated:
+        return Check("cost", "WARN", f"~{estimated_grams:.0f} g estimated, first print risk: HIGH (>= {limit:g} g, never "
+                     "printed): offer a test piece of the critical feature first", facts)
+    return Check("cost", "OK", f"~{estimated_grams:.0f} g estimated (time and exact mass after slicing)", facts)
 
 
 def cost_check(name: str, meta: dict, checks: list[Check], sliced: Check) -> Check:

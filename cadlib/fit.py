@@ -1,7 +1,7 @@
 """Clearances tuned for a Bambu 0.4 mm nozzle (per side, mm)."""
 
 FIT = {
-    "press": 0.10,   # interference-ish, needs force
+    "press": 0.10,   # light push at best: this is still clearance. Real press fit: 0 to -0.05 per side, coupon first
     "snug": 0.15,    # hand-press, holds by friction
     "slide": 0.25,   # moves freely, little play
     "loose": 0.40,   # rattles, easy assembly

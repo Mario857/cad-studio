@@ -1,10 +1,11 @@
 """{{NAME}}: one-line description.
 
 Spec: what it is for, key dimensions, what it mates with.
-Dimensions: tag each MEASURED (given by user / a standard) or UNVERIFIED (guessed, from photo/memory).
-  e.g.  rod diameter 19.0  MEASURED;  frame lip 4.5  UNVERIFIED
+Dimensions: tag each one (see CLAUDE.md): MEASURED (user/print), STANDARD (source), DESIGN (free choice), UNVERIFIED (the rest).
+  e.g.  rod diameter 19.0  MEASURED;  screw M4  STANDARD;  plate 5.0  DESIGN;  frame lip 4.5  UNVERIFIED
 Assumptions: anything guessed (state it so it can be corrected).
 Risks: what breaks first in real use, and how the user will find out (e.g. "snap arm may crack at the root").
+Accept: 3-5 pass/fail tests on the real part (e.g. "slides onto the 19 mm rod by hand").
 """
 
 from build123d import *
@@ -17,7 +18,11 @@ META = dict(
     quality="standard",        # draft | standard | strong | fine
     standing=False,            # True if it must stand on its own in use (tip-over audit)
     loads=[],                  # extra masses in use: [dict(at=(x, y, z), grams=200)]
-    force=[],                  # strength check: [dict(at=(x, y, z), newtons=20, dir=(0, 0, -1))]
+    force=[],                  # strength check: [dict(at=(x, y, z), newtons=20, dir=(0, 0, -1),
+                               #   root=((x, y, z), (0, 1, 0)))]  root = point inside the loaded section + its normal
+    # What it must DO, tested on the geometry. One `hole` per screw along its real axis, `free` for driver access,
+    # `solid` across loaded roots: dict(kind="hole", a=(0, -1, 20), b=(0, 9, 20), d=4.0, what="wall screw")
+    probes=[],
     print_orientation="auto",  # or (rx, ry, rz) degrees applied to the model before printing
     supports="auto",           # auto | on | off
     brim="auto",               # auto | on | off

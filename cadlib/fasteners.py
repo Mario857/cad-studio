@@ -2,7 +2,7 @@
 
 from build123d import Align, Cone, Cylinder, Part, Pos, RegularPolygon, extrude
 
-from .fit import HOLE_COMPENSATION
+from .fit import _offset, hole_d
 
 DOWN = (Align.CENTER, Align.CENTER, Align.MAX)
 
@@ -18,35 +18,47 @@ METRIC = {
     "M8":   dict(clear=8.6, head_d=13.0, head_h=8.0, csk_d=16.6, nut_af=13.0, nut_h=6.5, insert_d=9.7, insert_h=8.0),
 }
 NUT_CLEARANCE = 0.3
+# Countersunk wood / chipboard screws (DIN 7505 heads 7/8/9/10 mm): what walls and furniture really get. bolt_hole(head="csk") only.
+WOOD = {
+    "W3.5": dict(clear=4.0, csk_d=7.6),
+    "W4":   dict(clear=4.5, csk_d=8.6),
+    "W4.5": dict(clear=5.0, csk_d=9.6),
+    "W5":   dict(clear=5.5, csk_d=10.6),
+}
 
 
 def spec(size: str) -> dict:
-    if size not in METRIC:
-        raise ValueError(f"unknown fastener {size!r}; options: {', '.join(METRIC)}")
-    return METRIC[size]
+    if size not in METRIC and size not in WOOD:
+        raise ValueError(f"unknown fastener {size!r}; options: {', '.join([*METRIC, *WOOD])}")
+    return METRIC.get(size) or WOOD[size]
 
 
 def bolt_hole(size: str, depth: float, head: str | None = "socket", head_depth: float | None = None) -> Part:
     """Through/blind clearance hole of `depth`; head = 'socket' (counterbore), 'csk' (countersink) or None."""
     s = spec(size)
-    cutter = Cylinder(s["clear"] / 2, depth, align=DOWN)
+    if size in WOOD and head == "socket":
+        raise ValueError(f"{size} is a countersunk wood screw: use head='csk' (or None)")
+    clear = s["clear"] + _offset("hole_offset")  # calibrated per material, see fit.py
+    cutter = Cylinder(clear / 2, depth, align=DOWN)
     if head == "socket":
         cutter += Cylinder(s["head_d"] / 2 + 0.3, head_depth or s["head_h"] + 0.2, align=DOWN)
     elif head == "csk":
-        sink = (s["csk_d"] - s["clear"]) / 2
-        cutter += Cone(s["clear"] / 2, s["csk_d"] / 2, sink, align=DOWN)
+        sink = (s["csk_d"] - clear) / 2
+        cutter += Cone(clear / 2, s["csk_d"] / 2, sink, align=DOWN)
     return cutter
 
 
 def nut_trap(size: str, depth: float | None = None, rotation: float = 0) -> Part:
-    """Hex pocket (flats along X by default); add `bolt_hole` for the shank."""
+    """Hex pocket (flats along X by default); add `bolt_hole` for the shank. ISO 4032 nuts can be 4.7 (M5) / 6.8 (M8)
+    high and nyloc nuts higher: pass `depth` for those."""
     s = spec(size)
     hexagon = RegularPolygon((s["nut_af"] + NUT_CLEARANCE) / 2, 6, major_radius=False, rotation=rotation)
     return Pos(0, 0, -(depth or s["nut_h"] + 0.3)) * extrude(hexagon, depth or s["nut_h"] + 0.3)
 
 
 def insert_hole(size: str, depth: float | None = None) -> Part:
-    """Blind hole for a heat-set insert, with a small lead-in chamfer and melt overflow room."""
+    """Blind hole for a SHORT heat-set insert, with a small lead-in chamfer and melt overflow room.
+    Standard-length inserts (CNC Kitchen M3 5.7, M4 8.1, M5 9.5 mm) stick out: pass depth = insert length + 1."""
     s = spec(size)
     hole_depth = depth or s["insert_h"] + 1.0
     return (
@@ -57,4 +69,4 @@ def insert_hole(size: str, depth: float | None = None) -> Part:
 
 def pin_hole(diameter: float, depth: float) -> Part:
     """Vertical hole that prints at `diameter`."""
-    return Cylinder((diameter + HOLE_COMPENSATION) / 2, depth, align=DOWN)
+    return Cylinder(hole_d(diameter) / 2, depth, align=DOWN)

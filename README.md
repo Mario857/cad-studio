@@ -11,6 +11,7 @@ free tools in this repo do the rest and hand back a ~10-line verdict:
 | mesh | watertight, winding, volume, size, stray bodies (more bodies than `build()` returns parts) |
 | walls | ray-cast wall thickness (fail < 0.6 mm, warn < 1.2 mm) |
 | fit | parts of one print that overlap, touch or sit < 0.2 mm apart (they would print fused); assembly overlaps, mate gaps |
+| probe | what the part must do, tested on the exact geometry: screw holes open, driver access free, loaded roots solid (`META probes`) |
 | use (gravity) | in-use tip-over angle incl. carried loads, weak side to widen |
 | orient (gravity) | searches stable resting poses for least support / overhang, best bed contact |
 | support | floating bodies, auto tree supports, auto brim for small/tall footprints |
@@ -27,7 +28,9 @@ free tools in this repo do the rest and hand back a ~10-line verdict:
    `preview.png` shows all views, `<name>.3mf` is the sliced print file
    (`git pull`, open it in Bambu Studio, press Print — it is already sliced for the H2C).
 
-Other commands: `/printed <name> ok|fail|tweak <note>` (log the real print result → lessons), `/tweak <name> <change>`, `/look <name>` (visual review, costs image tokens).
+Other skills: `/fromphoto <image>` (photo or sketch → fit gauge first), `/tweak <name> <change>`, `/printed <name> ok|fail|tweak <note>`
+(log the real print result → lessons), `/look <name>` (visual review, costs image tokens). Plain language works too:
+"the hook snapped" starts `/printed`.
 
 ## Locally
 
@@ -36,7 +39,8 @@ Other commands: `/printed <name> ok|fail|tweak <note>` (log the real print resul
 ./cad check my-part        # full pipeline (add --no-slice for fast iteration)
 ./cad preview my-part      # only the PNG
 ./cad render my-part       # Blender review sheet -> out/render.png (--cut z=12, --hero for out/hero.png)
-./cad list                 # models + last verdict
+./cad probe my-part "hole:0,-1,20>0,9,20:4"   # can a 4 mm screw pass from a to b? (also free: / solid:)
+./cad list [word]          # models + last verdict
 ./cad doctor               # toolchain status
 scripts/test-cloud-env.sh  # replay a fresh cloud session in Docker (x86_64 Ubuntu 24.04)
 ```
@@ -70,13 +74,13 @@ a 2-core cloud machine). `CAD_TEST_BLENDER=1 uv run pytest tests/test_render.py`
 
 ```
 cad                 entry point (uv run python -m cadstudio)
-cadstudio/          pipeline: build, mesh_check, gravity, slicer, preview, report; render + blender_scene (Blender sheet)
+cadstudio/          pipeline: build, mesh_check, probe, gravity, slicer, preview, report; render + blender_scene (Blender sheet)
 cadlib/             helpers for models: fasteners, fits, teardrops, ribs, labels
 config/printer.toml printer, plate, materials, qualities, audit thresholds
 models/<category>/<name>/      model.py + out/ (stl, step, 3mf, preview.png, report.md, render.png on demand)
 templates/model.py  scaffold for ./cad new
 scripts/            setup.sh (SessionStart), install-slicer.sh, test-cloud-env.sh
-.claude/            settings (model, hook, permissions) and /design /tweak /look commands
+.claude/            settings (model, hook, permissions) and skills/ (/design /fromphoto /tweak /look /printed)
 ```
 
 ## Changing printer setup
