@@ -7,6 +7,9 @@ then distil here. Entries marked (seed) are inferred from history, (geometry) ar
   upright plate it drilled inside the plate or missed it → use `wall_screw` + `screw_probes`, one pair per screw.
 - (geometry, 2026-12-25) A cut that misses the part removes nothing and raises no error: slots and holes that exist only in the
   code → treat a `cuts` WARN as a missing feature until shown harmless.
+- (geometry, 2026-12-25) 8 of 35 repaired parts passed every check and still failed in use: a washer that cannot enter, plates that roll
+  off one rail, cards held by nothing → probe with the real object's size, step by step, and name what holds it.
+- (geometry, 2026-12-25) `copies=N` printed N-1 parts until this date (slicer option counts the total) → compare the plate with the order.
 - (geometry, 2026-12-25) `Polygon` points in clockwise order make `extrude` go the other way (z -3..0, not 0..3), so the solid or
   cutter lands beside the part → list points counter-clockwise, or use `both=True`; check the bbox.
 - (geometry, 2026-12-25) guitar-wall-hanger: gusset in front of the bottom screw → `free` probe for the driver, not only the hole.

@@ -28,12 +28,17 @@ the range it offers, and an UNVERIFIED tag would keep the gauge itself from bein
 - every loaded root (hook to plate, arm to base): `solid` across the joint;
 - anything that slides in, swings or hangs: `free` along its path. A hook's tip must rise, so the load cannot slide off.
 
+Act out the use once, step by step: mount, insert, load, bump, take out. Probe each step with the size of the REAL object (the
+15 mm washer, not its nut; the 270 mm plate, not a small one), largest and smallest it must take. What holds the object: a stop
+or a measured squeeze? Friction alone is not an `Accept:`. State the largest size that fits, not the one you hoped for.
+
 Work out each axis from how the part is used, not from the cutter: a probe that repeats the cutter's mistake proves nothing.
 
 **4. Build.** Iterate `./cad check <name> --no-slice` (max 5). For assemblies set `assembly`/`mates`. Then read what PASS hides:
 - `mesh` bbox: the size you intended? A missing plate still passes.
 - `support`: "contact 0.0" or "tips at 0 deg" cannot be printed: choose a flat face yourself.
-- `strength`: every arm, hook and bracket load has its `root`; on a wall mount also check the plate just below the screws. Compare
+- `strength`: every arm, hook and bracket load has its `root` at the WEAKEST section (the neck of a handle, not its thick end); on
+  a wall mount also check the plate just below the screws. Compare
   the MPa once with 6*F*L/(b*h^2). Off by a factor → wrong load point, direction or root.
 - SKIP or an error has shown nothing. Do not report it as passed.
 - You dropped or shrank a feature the user asked for → that is a different design: say so.
@@ -43,7 +48,7 @@ Clean → open `out/preview.png` once: every feature the docstring names is ther
 **5. Independent review, before slicing.** Spawn ONE fresh subagent (Agent tool, general-purpose) with the paths of `model.py`
 and `out/report.md` and this instruction: "Act as a skeptical print-farm engineer. The docstring is a claim, not evidence.
 For each Accept line, check with `./cad probe <name> "hole|blind|free|solid:x,y,z>x,y,z:d"` using axes you derive yourself
-from how the part is used. Then list the top 5 ways it fails or wastes a print, citing lines. Do not edit files.
+from how the part is used and real object sizes: act out mounting, inserting, loading, removing. Then list the top 5 ways it fails or wastes a print, citing lines. Do not edit files.
 Reply <= 10 lines." No subagent available → do it yourself. Fix valid issues (one extra round), put the rest under
 `Risks:`, and add one docstring line, `Review: <what was checked>; <what was found>`; done by yourself →
 `Review: not independent; ...`.
