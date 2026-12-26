@@ -57,17 +57,17 @@ class Cut:
         return {"axis": self.axis, "at": self.at, "keep": self.keep}
 
 
-def runner() -> tuple[list[str], str] | None:
-    """Command prefix that runs blender_scene.py, plus a label; None when Blender cannot be driven here."""
+def runner(script: Path = SCENE_SCRIPT) -> tuple[list[str], str] | None:
+    """Command prefix that runs `script` in Blender, plus a label; None when Blender cannot be driven here."""
     binary = os.environ.get("CAD_BLENDER_BIN")
     if binary:
         if not Path(binary).exists():
             raise RenderError(f"CAD_BLENDER_BIN does not exist: {binary}")
-        return [binary, "-b", "--factory-startup", "--python-exit-code", "1", "-P", str(SCENE_SCRIPT), "--"], "blender"
+        return [binary, "-b", "--factory-startup", "--python-exit-code", "1", "-P", str(script), "--"], "blender"
     uv = shutil.which("uv")
     if uv:
         return [uv, "run", "--quiet", "--no-project", "--python", BPY_PYTHON, "--with", BPY_SPEC,
-                "python", str(SCENE_SCRIPT)], BPY_SPEC
+                "python", str(script)], BPY_SPEC
     return None
 
 
@@ -125,8 +125,9 @@ def write_npz(mesh: trimesh.Trimesh, labels: np.ndarray, path: Path) -> None:
              faces=np.asarray(mesh.faces, dtype=np.int32), body=labels)
 
 
-def run_blender(job: dict, work: Path) -> str:
-    found = runner()
+def run_blender(job: dict, work: Path, script: Path = SCENE_SCRIPT, outputs: list | None = None) -> str:
+    """Run `script` on `job`. Returns everything it printed; raises RenderError when it fails or an output is missing."""
+    found = runner(script)
     if found is None:
         raise RenderError("needs uv (fetches the bpy wheel) or CAD_BLENDER_BIN=<path to blender>")
     command, label = found
@@ -138,13 +139,14 @@ def run_blender(job: dict, work: Path) -> str:
         result = subprocess.run(command + [str(job_file)], capture_output=True, text=True, timeout=TIMEOUT_S, env=env)
     except subprocess.TimeoutExpired:
         raise RenderError(f"blender timed out after {TIMEOUT_S}s") from None
-    missing = [tile["out"] for tile in job["tiles"] if not Path(tile["out"]).exists()]
+    expected = outputs if outputs is not None else [tile["out"] for tile in job["tiles"]]
+    missing = [path for path in expected if not Path(path).exists()]
     if result.returncode != 0 or "@@DONE@@" not in result.stdout or missing:
         log = work / "blender.log"
         log.write_text(result.stdout + "\n" + result.stderr)
         lines = [l for l in (result.stderr + result.stdout).splitlines() if "Error" in l or "error" in l]
         raise RenderError(f"{label} exit {result.returncode}: {(lines[-1] if lines else 'no output')[-200:]} (log: {log})")
-    return result.stdout.split("@@DONE@@", 1)[1].strip().splitlines()[0]
+    return result.stdout
 
 
 def font(size: int):

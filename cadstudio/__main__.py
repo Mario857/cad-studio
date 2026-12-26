@@ -190,6 +190,11 @@ def run_check(name: str, do_slice: bool, do_preview: bool, do_sweep: bool = Fals
 
         report.add(sweep_check(name))
 
+    from .detail import stale_check
+
+    if stale := stale_check(name):
+        report.add(stale)
+
     if do_preview:
         from .preview import render
 
@@ -392,6 +397,24 @@ def cmd_render(args) -> int:
     return 0
 
 
+def cmd_detail(args) -> int:
+    """Optional second step: a textured or sculpted version in Blender -> out/<name>-<look>.3mf (see detail.py)."""
+    from .build import BuildError
+    from .detail import DetailError, detail
+    from .probe import ProbeError
+    from .render import RenderError
+
+    try:
+        reports = detail(args.name, args.look, do_slice=not args.no_slice, do_picture=not args.no_picture)
+    except (BuildError, DetailError, ProbeError, RenderError) as error:
+        print(f"detail FAIL: {error}")
+        return 1
+    for report in reports:
+        report.files = {label: rel(Path(path)) for label, path in report.files.items()}
+        print(report.terminal())
+    return 1 if any(report.verdict == "FAIL" for report in reports) else 0
+
+
 def last_result(path: Path, cache: dict) -> tuple[str, str]:
     """(verdict, ready) from report.json, or from the last recheck when the report is older than model or audit."""
     name = model_key(path.parent)
@@ -551,6 +574,13 @@ def main() -> int:
     render.add_argument("--samples", type=int, default=24, help="Cycles samples per tile (default 24)")
     render.set_defaults(run=cmd_render)
 
+    detailed = commands.add_parser("detail", help="optional: textured/sculpted version in Blender, from the model's detail.py")
+    detailed.add_argument("name")
+    detailed.add_argument("--look", action="append", metavar="NAME", help="only this look (repeatable; default: all LOOKS)")
+    detailed.add_argument("--no-slice", action="store_true", help="skip slicing while iterating")
+    detailed.add_argument("--no-picture", action="store_true", help="skip out/detail.png (plain next to detailed)")
+    detailed.set_defaults(run=cmd_detail)
+
     log = commands.add_parser("log", help="record a real print result (ok | fail | tweak)")
     log.add_argument("name")
     log.add_argument("result", choices=["ok", "fail", "tweak"])
@@ -562,7 +592,7 @@ def main() -> int:
     listing.set_defaults(run=cmd_list)
     materials = commands.add_parser("materials", help="filament/process presets usable in META")
     materials.set_defaults(run=cmd_materials)
-    for command in (check, recheck, preview, render, materials):
+    for command in (check, recheck, preview, render, detailed, materials):
         command.add_argument("--printer", metavar="NAME", help="printer to check for (default: config)")
     commands.add_parser("profiles-sync", help="import your Bambu Studio user presets (macOS)").set_defaults(
         run=cmd_profiles_sync)

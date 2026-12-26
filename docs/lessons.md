@@ -10,6 +10,12 @@ then distil here. Entries marked (seed) are inferred from history, (geometry) ar
 - (geometry, 2026-12-25) 8 of 35 repaired parts passed every check and still failed in use: a washer that cannot enter, plates that roll
   off one rail, cards held by nothing → probe with the real object's size, step by step, and name what holds it.
 - (geometry, 2026-12-25) `copies=N` printed N-1 parts until this date (slicer option counts the total) → compare the plate with the order.
+- (user, 2026-12-26) 41 models said `supports="off"` although the check found areas that need them, and were sliced without → "off" now
+  counts only with `unsupported="why"`; closed insides: `supports="plate"`, because supports in there cannot be taken out.
+- (geometry, 2026-12-26) Nostrils carved deeper than the wall opened the piggy bank's inside; mesh, walls and slice were all fine →
+  after any carving compare the number of through holes (`holes` check of `./cad detail`).
+- (geometry, 2026-12-26) `supports="plate"` still let trees grow through a belly hole up to a flat roof ridge → end inner ceilings in a
+  sharp ridge at 45 deg (`k.hollow` does), and above any opening in the floor no flat ceiling.
 - (geometry, 2026-12-25) `Polygon` points in clockwise order make `extrude` go the other way (z -3..0, not 0..3), so the solid or
   cutter lands beside the part → list points counter-clockwise, or use `both=True`; check the bbox.
 - (geometry, 2026-12-25) guitar-wall-hanger: gusset in front of the bottom screw → `free` probe for the driver, not only the hole.
