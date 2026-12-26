@@ -1,4 +1,4 @@
-# outdoor/emergency-info-tag — PASS (4 warn)
+# emergency-info-tag — PASS (4 warn)
 
 ready to print: no — spec, strength (audit v6)
 

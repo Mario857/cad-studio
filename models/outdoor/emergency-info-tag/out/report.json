@@ -1,5 +1,5 @@
 {
- "model": "outdoor/emergency-info-tag",
+ "model": "emergency-info-tag",
  "verdict": "PASS",
  "ready": false,
  "open": [
@@ -7,7 +7,7 @@
   "strength"
  ],
  "audit_version": 6,
- "source": "400eabbc4739e78a",
+ "source": "2e73729f1ff783b7",
  "checks": [
   {
    "name": "build",

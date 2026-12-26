@@ -70,8 +70,12 @@ def build() -> Part:
     for i, t in enumerate(LINES):
         txt = label(t, size=TEXT_SIZE, depth=TEXT_H + 0.01)
         bb = txt.bounding_box()
-        if bb.size.X > max_w:
-            raise ValueError(f"text line {t!r} is {bb.size.X:.1f} mm wide, max {max_w:.1f} mm - shorten it")
+        if bb.size.X > max_w:  # letters are wider in some fonts: shrink the line, but keep it readable
+            size = TEXT_SIZE * max_w / bb.size.X * 0.99
+            if size < 4:
+                raise ValueError(f"text line {t!r} is {bb.size.X:.1f} mm wide, max {max_w:.1f} mm - shorten it")
+            txt = label(t, size=size, depth=TEXT_H + 0.01)
+            bb = txt.bounding_box()
         y = y0 - i * LINE_PITCH
         tag += Pos(cx - bb.center().X, y - bb.center().Y, THICK - 0.01) * txt
     return tag
