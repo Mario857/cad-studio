@@ -9,8 +9,8 @@ coin in the cross slot. Emptying hole 37 mm clear.
 
 MEASURE BEFORE PRINTING: €2 coin 25.75 mm diameter, 2.20 mm thick (SLOT_L / SLOT_W).
 Assumptions: radial thread clearance THREAD_CLEAR suits ABS at 0.2 mm layers; if tight,
-raise it 0.1. Supports off: the ~3 cm2 the audit lists are thread run-out ledges, 4 mm nostril
-tops and 3.2 mm coin-slot bridges, all fine unsupported. 2 bodies = pig + plug (intended). Capacity ~0.6 l (≈ €1000 in €2 coins). Plug printed alongside (flange down).
+raise it 0.1. Supports only from the bed (plug recess); thread run-out ledges, 4 mm nostril tops and
+3.2 mm coin-slot bridges print without. 2 bodies = pig + plug (intended). Capacity ~0.6 l (≈ €1000 in €2 coins). Plug printed alongside (flange down).
 """
 
 from build123d import *
@@ -24,7 +24,7 @@ META = dict(
     standing=True,
     loads=[dict(at=(-5, 0, 20), grams=600)],   # coins pile on the belly
     print_orientation="auto",
-    supports="off",
+    supports="plate",           # recess and snout from the bed; never inside, where they could not be taken out
     brim="auto",
 )
 

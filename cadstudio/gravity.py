@@ -13,7 +13,7 @@ from shapely.geometry import MultiPoint, Point
 from shapely.ops import nearest_points
 
 from .config import audit_cfg, printer_cfg
-from .mesh_check import split_bodies
+from .mesh_check import first_hits, split_bodies
 from .report import RANK, Check
 
 CONTACT_TOL_MM = 0.05
@@ -64,6 +64,7 @@ class PrintPlan:
     brim: bool
     mesh: trimesh.Trimesh
     candidates: list[Orientation] = field(default_factory=list)
+    plate_only: bool = False  # supports may stand on the bed only, never on or inside the part
 
 
 def axis_name(vector: np.ndarray) -> str:
@@ -183,6 +184,17 @@ def midair_starts(mesh: trimesh.Trimesh) -> list[np.ndarray]:
     return starts
 
 
+def buried_support_cm2(placed: trimesh.Trimesh) -> float:
+    """Area that needs support but has the part itself below it, not the bed: supports there are hard or impossible to remove."""
+    down = -placed.face_normals[:, 2] > math.cos(math.radians(audit_cfg()["support_deg"]))
+    faces = np.flatnonzero(down & (placed.triangles_center[:, 2] > FIRST_LAYER_MM))
+    if not len(faces):
+        return 0.0
+    origins = placed.triangles_center[faces] - (0, 0, 1e-3)
+    _, hit = first_hits(placed, origins, np.tile((0.0, 0.0, -1.0), (len(faces), 1)))
+    return float(placed.area_faces[faces[np.unique(hit)]].sum() / 100)
+
+
 def held_tip_deg(mesh: trimesh.Trimesh, supports: bool, brim: bool) -> float:
     """Tip angle on the bed when the brim and the supported faces widen the footprint."""
     from .slicer import BRIM_WIDTH_MM
@@ -294,7 +306,14 @@ def plan_print(mesh: trimesh.Trimesh, meta: dict) -> tuple[PrintPlan, list[Check
 
     placed = mesh.copy()
     placed.apply_transform(chosen.transform)
-    supports = {"on": True, "off": False}.get(meta["supports"], chosen.support_cm2 > cfg["auto_support_cm2"])
+    wanted, reason = meta["supports"], meta.get("unsupported")
+    needed = chosen.support_cm2 > cfg["auto_support_cm2"]
+    starts = [] if wanted == "on" or chosen.floating else midair_starts(placed)
+    # "off" is a hope, not a fact: where material would be printed in the air it counts only with a stated reason.
+    overruled = wanted == "off" and not reason and (needed or bool(starts))
+    supports = wanted == "on" or overruled or (wanted != "off" and (needed or bool(starts)))
+    buried = buried_support_cm2(placed) if needed and wanted != "on" else 0.0
+    plate_only = supports and wanted != "on" and (wanted != "auto" or buried <= cfg["auto_support_cm2"])
     footprint = min(placed.extents[0], placed.extents[1])
     tall = placed.extents[2] / max(footprint, 1e-6) > 4
     brim = {"on": True, "off": False}.get(meta["brim"], chosen.contact_cm2 < cfg["brim_below_cm2"] or tall)
@@ -318,13 +337,17 @@ def plan_print(mesh: trimesh.Trimesh, meta: dict) -> tuple[PrintPlan, list[Check
         support_status = "FAIL"
         support_note = (f"{chosen.floating} of {len(bodies)} bodies float{'s' if chosen.floating == 1 else ''} above the bed "
                         f"(supports {'auto-on' if supports else 'off'}): loose piece or missing union")
-    elif chosen.support_cm2 > cfg["auto_support_cm2"] and not supports:
-        support_status = "WARN"
-        support_note += f"; {chosen.support_cm2:.1f} cm2 needs support but supports=off"
     elif supports:
         support_status = "WARN"
-        support_note += f" for {chosen.support_cm2:.1f} cm2 — redesign (chamfers <=45 deg, teardrops) to avoid"
-    if not supports and not chosen.floating and (starts := midair_starts(placed)):
+        support_note += f" for {chosen.support_cm2:.1f} cm2" + (", from the bed only" if plate_only else "")
+        support_note += ("; META says off, overruled: redesign, or state unsupported=\"why it prints without\"" if overruled
+                         else " — redesign (chamfers <=45 deg, teardrops) to avoid")
+        if starts:
+            support_note += f"; {len(starts)} region(s) start in mid-air"
+    elif needed:
+        support_status = "WARN"
+        support_note += f"; {chosen.support_cm2:.1f} cm2 left unsupported: {reason}"
+    if starts and not supports:
         where = ", ".join(f"{v:.0f}" for v in starts[0])
         support_note += f"; {len(starts)} region(s) start in mid-air with supports off, first at bed ({where})"
         support_status = "WARN"
@@ -333,4 +356,8 @@ def plan_print(mesh: trimesh.Trimesh, meta: dict) -> tuple[PrintPlan, list[Check
         support_note += f"; {pose_note}"
         support_status = max(support_status, pose_status, key=RANK.__getitem__)
     checks.append(Check("support", support_status, support_note, {"supports": supports, "brim": brim}))
-    return PrintPlan(chosen, supports, brim, placed, candidates), checks
+    if overruled and buried > cfg["auto_support_cm2"]:
+        checks.append(Check("inside", "WARN", f"{buried:.1f} cm2 hangs over the part itself, where supports from the bed do not "
+                            "reach: slope it 45 deg; or set supports=\"plate\" (short bridges, prints without) or \"on\" (you can "
+                            "reach in and remove them)"))
+    return PrintPlan(chosen, supports, brim, placed, candidates, plate_only), checks

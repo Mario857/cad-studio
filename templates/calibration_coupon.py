@@ -23,7 +23,7 @@ Loads: none, it is only measured.
 Risks: the 0.4 mm wall and the 60 deg overhang may print badly, which is a result and not a fault. Measuring the first
   layer reads too tight (elephant foot): measure holes from the top face.
 Accept: every number is readable; after recording the offsets a second print measures within 0.1 mm of nominal.
-Intended WARNs: "needs support but supports=off" (overhangs and bridges are what is tested) and thin walls
+Intended WARNs: "left unsupported" (overhangs and bridges are what is tested) and thin walls
 (the 1.2 mm plate and the 0.4-1.0 mm test walls).
 """
 
@@ -40,6 +40,7 @@ META = dict(
     loads=[],
     print_orientation=(0, 0, 0),
     supports="off",
+    unsupported="overhangs and bridges are what is tested",
     brim="off",
 )
 
