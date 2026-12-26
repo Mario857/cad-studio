@@ -1,6 +1,13 @@
 {
- "model": "cat-scratcher-frame",
+ "model": "pet/cat-scratcher-frame",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec",
+  "strength"
+ ],
+ "audit_version": 6,
+ "source": "1f00474beef21024",
  "checks": [
   {
    "name": "build",
@@ -16,6 +23,8 @@
     "watertight": true,
     "winding_ok": true,
     "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
     "volume_cm3": 218.82,
     "triangles": 27356,
     "bbox_mm": [
@@ -23,6 +32,14 @@
      315.5,
      75.4
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -35,6 +52,21 @@
     "area_pct_below_fail": 0.0,
     "area_pct_below_warn": 0.0
    }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "probe",
+   "status": "SKIP",
+   "summary": "no META probes declared",
+   "facts": {}
   },
   {
    "name": "use",
@@ -64,10 +96,25 @@
   {
    "name": "support",
    "status": "WARN",
-   "summary": "supports off, brim on; 5.6 cm2 needs support but supports=off",
+   "summary": "supports off, brim on; 5.6 cm2 left unsupported: 12.7 mm bridges over the foot recesses",
    "facts": {
     "supports": false,
     "brim": true
+   }
+  },
+  {
+   "name": "strength",
+   "status": "WARN",
+   "summary": "~18.4 MPa peak vs 38 MPa XY (along layers), safety factor ~2.1 near [0.0, 159.6, 2.7] [rough beam estimate, solid section] \u2014 a guess at where it breaks: declare root= on the load, or justify by hand calculation",
+   "facts": {
+    "stress_mpa": 18.4,
+    "allowed_mpa": 38.0,
+    "safety_factor": 2.07,
+    "at_xyz": [
+     0.0,
+     159.6,
+     2.7
+    ]
    }
   },
   {
@@ -75,17 +122,30 @@
    "status": "OK",
    "summary": "6h02m, 212.5 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 21724,
+    "seconds": 21722,
     "grams": 212.5,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "objects": 1,
+    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~212 g, 362 min, ~EUR 4.67; first print risk: HIGH; offer a test piece of the critical feature first",
+   "facts": {
+    "grams": 212.5,
+    "minutes": 362,
+    "price": 4.67,
+    "risk": "HIGH"
    }
   }
  ],
  "files": {
-  "stl": "models/cat-scratcher-frame/out/cat-scratcher-frame.stl",
-  "step": "models/cat-scratcher-frame/out/cat-scratcher-frame.step",
-  "print": "models/cat-scratcher-frame/out/cat-scratcher-frame.3mf",
-  "preview": "models/cat-scratcher-frame/out/preview.png"
+  "stl": "models/pet/cat-scratcher-frame/out/cat-scratcher-frame.stl",
+  "step": "models/pet/cat-scratcher-frame/out/cat-scratcher-frame.step",
+  "print": "models/pet/cat-scratcher-frame/out/cat-scratcher-frame.3mf",
+  "preview": "models/pet/cat-scratcher-frame/out/preview.png"
  }
 }

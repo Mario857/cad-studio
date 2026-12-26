@@ -149,6 +149,7 @@ META = dict(
     # WARN accepted: the only "support" area (~0.6 cm2) is the two 7 mm hex nut-trap
     # ceilings in the tray floor - short bridges that print clean. 3 bodies = 3 parts.
     supports="off",
+    unsupported="8 mm bridges over the nut traps",
     brim="auto",
 )
 

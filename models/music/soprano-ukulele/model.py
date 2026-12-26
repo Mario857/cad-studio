@@ -247,6 +247,7 @@ META = dict(
     # WARN accepted: ~1.1 cm2 "support" = ceilings of the 4 heat-set insert holes
     # (Ø5.6-6.4 mm, bridge fine). Several bodies = 4 separate parts by design.
     supports="off",
+    unsupported="bridges up to 7 mm over nut traps and screw seats",
     brim="on",  # 240 mm-tall body on a 68x58 mm tail: brim for bed adhesion
 )
 

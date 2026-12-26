@@ -147,7 +147,8 @@ META = dict(
     standing=False,  # held on the lap; not free-standing
     loads=[dict(at=(0.0, 77.0, 420.0), grams=41000)],  # total string tension on the yoke
     print_orientation=(90, 0, 0),  # every part flat: string axis (Z in use) along layers
-    supports="off",  # only flagged areas are <=9 mm bridges over nut traps / dowel holes on the bed face
+    supports="off",
+    unsupported="bridges up to 9 mm over nut traps and dowel holes",
     brim="on",  # large flat ABS parts: brim against warping
 )
 

@@ -87,7 +87,8 @@ META = dict(
         dict(**PRY, root=((0, PLATE_T + 0.2, CAP_Z - 4), (0, 1, 0))),  # hood meets plate
     ],
     print_orientation=(0, 90, 0),
-    supports="off",  # the 0.6 cm2 the check reports is the roof of the 5 mm screw holes, lying as printed: short bridges
+    supports="off",
+    unsupported="roofs of the 5 mm screw holes, bridges under 3 mm",
     brim="auto",
     probes=[
         *screw_probes(*TOP, what="top screw"),

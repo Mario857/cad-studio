@@ -1,6 +1,14 @@
 {
- "model": "lyre-10",
+ "model": "music/lyre-10",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec",
+  "probe",
+  "strength"
+ ],
+ "audit_version": 6,
+ "source": "65880748dcd90540",
  "checks": [
   {
    "name": "build",
@@ -16,6 +24,8 @@
     "watertight": true,
     "winding_ok": true,
     "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
     "volume_cm3": 865.5,
     "triangles": 7708,
     "bbox_mm": [
@@ -23,6 +33,14 @@
      84.0,
      270.0
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -34,6 +52,23 @@
     "median_mm": 23.0,
     "area_pct_below_fail": 0.0,
     "area_pct_below_warn": 0.0
+   }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "probe",
+   "status": "WARN",
+   "summary": "has screw/pin holes but no META probes: nothing proves they are open; add one `hole` (insert: `blind`, keyhole: `slot`) probe per screw",
+   "facts": {
+    "missing": true
    }
   },
   {
@@ -54,10 +89,25 @@
   {
    "name": "support",
    "status": "WARN",
-   "summary": "supports off, brim on; 1.3 cm2 needs support but supports=off",
+   "summary": "supports off, brim on; 1.3 cm2 left unsupported: bridges up to 9 mm over nut traps and dowel holes",
    "facts": {
     "supports": false,
     "brim": true
+   }
+  },
+  {
+   "name": "strength",
+   "status": "WARN",
+   "summary": "~63.4 MPa peak vs 38 MPa XY (along layers), safety factor ~0.6 near [260.9, 27.9, 3.0] [rough beam estimate, solid section] \u2014 a guess at where it breaks: declare root= on the load, or justify by hand calculation",
+   "facts": {
+    "stress_mpa": 63.42,
+    "allowed_mpa": 38.0,
+    "safety_factor": 0.6,
+    "at_xyz": [
+     260.9,
+     27.9,
+     3.0
+    ]
    }
   },
   {
@@ -65,17 +115,30 @@
    "status": "OK",
    "summary": "16h46m, 502.1 g (Guitar Core ABS+ 0.20mm @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 60380,
+    "seconds": 60371,
     "grams": 502.1,
     "warnings": [],
-    "preset": "Guitar Core ABS+ 0.20mm @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "objects": 0,
+    "preset": "Guitar Core ABS+ 0.20mm @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~502 g, 1006 min, ~EUR 11.05; first print risk: HIGH; offer a test piece of the critical feature first",
+   "facts": {
+    "grams": 502.1,
+    "minutes": 1006,
+    "price": 11.05,
+    "risk": "HIGH"
    }
   }
  ],
  "files": {
-  "stl": "models/lyre-10/out/lyre-10.stl",
-  "step": "models/lyre-10/out/lyre-10.step",
-  "print": "models/lyre-10/out/lyre-10.3mf",
-  "preview": "models/lyre-10/out/preview.png"
+  "stl": "models/music/lyre-10/out/lyre-10.stl",
+  "step": "models/music/lyre-10/out/lyre-10.step",
+  "print": "models/music/lyre-10/out/lyre-10.3mf",
+  "preview": "models/music/lyre-10/out/preview.png"
  }
 }

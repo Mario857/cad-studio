@@ -10,10 +10,8 @@ Assumptions:
 - Felt pad: standard 28 mm round self-adhesive pad, ~3 mm thick, so it protrudes ~1 mm
   below the rim (FELT_DEPTH 2 mm recess as specified). Recess dia has 0.4 mm loose fit.
 - Socket depth 12 mm is enough grip for a press fit; wall 2.4 mm (6 perimeters).
-- Printed in use orientation (felt recess on the bed side): the recess ceiling is a short
-  bridge only 2 mm above the bed; the slicer bridges it, it is hidden under the felt.
-  The audit's support WARN for that ceiling is accepted on purpose (supports=off): supports
-  in a 2 mm pocket would be unremovable, and any bridge sag is covered by the felt.
+- Printed in use orientation (felt recess on the bed side). The recess ceiling spans 28 mm, more than the 15 mm a bridge
+  can do, so it gets a 2 mm high support from the bed; peel it out of the open recess. The felt covers the marks.
 """
 
 from build123d import *
@@ -26,7 +24,7 @@ META = dict(
     standing=False,
     loads=[],
     print_orientation="auto",
-    supports="off",            # only overhang is the 2 mm-high felt-recess ceiling: bridged, hidden under felt
+    supports="plate",          # felt-recess ceiling spans 28 mm (limit 15), 2 mm above the bed: peel the support out
     brim="auto",
     copies=4,
 )

@@ -1,6 +1,13 @@
 {
- "model": "spend-save-give-bank",
+ "model": "money/spend-save-give-bank",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec",
+  "assembled"
+ ],
+ "audit_version": 6,
+ "source": "ac18a922a7601e44",
  "checks": [
   {
    "name": "build",
@@ -10,12 +17,14 @@
   },
   {
    "name": "mesh",
-   "status": "WARN",
-   "summary": "283.56 cm3, bbox 192x124x122 mm, 4 body, 13698 tris \u2014 4 separate bodies (intended?)",
+   "status": "OK",
+   "summary": "283.56 cm3, bbox 192x124x122 mm, 4 body, 13698 tris",
    "facts": {
     "watertight": true,
     "winding_ok": true,
     "bodies": 4,
+    "declared": 4,
+    "cavities": 0,
     "volume_cm3": 283.56,
     "triangles": 13698,
     "bbox_mm": [
@@ -23,6 +32,14 @@
      124.0,
      122.0
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -40,6 +57,33 @@
      44.2
     ]
    }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "4 parts print separately, all > 0.2 mm apart",
+   "facts": {}
+  },
+  {
+   "name": "probe",
+   "status": "SKIP",
+   "summary": "no META probes declared",
+   "facts": {}
+  },
+  {
+   "name": "assembled",
+   "status": "WARN",
+   "summary": "4 parts and no use pose: add assembled() (docs/kits.md), or loose_set=True if they are never joined",
+   "facts": {}
   },
   {
    "name": "use",
@@ -60,7 +104,7 @@
   {
    "name": "orient",
    "status": "OK",
-   "summary": "as modeled: support 0.6 cm2, overhang 152.3 cm2, contact 112.0 cm2, h 122 mm [next: top down 1057.8; stable face 1467.1]",
+   "summary": "as modeled: support 0.6 cm2, overhang 152.3 cm2, contact 112.0 cm2, h 122 mm [next: stable face 11467.1; +Y down 101893.8]",
    "facts": {
     "chosen": "as modeled",
     "score": 229.89
@@ -69,28 +113,56 @@
   {
    "name": "support",
    "status": "WARN",
-   "summary": "supports off, brim on; 0.6 cm2 needs support but supports=off",
+   "summary": "supports off, brim on; 0.6 cm2 left unsupported: undersides of raised letters, 0.6 mm",
    "facts": {
     "supports": false,
     "brim": true
    }
   },
   {
+   "name": "strength",
+   "status": "OK",
+   "summary": "~0.0 MPa peak vs 18 MPa Z (across layers), safety factor ~880.7 near [-0.6, -0.0, 120.1] [rough beam estimate, solid section] \u2014 too high to mean much: declare root= on the load to check the section that carries it",
+   "facts": {
+    "stress_mpa": 0.02,
+    "allowed_mpa": 18.0,
+    "safety_factor": 880.74,
+    "at_xyz": [
+     -0.6,
+     -0.0,
+     120.1
+    ]
+   }
+  },
+  {
    "name": "slice",
    "status": "OK",
-   "summary": "6h49m, 205.1 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
+   "summary": "6h50m, 205.1 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 24558,
+    "seconds": 24626,
     "grams": 205.1,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "objects": 0,
+    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~205 g, 410 min, ~EUR 4.51; first print risk: HIGH; offer a test piece of the critical feature first",
+   "facts": {
+    "grams": 205.1,
+    "minutes": 410,
+    "price": 4.51,
+    "risk": "HIGH"
    }
   }
  ],
  "files": {
-  "stl": "models/spend-save-give-bank/out/spend-save-give-bank.stl",
-  "step": "models/spend-save-give-bank/out/spend-save-give-bank.step",
-  "print": "models/spend-save-give-bank/out/spend-save-give-bank.3mf",
-  "preview": "models/spend-save-give-bank/out/preview.png"
+  "stl": "models/money/spend-save-give-bank/out/spend-save-give-bank.stl",
+  "step": "models/money/spend-save-give-bank/out/spend-save-give-bank.step",
+  "print": "models/money/spend-save-give-bank/out/spend-save-give-bank.3mf",
+  "preview": "models/money/spend-save-give-bank/out/preview.png"
  }
 }

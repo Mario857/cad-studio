@@ -26,6 +26,7 @@ META = dict(
     loads=[],
     print_orientation="auto",
     supports="off",
+    unsupported="thread-start ledges under 1 mm wide",
     brim="auto",
 )
 

@@ -31,7 +31,8 @@ META = dict(
     standing=False,            # sections print separately; assembled tip check done by hand
     loads=[],
     print_orientation="auto",
-    supports="off",            # only <=1.7 mm ledges remain (raised digits, bayonet groove)
+    supports="off",
+    unsupported="undersides of raised digits, 0.6 mm, and 3.4 mm cap-slot bridges",
     brim="on",                 # ABS, tall slender sections
 )
 

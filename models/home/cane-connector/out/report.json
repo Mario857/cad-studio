@@ -1,12 +1,13 @@
 {
- "model": "cane-connector",
+ "model": "home/cane-connector",
  "verdict": "PASS",
  "ready": false,
  "open": [
-  "spec"
+  "spec",
+  "strength"
  ],
- "audit_version": 2,
- "source": "abda2ee77a536e6f",
+ "audit_version": 6,
+ "source": "cee850e3b84186b6",
  "checks": [
   {
    "name": "build",
@@ -79,6 +80,12 @@
    "facts": {}
   },
   {
+   "name": "assembled",
+   "status": "SKIP",
+   "summary": "loose_set: 6 parts declared as used on their own",
+   "facts": {}
+  },
+  {
    "name": "use",
    "status": "SKIP",
    "summary": "not free-standing (META standing=False)",
@@ -96,7 +103,7 @@
   {
    "name": "support",
    "status": "WARN",
-   "summary": "supports off, brim off; 1.4 cm2 needs support but supports=off; 12 region(s) start in mid-air with supports off, first at bed (208, -9, 40)",
+   "summary": "supports off, brim off; 1.4 cm2 left unsupported: grip ribs and slits, ledges under 1 mm; 12 region(s) start in mid-air with supports off, first at bed (208, -9, 40)",
    "facts": {
     "supports": false,
     "brim": false
@@ -104,7 +111,7 @@
   },
   {
    "name": "strength",
-   "status": "SKIP",
+   "status": "WARN",
    "summary": "nobody said what this part carries: declare META force/loads with root=, or write a `Loads:` line in the docstring (\"Loads: none\" is an answer)",
    "facts": {}
   },
@@ -113,7 +120,7 @@
    "status": "OK",
    "summary": "12h27m, 296.5 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 44829,
+    "seconds": 44826,
     "grams": 296.5,
     "warnings": [],
     "objects": 2,

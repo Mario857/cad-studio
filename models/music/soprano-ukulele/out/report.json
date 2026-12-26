@@ -1,6 +1,15 @@
 {
- "model": "soprano-ukulele",
+ "model": "music/soprano-ukulele",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec",
+  "probe",
+  "assembled",
+  "strength"
+ ],
+ "audit_version": 6,
+ "source": "ba5bf08dcc00484c",
  "checks": [
   {
    "name": "build",
@@ -10,12 +19,14 @@
   },
   {
    "name": "mesh",
-   "status": "WARN",
-   "summary": "896.16 cm3, bbox 224x315.5x240 mm, 4 body, 10408 tris \u2014 4 separate bodies (intended?)",
+   "status": "OK",
+   "summary": "896.16 cm3, bbox 224x315.5x240 mm, 4 body, 10408 tris",
    "facts": {
     "watertight": true,
     "winding_ok": true,
     "bodies": 4,
+    "declared": 4,
+    "cavities": 0,
     "volume_cm3": 896.16,
     "triangles": 10408,
     "bbox_mm": [
@@ -23,6 +34,14 @@
      315.5,
      240.0
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -42,6 +61,35 @@
    }
   },
   {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "4 parts print separately, all > 0.2 mm apart",
+   "facts": {}
+  },
+  {
+   "name": "probe",
+   "status": "WARN",
+   "summary": "has screw/pin holes but no META probes: nothing proves they are open; add one `hole` (insert: `blind`, keyhole: `slot`) probe per screw",
+   "facts": {
+    "missing": true
+   }
+  },
+  {
+   "name": "assembled",
+   "status": "WARN",
+   "summary": "4 parts and no use pose: add assembled() (docs/kits.md), or loose_set=True if they are never joined",
+   "facts": {}
+  },
+  {
    "name": "use",
    "status": "SKIP",
    "summary": "not free-standing (META standing=False)",
@@ -59,10 +107,25 @@
   {
    "name": "support",
    "status": "WARN",
-   "summary": "supports off, brim on; 1.1 cm2 needs support but supports=off",
+   "summary": "supports off, brim on; 1.1 cm2 left unsupported: bridges up to 7 mm over nut traps and screw seats",
    "facts": {
     "supports": false,
     "brim": true
+   }
+  },
+  {
+   "name": "strength",
+   "status": "WARN",
+   "summary": "~33296.8 MPa peak vs 38 MPa XY (along layers), safety factor ~0.0 near [22.8, 62.4, 8.5] [rough beam estimate, solid section] \u2014 a guess at where it breaks: declare root= on the load, or justify by hand calculation",
+   "facts": {
+    "stress_mpa": 33296.84,
+    "allowed_mpa": 38.0,
+    "safety_factor": 0.0,
+    "at_xyz": [
+     22.8,
+     62.4,
+     8.5
+    ]
    }
   },
   {
@@ -70,17 +133,30 @@
    "status": "OK",
    "summary": "16h19m, 478.6 g (Guitar Core ABS+ 0.20mm @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 58741,
+    "seconds": 58716,
     "grams": 478.6,
     "warnings": [],
-    "preset": "Guitar Core ABS+ 0.20mm @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "objects": 1,
+    "preset": "Guitar Core ABS+ 0.20mm @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~479 g, 979 min, ~EUR 10.53; first print risk: HIGH; offer a test piece of the critical feature first",
+   "facts": {
+    "grams": 478.6,
+    "minutes": 979,
+    "price": 10.53,
+    "risk": "HIGH"
    }
   }
  ],
  "files": {
-  "stl": "models/soprano-ukulele/out/soprano-ukulele.stl",
-  "step": "models/soprano-ukulele/out/soprano-ukulele.step",
-  "print": "models/soprano-ukulele/out/soprano-ukulele.3mf",
-  "preview": "models/soprano-ukulele/out/preview.png"
+  "stl": "models/music/soprano-ukulele/out/soprano-ukulele.stl",
+  "step": "models/music/soprano-ukulele/out/soprano-ukulele.step",
+  "print": "models/music/soprano-ukulele/out/soprano-ukulele.3mf",
+  "preview": "models/music/soprano-ukulele/out/preview.png"
  }
 }

@@ -77,7 +77,8 @@ META = dict(
     loads=[dict(at=(5.25, 0, 7.5), grams=250, root=((13.0, 0, 5.75), (1, 0, 0)))],
     force=[dict(at=(5.25, 0, 4.0), newtons=40, dir=(0, 0, 1), root=((13.0, 0, 5.75), (1, 0, 0)))],
     print_orientation=(180, 0, 0),  # deck on the bed: channel becomes an open pocket, load runs along layers
-    supports="off",                 # stepped-bridge counterbores, see docstring "Print:"
+    supports="off",
+    unsupported="stepped-bridge counterbores: 3.5 mm wide strips, both ends anchored",
     brim="auto",
 )
 

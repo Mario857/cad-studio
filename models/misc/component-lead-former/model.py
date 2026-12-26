@@ -69,6 +69,7 @@ META = dict(
     force=[],                       # finger force only (~5 N to fold a 0.6 mm lead), see docstring
     print_orientation=(0, 0, 0),    # flat as modelled: pockets and digits face up, zero supports
     supports="off",
+    unsupported="0.6 mm deep digits on the bed face; supports would spoil them",
     brim="auto",
 )
 

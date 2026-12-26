@@ -28,7 +28,8 @@ META = dict(
     standing=False,
     loads=[],
     print_orientation=(0, 0, 0),  # parts are modelled in print pose
-    supports="off",               # only the 1.2 / 0.9 mm latch catch ledges overhang; they print unsupported
+    supports="off",
+    unsupported="1.2 mm latch ledges",
     brim="auto",
 )
 

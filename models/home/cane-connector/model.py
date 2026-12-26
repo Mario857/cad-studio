@@ -35,6 +35,7 @@ META = dict(
     loads=[],
     print_orientation=(0, 0, 0),   # parts already in print poses
     supports="off",
+    unsupported="grip ribs and slits, ledges under 1 mm",
     brim="auto",
     copies=2,
 )

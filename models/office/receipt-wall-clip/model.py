@@ -74,7 +74,8 @@ META = dict(
     loads=[],
     probes=[p for i in range(len(LABELS)) for p in keyhole_probes(i)],
     print_orientation=(0, 90, 0),   # on its side: the bend/tongue lie in the layer plane
-    supports="off",                 # only the 10 mm keyhole-slot bridge + raised-letter undersides
+    supports="off",
+    unsupported="keyhole roof and raised letters, bridges up to 10 mm; supports would scar the channel",
     brim="on",                      # ABS, 60 mm tall on a narrow edge
 )
 

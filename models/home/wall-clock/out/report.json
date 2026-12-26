@@ -1,6 +1,13 @@
 {
- "model": "wall-clock",
+ "model": "home/wall-clock",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec",
+  "strength"
+ ],
+ "audit_version": 6,
+ "source": "7bab9222dddbd411",
  "checks": [
   {
    "name": "build",
@@ -16,6 +23,8 @@
     "watertight": true,
     "winding_ok": true,
     "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
     "volume_cm3": 214.14,
     "triangles": 2170,
     "bbox_mm": [
@@ -23,6 +32,14 @@
      7.5,
      250.0
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -35,6 +52,21 @@
     "area_pct_below_fail": 0.0,
     "area_pct_below_warn": 0.0
    }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Assumptions + Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "probe",
+   "status": "SKIP",
+   "summary": "no META probes declared",
+   "facts": {}
   },
   {
    "name": "use",
@@ -54,28 +86,47 @@
   {
    "name": "support",
    "status": "WARN",
-   "summary": "supports off, brim on; 2.0 cm2 needs support but supports=off",
+   "summary": "supports off, brim on; 2.0 cm2 left unsupported: 10 mm bridge over the keyhole channel",
    "facts": {
     "supports": false,
     "brim": true
    }
   },
   {
+   "name": "strength",
+   "status": "WARN",
+   "summary": "nobody said what this part carries: declare META force/loads with root=, or write a `Loads:` line in the docstring (\"Loads: none\" is an answer)",
+   "facts": {}
+  },
+  {
    "name": "slice",
    "status": "OK",
-   "summary": "3h09m, 113.8 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
+   "summary": "3h10m, 113.8 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 11347,
+    "seconds": 11370,
     "grams": 113.8,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "objects": 0,
+    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~114 g, 190 min, ~EUR 2.50; first print risk: HIGH; offer a test piece of the critical feature first",
+   "facts": {
+    "grams": 113.8,
+    "minutes": 190,
+    "price": 2.5,
+    "risk": "HIGH"
    }
   }
  ],
  "files": {
-  "stl": "models/wall-clock/out/wall-clock.stl",
-  "step": "models/wall-clock/out/wall-clock.step",
-  "print": "models/wall-clock/out/wall-clock.3mf",
-  "preview": "models/wall-clock/out/preview.png"
+  "stl": "models/home/wall-clock/out/wall-clock.stl",
+  "step": "models/home/wall-clock/out/wall-clock.step",
+  "print": "models/home/wall-clock/out/wall-clock.3mf",
+  "preview": "models/home/wall-clock/out/preview.png"
  }
 }

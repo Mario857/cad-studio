@@ -1,6 +1,14 @@
 {
- "model": "euro-coin-sorter",
+ "model": "money/euro-coin-sorter",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec",
+  "assembled",
+  "strength"
+ ],
+ "audit_version": 6,
+ "source": "3343fd21874690bd",
  "checks": [
   {
    "name": "build",
@@ -10,12 +18,14 @@
   },
   {
    "name": "mesh",
-   "status": "WARN",
-   "summary": "102.98 cm3, bbox 150x304x24 mm, 2 body, 26830 tris \u2014 2 separate bodies (intended?)",
+   "status": "OK",
+   "summary": "102.98 cm3, bbox 150x304x24 mm, 2 body, 26830 tris",
    "facts": {
     "watertight": true,
     "winding_ok": true,
     "bodies": 2,
+    "declared": 2,
+    "cavities": 0,
     "volume_cm3": 102.98,
     "triangles": 26830,
     "bbox_mm": [
@@ -23,6 +33,14 @@
      304.0,
      24.0
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -40,6 +58,33 @@
      14.3
     ]
    }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "2 parts print separately, all > 0.2 mm apart",
+   "facts": {}
+  },
+  {
+   "name": "probe",
+   "status": "SKIP",
+   "summary": "no META probes declared",
+   "facts": {}
+  },
+  {
+   "name": "assembled",
+   "status": "WARN",
+   "summary": "2 parts and no use pose: add assembled() (docs/kits.md), or loose_set=True if they are never joined",
+   "facts": {}
   },
   {
    "name": "use",
@@ -69,28 +114,47 @@
   {
    "name": "support",
    "status": "WARN",
-   "summary": "supports off, brim on; 0.6 cm2 needs support but supports=off",
+   "summary": "supports off, brim on; 0.6 cm2 left unsupported: engraved letters, 1-2 mm",
    "facts": {
     "supports": false,
     "brim": true
    }
   },
   {
+   "name": "strength",
+   "status": "WARN",
+   "summary": "nobody said what this part carries: declare META force/loads with root=, or write a `Loads:` line in the docstring (\"Loads: none\" is an answer)",
+   "facts": {}
+  },
+  {
    "name": "slice",
    "status": "OK",
    "summary": "2h50m, 77.5 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 10199,
+    "seconds": 10213,
     "grams": 77.5,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "objects": 0,
+    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~78 g, 170 min, ~EUR 1.71; first print risk: HIGH; offer a test piece of the critical feature first",
+   "facts": {
+    "grams": 77.5,
+    "minutes": 170,
+    "price": 1.71,
+    "risk": "HIGH"
    }
   }
  ],
  "files": {
-  "stl": "models/euro-coin-sorter/out/euro-coin-sorter.stl",
-  "step": "models/euro-coin-sorter/out/euro-coin-sorter.step",
-  "print": "models/euro-coin-sorter/out/euro-coin-sorter.3mf",
-  "preview": "models/euro-coin-sorter/out/preview.png"
+  "stl": "models/money/euro-coin-sorter/out/euro-coin-sorter.stl",
+  "step": "models/money/euro-coin-sorter/out/euro-coin-sorter.step",
+  "print": "models/money/euro-coin-sorter/out/euro-coin-sorter.3mf",
+  "preview": "models/money/euro-coin-sorter/out/preview.png"
  }
 }

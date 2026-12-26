@@ -69,6 +69,7 @@ META = dict(
     force=[],                     # see docstring "Loads": hand calc instead of the rough beam estimate
     print_orientation=(0, 0, 0),  # as modelled: axis horizontal, layers run along the prongs
     supports="off",
+    unsupported="0.8 mm edge chamfers next to the bed",
     brim="auto",
 )
 

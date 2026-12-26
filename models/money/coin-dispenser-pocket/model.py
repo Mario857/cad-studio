@@ -13,6 +13,8 @@ finger lip LIP = 0.5 mm per side.
 
 MEASURE BEFORE PRINTING (calipers, Ø / thickness mm): €1 23.25/2.33, €2 25.75/2.20.
 
+Print: supports only in the two 3 mm exit slots; pull them out to the front before the first coin.
+
 Assumptions: COUNT = 8 coins per column (€24 total); flex parts sized for ABS (<1 % strain).
 """
 
@@ -26,8 +28,7 @@ META = dict(
     standing=False,
     loads=[],
     print_orientation=(0, 0, 0),
-    supports="off",       # only 'support' = the exit-slot lintels: 24-26 mm bridges over a
-                          # 3 mm slot, anchored on both side walls; they bridge cleanly
+    supports="on",        # exit-slot roofs span 24-26 mm (limit 15): sag would jam the coin. Pull them out through the slot
     brim="auto",
 )
 

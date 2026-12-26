@@ -27,7 +27,8 @@ META = dict(
     standing=False,            # rests on the sofa arm, not free-standing on a flat surface
     loads=[],                  # filled in below from the cup position
     print_orientation=(0, 0, 0),  # upright: gable ceiling is support-free
-    supports="off",            # only flagged area is the 2 mm rounded gable apex: a tiny bridge, prints clean
+    supports="off",
+    unsupported="2.4 mm wide apex of the 45 deg gable",
     brim="on",                # ABS on two long thin skirt rails: brim against warping
 )
 

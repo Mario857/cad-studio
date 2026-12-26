@@ -53,7 +53,8 @@ META = dict(
     standing=False,
     loads=[],
     print_orientation=(0, 0, 0),
-    supports="off",            # only flagged area = 5.5 mm nut-trap bridges (see docstring)
+    supports="off",
+    unsupported="5.5 mm bridges over the nut traps, flat so the nut seats",
     brim="auto",
 )
 

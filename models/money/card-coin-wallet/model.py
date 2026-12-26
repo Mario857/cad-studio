@@ -27,6 +27,7 @@ META = dict(
     loads=[],
     print_orientation=(0, -90, 0),  # both parts on their -X end
     supports="off",
+    unsupported="4.4 mm and 2.7 mm bridges at the closed tunnel ends, out of reach",
     brim="on",                      # tall narrow ABS parts
 )
 

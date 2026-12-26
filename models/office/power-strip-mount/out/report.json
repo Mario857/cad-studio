@@ -1,12 +1,13 @@
 {
- "model": "power-strip-mount",
+ "model": "office/power-strip-mount",
  "verdict": "PASS",
  "ready": false,
  "open": [
-  "spec"
+  "spec",
+  "assembled"
  ],
- "audit_version": 2,
- "source": "5e1d2ae420a93879",
+ "audit_version": 6,
+ "source": "7b3aba077c93498b",
  "checks": [
   {
    "name": "build",
@@ -77,6 +78,12 @@
    }
   },
   {
+   "name": "assembled",
+   "status": "WARN",
+   "summary": "2 parts and no use pose: add assembled() (docs/kits.md), or loose_set=True if they are never joined",
+   "facts": {}
+  },
+  {
    "name": "use",
    "status": "SKIP",
    "summary": "not free-standing (META standing=False)",
@@ -94,7 +101,7 @@
   {
    "name": "support",
    "status": "WARN",
-   "summary": "supports off, brim off; 0.8 cm2 needs support but supports=off",
+   "summary": "supports off, brim off; 0.8 cm2 left unsupported: screw-hole and tie-slot roofs, bridges under 3 mm",
    "facts": {
     "supports": false,
     "brim": false
@@ -120,7 +127,7 @@
    "status": "OK",
    "summary": "1h13m, 52.3 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
    "facts": {
-    "seconds": 4395,
+    "seconds": 4396,
     "grams": 52.3,
     "warnings": [],
     "objects": 0,

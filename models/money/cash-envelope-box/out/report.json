@@ -1,6 +1,13 @@
 {
- "model": "cash-envelope-box",
+ "model": "money/cash-envelope-box",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec",
+  "assembled"
+ ],
+ "audit_version": 6,
+ "source": "4f7cf8e146185214",
  "checks": [
   {
    "name": "build",
@@ -10,12 +17,14 @@
   },
   {
    "name": "mesh",
-   "status": "WARN",
-   "summary": "220.92 cm3, bbox 176.8x168.5x70.4 mm, 12 body, 21282 tris \u2014 12 separate bodies (intended?)",
+   "status": "OK",
+   "summary": "220.92 cm3, bbox 176.8x168.5x70.4 mm, 12 body, 21282 tris",
    "facts": {
     "watertight": true,
     "winding_ok": true,
     "bodies": 12,
+    "declared": 12,
+    "cavities": 0,
     "volume_cm3": 220.92,
     "triangles": 21282,
     "bbox_mm": [
@@ -23,6 +32,14 @@
      168.5,
      70.4
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -40,6 +57,33 @@
      15.3
     ]
    }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "12 parts print separately, all > 0.2 mm apart",
+   "facts": {}
+  },
+  {
+   "name": "probe",
+   "status": "SKIP",
+   "summary": "no META probes declared",
+   "facts": {}
+  },
+  {
+   "name": "assembled",
+   "status": "WARN",
+   "summary": "12 parts and no use pose: add assembled() (docs/kits.md), or loose_set=True if they are never joined",
+   "facts": {}
   },
   {
    "name": "use",
@@ -60,7 +104,7 @@
   {
    "name": "orient",
    "status": "OK",
-   "summary": "as modeled: support 1.4 cm2, overhang 3.3 cm2, contact 215.4 cm2, h 70 mm [next: stable face 291.6; +X down 1191.9]",
+   "summary": "as modeled: support 1.4 cm2, overhang 3.3 cm2, contact 215.4 cm2, h 70 mm [next: stable face 100291.6; top down 102028.0]",
    "facts": {
     "chosen": "as modeled",
     "score": 11.12
@@ -69,10 +113,25 @@
   {
    "name": "support",
    "status": "WARN",
-   "summary": "supports off, brim on; 1.4 cm2 needs support but supports=off",
+   "summary": "supports off, brim on; 1.4 cm2 left unsupported: 0.6 mm deep engraved letters",
    "facts": {
     "supports": false,
     "brim": true
+   }
+  },
+  {
+   "name": "strength",
+   "status": "OK",
+   "summary": "~0.0 MPa peak vs 18 MPa Z (across layers), safety factor ~17449.6 near [0.0, 0.2, 27.8] [rough beam estimate, solid section] \u2014 too high to mean much: declare root= on the load to check the section that carries it",
+   "facts": {
+    "stress_mpa": 0.0,
+    "allowed_mpa": 18.0,
+    "safety_factor": 17449.65,
+    "at_xyz": [
+     0.0,
+     0.2,
+     27.8
+    ]
    }
   },
   {
@@ -80,17 +139,30 @@
    "status": "OK",
    "summary": "5h32m, 184.4 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 19932,
+    "seconds": 19947,
     "grams": 184.4,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "objects": 0,
+    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~184 g, 332 min, ~EUR 4.06; first print risk: HIGH; offer a test piece of the critical feature first",
+   "facts": {
+    "grams": 184.4,
+    "minutes": 332,
+    "price": 4.06,
+    "risk": "HIGH"
    }
   }
  ],
  "files": {
-  "stl": "models/cash-envelope-box/out/cash-envelope-box.stl",
-  "step": "models/cash-envelope-box/out/cash-envelope-box.step",
-  "print": "models/cash-envelope-box/out/cash-envelope-box.3mf",
-  "preview": "models/cash-envelope-box/out/preview.png"
+  "stl": "models/money/cash-envelope-box/out/cash-envelope-box.stl",
+  "step": "models/money/cash-envelope-box/out/cash-envelope-box.step",
+  "print": "models/money/cash-envelope-box/out/cash-envelope-box.3mf",
+  "preview": "models/money/cash-envelope-box/out/preview.png"
  }
 }

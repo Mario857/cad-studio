@@ -91,6 +91,7 @@ META = dict(
                 root=((BASE_T + 0.2, 0, W / 2), (1, 0, 0)))],
     print_orientation=(0, 0, 0),   # profile in XY on the bed, Z = extrusion
     supports="off",
+    unsupported="8 mm bridge over the print-in-place latch; supports there would lock the hinge",
     brim="off",
     copies=2,
     probes=[

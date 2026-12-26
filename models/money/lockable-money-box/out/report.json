@@ -1,6 +1,15 @@
 {
- "model": "lockable-money-box",
+ "model": "money/lockable-money-box",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec",
+  "probe",
+  "assembled",
+  "strength"
+ ],
+ "audit_version": 6,
+ "source": "d953eb39aea0191e",
  "checks": [
   {
    "name": "build",
@@ -10,12 +19,14 @@
   },
   {
    "name": "mesh",
-   "status": "WARN",
-   "summary": "379.71 cm3, bbox 295x308x65 mm, 4 body, 7680 tris \u2014 4 separate bodies (intended?)",
+   "status": "OK",
+   "summary": "379.71 cm3, bbox 295x308x65 mm, 4 body, 7680 tris",
    "facts": {
     "watertight": true,
     "winding_ok": true,
     "bodies": 4,
+    "declared": 4,
+    "cavities": 0,
     "volume_cm3": 379.71,
     "triangles": 7680,
     "bbox_mm": [
@@ -23,6 +34,14 @@
      308.0,
      65.0
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -40,6 +59,35 @@
      36.0
     ]
    }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "4 parts print separately, closest pair 1.00 mm",
+   "facts": {}
+  },
+  {
+   "name": "probe",
+   "status": "WARN",
+   "summary": "has screw/pin holes but no META probes: nothing proves they are open; add one `hole` (insert: `blind`, keyhole: `slot`) probe per screw",
+   "facts": {
+    "missing": true
+   }
+  },
+  {
+   "name": "assembled",
+   "status": "WARN",
+   "summary": "4 parts and no use pose: add assembled() (docs/kits.md), or loose_set=True if they are never joined",
+   "facts": {}
   },
   {
    "name": "use",
@@ -60,7 +108,7 @@
   {
    "name": "orient",
    "status": "OK",
-   "summary": "as modeled: support 3.3 cm2, overhang 9.0 cm2, contact 670.2 cm2, h 65 mm [next: -Y down 1778.4; +X down 2223.3]",
+   "summary": "as modeled: support 3.3 cm2, overhang 9.0 cm2, contact 670.2 cm2, h 65 mm [next: -Y down 101778.4; +X down 102223.3]",
    "facts": {
     "chosen": "as modeled",
     "score": 34.39
@@ -69,10 +117,25 @@
   {
    "name": "support",
    "status": "WARN",
-   "summary": "supports off, brim on; 3.3 cm2 needs support but supports=off",
+   "summary": "supports off, brim on; 3.3 cm2 left unsupported: 9 mm bridges of the lock ears between their ribs",
    "facts": {
     "supports": false,
     "brim": true
+   }
+  },
+  {
+   "name": "strength",
+   "status": "WARN",
+   "summary": "~23.9 MPa peak vs 38 MPa XY (along layers), safety factor ~1.6 near [-79.1, 73.6, 60.9] [rough beam estimate, solid section] \u2014 a guess at where it breaks: declare root= on the load, or justify by hand calculation",
+   "facts": {
+    "stress_mpa": 23.9,
+    "allowed_mpa": 38.0,
+    "safety_factor": 1.59,
+    "at_xyz": [
+     -79.1,
+     73.6,
+     60.9
+    ]
    }
   },
   {
@@ -80,17 +143,30 @@
    "status": "OK",
    "summary": "9h24m, 363.6 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 33846,
+    "seconds": 33837,
     "grams": 363.6,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "objects": 1,
+    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~364 g, 564 min, ~EUR 8.00; first print risk: HIGH; offer a test piece of the critical feature first",
+   "facts": {
+    "grams": 363.6,
+    "minutes": 564,
+    "price": 8.0,
+    "risk": "HIGH"
    }
   }
  ],
  "files": {
-  "stl": "models/lockable-money-box/out/lockable-money-box.stl",
-  "step": "models/lockable-money-box/out/lockable-money-box.step",
-  "print": "models/lockable-money-box/out/lockable-money-box.3mf",
-  "preview": "models/lockable-money-box/out/preview.png"
+  "stl": "models/money/lockable-money-box/out/lockable-money-box.stl",
+  "step": "models/money/lockable-money-box/out/lockable-money-box.step",
+  "print": "models/money/lockable-money-box/out/lockable-money-box.3mf",
+  "preview": "models/money/lockable-money-box/out/preview.png"
  }
 }

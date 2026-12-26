@@ -61,7 +61,8 @@ META = dict(
     loads=[],
     force=[],                  # hand pressure only
     print_orientation=(0, 0, 0),  # flat as modelled: bottom face on the bed, lip up (auto stands it on edge)
-    supports="off",            # nothing overhangs
+    supports="off",
+    unsupported="0.6 mm deep digits on the bed face; supports would fuse in",
     brim="auto",
 )
 

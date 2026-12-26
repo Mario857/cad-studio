@@ -1,12 +1,14 @@
 {
- "model": "receipt-wall-clip",
+ "model": "office/receipt-wall-clip",
  "verdict": "PASS",
  "ready": false,
  "open": [
-  "spec"
+  "spec",
+  "assembled",
+  "strength"
  ],
- "audit_version": 2,
- "source": "ac778ad4b6f15948",
+ "audit_version": 6,
+ "source": "b672a5e62844c87b",
  "checks": [
   {
    "name": "build",
@@ -82,6 +84,12 @@
    }
   },
   {
+   "name": "assembled",
+   "status": "WARN",
+   "summary": "3 parts and no use pose: add assembled() (docs/kits.md), or loose_set=True if they are never joined",
+   "facts": {}
+  },
+  {
    "name": "use",
    "status": "SKIP",
    "summary": "not free-standing (META standing=False)",
@@ -99,7 +107,7 @@
   {
    "name": "support",
    "status": "WARN",
-   "summary": "supports off, brim on; 0.9 cm2 needs support but supports=off",
+   "summary": "supports off, brim on; 0.9 cm2 left unsupported: keyhole roof and raised letters, bridges up to 10 mm; supports would scar the channel",
    "facts": {
     "supports": false,
     "brim": true
@@ -107,8 +115,8 @@
   },
   {
    "name": "strength",
-   "status": "SKIP",
-   "summary": "see `Loads:` in the docstring",
+   "status": "WARN",
+   "summary": "the docstring states a load (`Loads:`) that nothing checks: declare it as META force/loads with root=, or start the line with \"none\" if the part carries nothing",
    "facts": {}
   },
   {
@@ -119,6 +127,7 @@
     "seconds": 13585,
     "grams": 119.1,
     "warnings": [],
+    "objects": 0,
     "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
     "printer": "h2c"
    }

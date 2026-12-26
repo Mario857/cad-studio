@@ -24,6 +24,7 @@ META = dict(
     loads=[dict(at=(x, 14, 60), grams=3) for x in (-35, -18, 0, 18, 35)],
     print_orientation="auto",
     supports="off",
+    unsupported="1.4 mm ledge along the top edge",
     brim="auto",
 )
 

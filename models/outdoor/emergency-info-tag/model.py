@@ -23,7 +23,8 @@ META = dict(
     standing=False,
     loads=[],
     print_orientation=(90, 0, 0),  # on the long bottom edge
-    supports="off",                # only 0.6 mm letter-stroke undersides overhang (fine unsupported)
+    supports="off",
+    unsupported="undersides of raised letters, 0.6 mm",
     brim="on",                     # on-edge print: narrow 3.6 mm footprint, brim keeps it upright
 )
 

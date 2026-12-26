@@ -1,6 +1,13 @@
 {
- "model": "coin-stack-gauge",
+ "model": "money/coin-stack-gauge",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec",
+  "strength"
+ ],
+ "audit_version": 6,
+ "source": "396dd767e2241f40",
  "checks": [
   {
    "name": "build",
@@ -16,6 +23,8 @@
     "watertight": true,
     "winding_ok": true,
     "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
     "volume_cm3": 158.43,
     "triangles": 140398,
     "bbox_mm": [
@@ -23,6 +32,14 @@
      66.0,
      135.0
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -40,6 +57,21 @@
      21.9
     ]
    }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "probe",
+   "status": "SKIP",
+   "summary": "no META probes declared",
+   "facts": {}
   },
   {
    "name": "use",
@@ -69,28 +101,47 @@
   {
    "name": "support",
    "status": "WARN",
-   "summary": "supports off, brim off; 3.3 cm2 needs support but supports=off",
+   "summary": "supports off, brim off; 3.3 cm2 left unsupported: engraved letters, under 1 mm",
    "facts": {
     "supports": false,
     "brim": false
    }
   },
   {
+   "name": "strength",
+   "status": "WARN",
+   "summary": "nobody said what this part carries: declare META force/loads with root=, or write a `Loads:` line in the docstring (\"Loads: none\" is an answer)",
+   "facts": {}
+  },
+  {
    "name": "slice",
    "status": "OK",
    "summary": "3h32m, 86.2 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 12708,
+    "seconds": 12712,
     "grams": 86.2,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "objects": 0,
+    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~86 g, 212 min, ~EUR 1.90; first print risk: HIGH; offer a test piece of the critical feature first",
+   "facts": {
+    "grams": 86.2,
+    "minutes": 212,
+    "price": 1.9,
+    "risk": "HIGH"
    }
   }
  ],
  "files": {
-  "stl": "models/coin-stack-gauge/out/coin-stack-gauge.stl",
-  "step": "models/coin-stack-gauge/out/coin-stack-gauge.step",
-  "print": "models/coin-stack-gauge/out/coin-stack-gauge.3mf",
-  "preview": "models/coin-stack-gauge/out/preview.png"
+  "stl": "models/money/coin-stack-gauge/out/coin-stack-gauge.stl",
+  "step": "models/money/coin-stack-gauge/out/coin-stack-gauge.step",
+  "print": "models/money/coin-stack-gauge/out/coin-stack-gauge.3mf",
+  "preview": "models/money/coin-stack-gauge/out/preview.png"
  }
 }

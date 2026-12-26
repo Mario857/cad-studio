@@ -1,6 +1,6 @@
-# furniture-glide — PASS (2 warn)
+# home/furniture-glide — PASS (3 warn)
 
-ready to print: no — spec (audit v2)
+ready to print: no — spec, strength (audit v6)
 
 | check | status | result |
 |---|---|---|
@@ -12,10 +12,10 @@ ready to print: no — spec (audit v2)
 | probe | SKIP | no META probes declared |
 | use | SKIP | not free-standing (META standing=False) |
 | orient | OK | as modeled: support 6.3 cm2, overhang 6.3 cm2, contact 2.8 cm2, h 16 mm [next: +X down 98.0; +Y down 98.0] |
-| support | WARN | supports off, brim on; 6.3 cm2 needs support but supports=off |
-| strength | SKIP | nobody said what this part carries: declare META force/loads with root=, or write a `Loads:` line in the docstring ("Loads: none" is an answer) |
-| slice | OK | 44m, 18.7 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle) |
-| cost | OK | cost: ~19 g, 44 min, ~EUR 0.41; first print risk: MEDIUM |
+| support | WARN | supports ON (tree), brim on for 6.3 cm2, from the bed only — redesign (chamfers <=45 deg, teardrops) to avoid |
+| strength | WARN | nobody said what this part carries: declare META force/loads with root=, or write a `Loads:` line in the docstring ("Loads: none" is an answer) |
+| slice | OK | 55m, 20.9 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle) |
+| cost | OK | cost: ~21 g, 55 min, ~EUR 0.46; first print risk: MEDIUM |
 
 ## Files
 

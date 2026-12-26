@@ -1,6 +1,12 @@
 {
- "model": "film-scan-holder",
+ "model": "phone/film-scan-holder",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "assembled"
+ ],
+ "audit_version": 6,
+ "source": "a3f0d62727314f62",
  "checks": [
   {
    "name": "build",
@@ -49,15 +55,28 @@
   {
    "name": "spec",
    "status": "OK",
-   "summary": "all dims MEASURED, assumptions+risks stated",
+   "summary": "no UNVERIFIED dims, assumptions+risks stated",
    "facts": {
-    "unverified": 0
+    "unverified": 0,
+    "mistagged": 0
    }
   },
   {
    "name": "fit",
    "status": "OK",
    "summary": "2 parts print separately, all > 0.2 mm apart",
+   "facts": {}
+  },
+  {
+   "name": "probe",
+   "status": "SKIP",
+   "summary": "no META probes declared",
+   "facts": {}
+  },
+  {
+   "name": "assembled",
+   "status": "WARN",
+   "summary": "2 parts and no use pose: add assembled() (docs/kits.md), or loose_set=True if they are never joined",
    "facts": {}
   },
   {
@@ -78,7 +97,7 @@
   {
    "name": "support",
    "status": "WARN",
-   "summary": "supports off, brim off; 3.2 cm2 needs support but supports=off",
+   "summary": "supports off, brim off; 3.2 cm2 left unsupported: 2.1 mm wide rib grooves",
    "facts": {
     "supports": false,
     "brim": false
@@ -87,7 +106,7 @@
   {
    "name": "strength",
    "status": "SKIP",
-   "summary": "no META force/loads declared",
+   "summary": "unloaded: see `Loads:` in the docstring",
    "facts": {}
   },
   {
@@ -98,7 +117,9 @@
     "seconds": 2290,
     "grams": 28.1,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + Bambu PLA Matte @BBL H2C"
+    "objects": 0,
+    "preset": "0.20mm Standard @BBL H2C + Bambu PLA Matte @BBL H2C",
+    "printer": "h2c"
    }
   },
   {

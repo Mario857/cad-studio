@@ -1,6 +1,15 @@
 {
- "model": "first-aid-case",
+ "model": "outdoor/first-aid-case",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec",
+  "probe",
+  "assembled",
+  "strength"
+ ],
+ "audit_version": 6,
+ "source": "168c43d94fdc9b7b",
  "checks": [
   {
    "name": "build",
@@ -10,12 +19,14 @@
   },
   {
    "name": "mesh",
-   "status": "WARN",
-   "summary": "89.25 cm3, bbox 136.2x296.6x35.6 mm, 4 body, 7716 tris \u2014 4 separate bodies (intended?)",
+   "status": "OK",
+   "summary": "89.25 cm3, bbox 136.2x296.6x35.6 mm, 4 body, 7716 tris",
    "facts": {
     "watertight": true,
     "winding_ok": true,
     "bodies": 4,
+    "declared": 4,
+    "cavities": 0,
     "volume_cm3": 89.25,
     "triangles": 7716,
     "bbox_mm": [
@@ -23,6 +34,14 @@
      296.6,
      35.6
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -42,6 +61,35 @@
    }
   },
   {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "4 parts print separately, all > 0.2 mm apart",
+   "facts": {}
+  },
+  {
+   "name": "probe",
+   "status": "WARN",
+   "summary": "has screw/pin holes but no META probes: nothing proves they are open; add one `hole` (insert: `blind`, keyhole: `slot`) probe per screw",
+   "facts": {
+    "missing": true
+   }
+  },
+  {
+   "name": "assembled",
+   "status": "WARN",
+   "summary": "4 parts and no use pose: add assembled() (docs/kits.md), or loose_set=True if they are never joined",
+   "facts": {}
+  },
+  {
    "name": "use",
    "status": "SKIP",
    "summary": "not free-standing (META standing=False)",
@@ -59,28 +107,47 @@
   {
    "name": "support",
    "status": "WARN",
-   "summary": "supports off, brim off; 0.6 cm2 needs support but supports=off",
+   "summary": "supports off, brim off; 0.6 cm2 left unsupported: 1.2 mm latch ledges; 5 region(s) start in mid-air with supports off, first at bed (50, 49, 26)",
    "facts": {
     "supports": false,
     "brim": false
    }
   },
   {
+   "name": "strength",
+   "status": "WARN",
+   "summary": "nobody said what this part carries: declare META force/loads with root=, or write a `Loads:` line in the docstring (\"Loads: none\" is an answer)",
+   "facts": {}
+  },
+  {
    "name": "slice",
    "status": "OK",
    "summary": "2h25m, 77.3 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 8691,
+    "seconds": 8695,
     "grams": 77.3,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "objects": 0,
+    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~77 g, 145 min, ~EUR 1.70; first print risk: HIGH; offer a test piece of the critical feature first",
+   "facts": {
+    "grams": 77.3,
+    "minutes": 145,
+    "price": 1.7,
+    "risk": "HIGH"
    }
   }
  ],
  "files": {
-  "stl": "models/first-aid-case/out/first-aid-case.stl",
-  "step": "models/first-aid-case/out/first-aid-case.step",
-  "print": "models/first-aid-case/out/first-aid-case.3mf",
-  "preview": "models/first-aid-case/out/preview.png"
+  "stl": "models/outdoor/first-aid-case/out/first-aid-case.stl",
+  "step": "models/outdoor/first-aid-case/out/first-aid-case.step",
+  "print": "models/outdoor/first-aid-case/out/first-aid-case.3mf",
+  "preview": "models/outdoor/first-aid-case/out/preview.png"
  }
 }

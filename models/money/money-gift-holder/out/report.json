@@ -1,6 +1,12 @@
 {
- "model": "money-gift-holder",
+ "model": "money/money-gift-holder",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec"
+ ],
+ "audit_version": 6,
+ "source": "e19975ddacdae42d",
  "checks": [
   {
    "name": "build",
@@ -16,6 +22,8 @@
     "watertight": true,
     "winding_ok": true,
     "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
     "volume_cm3": 223.43,
     "triangles": 4622,
     "bbox_mm": [
@@ -23,6 +31,14 @@
      60.0,
      32.0
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -40,6 +56,21 @@
      31.4
     ]
    }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "probe",
+   "status": "SKIP",
+   "summary": "no META probes declared",
+   "facts": {}
   },
   {
    "name": "use",
@@ -69,10 +100,25 @@
   {
    "name": "support",
    "status": "WARN",
-   "summary": "supports off, brim off; 0.8 cm2 needs support but supports=off",
+   "summary": "supports off, brim off; 0.8 cm2 left unsupported: 1.4 mm ledge along the top edge",
    "facts": {
     "supports": false,
     "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "OK",
+   "summary": "~0.2 MPa peak vs 18 MPa Z (across layers), safety factor ~77.8 near [-73.6, 27.0, 31.4] [rough beam estimate, solid section] \u2014 too high to mean much: declare root= on the load to check the section that carries it",
+   "facts": {
+    "stress_mpa": 0.23,
+    "allowed_mpa": 18.0,
+    "safety_factor": 77.75,
+    "at_xyz": [
+     -73.6,
+     27.0,
+     31.4
+    ]
    }
   },
   {
@@ -83,14 +129,27 @@
     "seconds": 6477,
     "grams": 62.8,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "objects": 0,
+    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~63 g, 108 min, ~EUR 1.38; first print risk: HIGH; offer a test piece of the critical feature first",
+   "facts": {
+    "grams": 62.8,
+    "minutes": 108,
+    "price": 1.38,
+    "risk": "HIGH"
    }
   }
  ],
  "files": {
-  "stl": "models/money-gift-holder/out/money-gift-holder.stl",
-  "step": "models/money-gift-holder/out/money-gift-holder.step",
-  "print": "models/money-gift-holder/out/money-gift-holder.3mf",
-  "preview": "models/money-gift-holder/out/preview.png"
+  "stl": "models/money/money-gift-holder/out/money-gift-holder.stl",
+  "step": "models/money/money-gift-holder/out/money-gift-holder.step",
+  "print": "models/money/money-gift-holder/out/money-gift-holder.3mf",
+  "preview": "models/money/money-gift-holder/out/preview.png"
  }
 }
