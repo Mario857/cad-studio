@@ -11,8 +11,6 @@ REPO = Path(__file__).resolve().parent.parent
 MODELS_DIR = Path(os.environ.get("CAD_MODELS_DIR") or REPO / "models")
 CONFIG_FILE = REPO / "config" / "printer.toml"
 PRINTERS_DIR = REPO / "config" / "printers"
-FILAMENTS_FILE = REPO / "config" / "filaments.toml"
-AUTO = "auto"  # materials[F]["filament"] when nothing is configured: profiles.py looks for a compatible system preset
 CACHE_DIR = Path(os.environ.get("CAD_CACHE_DIR", Path.home() / ".cache" / "cad-studio"))
 
 MAC_APP = Path("/Applications/BambuStudio.app")
@@ -58,24 +56,10 @@ def settings(printer: str | None = None) -> dict:
     return _load(printer or printer_id())
 
 
-def _own_filaments(families: set[str]) -> dict:
-    """filaments.toml, refusing misspelt tables and families: ignoring one would silently slice for another filament."""
-    tables = _toml(FILAMENTS_FILE) if FILAMENTS_FILE.exists() else {}
-    for printer, chosen in tables.items():
-        _known_printer(printer)
-        if unknown := set(chosen) - families:
-            raise SystemExit(f"{FILAMENTS_FILE.name} [{printer}]: unknown material {', '.join(sorted(unknown))}; "
-                             f"known: {', '.join(sorted(families))}")
-    return tables
-
-
 @cache
 def _load(printer: str) -> dict:
     merged = _toml(CONFIG_FILE)
     own = _toml(PRINTERS_DIR / f"{printer}.toml")
-    filaments = {**own.pop("filaments", {}), **_own_filaments(set(merged["materials"])).get(printer, {})}
-    for family, entry in merged["materials"].items():
-        entry["filament"] = filaments.get(family, AUTO)
     own["printer"]["id"] = printer
     return {**merged, **own}
 

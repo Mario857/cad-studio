@@ -4,7 +4,7 @@
 - **Which screw size**: machine screw + nut/insert → "M4". Wall, wood, anchor → wood screw "W4"; a 4.5 mm wood screw does not
   fit the M4 cutter.
 - **Screw into plastic**: heat-set insert (`insert_hole`) for reuse; boss wall ≥ 2 mm around hole; never < 1.2 mm.
-- **Cantilever snap-fit**: strain ≈ 1.5·t·δ / L² (t arm thickness, δ deflection, L length). Keep ≤ ~1% for PLA-TOUGH/PETG/ABS,
+- **Cantilever snap-fit**: strain ≈ 1.5·t·δ / L² (t arm thickness, δ deflection, L length). Keep ≤ ~1% for PETG/ABS,
   avoid PLA. Arm length ≥ 8·t; root fillet ≥ 0.5·t; arm runs ALONG layers (print the arm lying down). Add a 1-2 mm lead-in ramp.
 - **Living hinge**: PETG/TPU only, 0.4-0.6 mm web along layers; prefer a pin hinge (clearance 0.3 mm) in rigid materials.
 - **Pin hinge**: pin print orientation parallel to bed; Ø ≥ 3 mm; clearance `FIT["slide"]`.

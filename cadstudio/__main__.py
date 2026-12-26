@@ -461,48 +461,17 @@ def cmd_log(args) -> int:
 
 
 def cmd_materials(_args) -> int:
-    from .profiles import PresetError, compatible, flatten, resolve_material, user_index
+    from .profiles import PresetError, resolve_material
 
-    cfg = settings()
-    machine = cfg["printer"]["machine"]
-
-    def usable(kind: str) -> str:
-        names = []
-        for name in user_index(kind):
-            try:
-                if compatible(flatten(kind, name), machine):
-                    names.append(name)
-            except PresetError:
-                names.append(name)
-        return "; ".join(names)
-
-    def filament(family: str) -> str:
+    print(f"printer: {settings()['printer']['machine']}\nMETA material=")
+    for family in settings()["materials"]:
         try:
-            return resolve_material(family)[1]
+            print(f"  {family:5} {resolve_material(family)[1]}")
         except PresetError:
-            return "none for this printer"
-
-    print("materials (META material=):")
-    print("  aliases: " + ", ".join(f"{k}={filament(k)}" for k in cfg["materials"]))
-    print("  user presets: " + usable("filament"))
-    print("qualities (META quality=):")
-    print("  aliases: " + ", ".join(f"{k}={v}" for k, v in cfg["qualities"].items()))
-    print("  user presets: " + usable("process"))
-    print(f"machine: {machine} (presets for other nozzles hidden)")
-    return 0
-
-
-def cmd_profiles_sync(_args) -> int:
-    from .profiles import PresetError, sync_from_bambu
-
-    try:
-        imported, skipped = sync_from_bambu()
-    except PresetError as error:
-        print(error)
-        return 1
-    print(f"imported {len(imported)} presets into profiles/; skipped {len(skipped)} (not for this printer):")
-    for line in skipped:
-        print(f"  skip {line}")
+            print(f"  {family:5} not on this printer")
+    print("META quality=")
+    for key, preset in settings()["qualities"].items():
+        print(f"  {key:9} {preset}")
     return 0
 
 
@@ -590,12 +559,10 @@ def main() -> int:
     listing = commands.add_parser("list", help="models, last verdict, ready to print?, last real-print result")
     listing.add_argument("query", nargs="*", help="only models whose name/first line contains every word")
     listing.set_defaults(run=cmd_list)
-    materials = commands.add_parser("materials", help="filament/process presets usable in META")
+    materials = commands.add_parser("materials", help="materials and qualities usable in META")
     materials.set_defaults(run=cmd_materials)
     for command in (check, recheck, preview, render, detailed, materials):
         command.add_argument("--printer", metavar="NAME", help="printer to check for (default: config)")
-    commands.add_parser("profiles-sync", help="import your Bambu Studio user presets (macOS)").set_defaults(
-        run=cmd_profiles_sync)
     objects = commands.add_parser("objects", help="real-world mating-object dimensions (search by name)")
     objects.add_argument("query", nargs="*")
     objects.set_defaults(run=cmd_objects)

@@ -53,8 +53,8 @@ Many models → `./cad recheck [names|--all|--stale]`, never a loop of checks.
 
 - mm. Coordinates = in use, Z up, on z=0 if it stands. Every dimension: an UPPER_CASE parameter at the top.
 - `build()` returns a `Part`, or a list printed together exactly as placed (< 0.2 mm apart → fused, WARN).
-- `META`: `material` = a family (PLA PLA-MATTE PLA-TOUGH PETG ABS ASA TPU PC), never a brand or preset. The user names a
-  filament → write its family; `config/filaments.toml` maps families to the user's own filaments per printer.
+- `META`: `material` = PLA PETG ABS ASA TPU PC, never a brand: slicing uses Bambu Studio's generic preset; a user with their own
+  filament picks it in Bambu Studio.
   `quality` draft | standard | strong | fine. `standing` (tip-over audit).
   `print_orientation` "auto" | `(rx, ry, rz)`. `brim` "auto" | "on" | "off". `copies`.
   `supports` "auto" | "plate" (never on the part itself: closed insides) | "on" | "off". "off" is overruled where the check finds

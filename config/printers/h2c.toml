@@ -16,13 +16,3 @@ draft = "0.24mm Standard @BBL H2C"
 standard = "0.20mm Standard @BBL H2C"
 strong = "0.20mm Standard @BBL H2C"
 fine = "0.12mm High Quality @BBL H2C"
-
-[filaments]
-PLA = "Bambu PLA Basic @BBL H2C"
-PLA-MATTE = "Bambu PLA Matte @BBL H2C"
-PLA-TOUGH = "Bambu PLA Tough+ @BBL H2C"
-PETG = "Bambu PETG HF @BBL H2C"
-ABS = "Bambu ABS @BBL H2C"
-ASA = "Bambu ASA @BBL H2C"
-TPU = "Bambu TPU 95A HF @BBL H2C 0.4 nozzle"
-PC = "Bambu PC @BBL H2C"

@@ -19,7 +19,7 @@ DEPTH = 30.0
 HEIGHT = 10.0
 
 META = dict(
-    material="PLA",            # family only: PLA PLA-MATTE PLA-TOUGH PETG ABS ASA TPU PC
+    material="PLA",            # family only: PLA PETG ABS ASA TPU PC
     quality="standard",        # draft | standard | strong | fine
     standing=False,            # True if it must stand on its own in use (tip-over audit)
     loads=[],                  # weights it carries: [dict(at=(x, y, z), grams=200, root=...)]

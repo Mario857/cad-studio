@@ -189,7 +189,7 @@ def worst_section(mesh: trimesh.Trimesh, force: Force):
 
 def material_strength(material: str) -> tuple[float, float, str]:
     table = settings()["materials"]
-    # A user preset ("AzureFilm ABS PLUS @BBL H2C ...") takes the values of the material its name contains.
+    # A brand or product name takes the values of the material it contains.
     words = re.split(r"[^A-Z0-9]+", material.upper())
     named = next((k for k in sorted(table, key=len, reverse=True) if set(k.split("-")) <= set(words)), None)
     key = material if material in table else named or "PLA"

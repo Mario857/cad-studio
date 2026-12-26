@@ -4,8 +4,8 @@ Rules of thumb for FDM; temperatures are approximate softening points. When in d
 
 | Need | Use | Avoid / why |
 |---|---|---|
-| Indoor, light duty, looks | PLA / PLA-MATTE | softens ~55-60 °C: not in cars, windowsills in sun, near heaters/kettles |
-| Indoor, tougher, mild heat | PETG, PLA-TOUGH | PETG strings; PLA-TOUGH still ~60 °C |
+| Indoor, light duty, looks | PLA | softens ~55-60 °C: not in cars, windowsills in sun, near heaters/kettles |
+| Indoor, tougher, mild heat | PETG | strings a little; "tough" PLA still softens at ~60 °C |
 | Heat, bathroom steam, near hot air (hair dryer) | ABS to ~75 °C, ASA to ~85 °C, PC above | softens near 87 / 100 / 117 °C under load; warps on big flat bases: corner brim, round corners, enclosure closed |
 | Outdoors / UV / rain | ASA (best), PETG | PLA embrittles and softens; ABS yellows and cracks in UV |
 | Load that stays on for months (wall hooks, shelves, tensioned clips) | ASA, ABS, PC, thick section; PETG only at low stress | PLA and PETG creep: strong on day one, sag later, faster when warm |
@@ -13,7 +13,7 @@ Rules of thumb for FDM; temperatures are approximate softening points. When in d
 | High strength + heat | PC | needs dry filament, warps strongly |
 | Flexible, grips, gaskets, snap bumpers | TPU | not for rigid precision fits; print slow, no supports inside |
 | Food contact | avoid FDM for repeated use | layer lines hold bacteria; if unavoidable: smooth, PETG, single-use |
-| Snap-fits / thin flexing arms | PETG, ABS, PC, PLA-TOUGH | plain PLA: brittle, cracks after few cycles |
+| Snap-fits / thin flexing arms | PETG, ABS, PC | plain PLA: brittle, cracks after few cycles |
 
 The safety factor 5 for permanent loads covers creep at room temperature only (rule of thumb, not yet confirmed by prints);
 warm place → next material up. PETG and TPU grip textured PEI well; TPU, PETG, PC and

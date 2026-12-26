@@ -12,7 +12,7 @@ from pathlib import Path
 
 from .config import CACHE_DIR, REPO, default_printer, print_file, printer_cfg, printer_id, settings, slicer_install, slug
 from .gravity import PrintPlan
-from .profiles import PresetError, compatible, family_of, flatten, replaced_presets, resolve_material, resolve_quality
+from .profiles import PresetError, compatible, family_of, flatten, resolve_material, resolve_quality
 from .report import Check
 
 SLICE_INFO = "Metadata/slice_info.config"
@@ -64,7 +64,7 @@ def build_presets(profiles: Path, meta: dict, plan: PrintPlan, work: Path) -> tu
 def enclosure_check(material: str) -> Check | None:
     """WARN when the material shrinks and the selected printer has no enclosure to keep it warm."""
     family, printer = family_of(material), printer_cfg()
-    if printer["enclosed"] or not settings()["materials"].get(family, {}).get("enclosure"):
+    if printer["enclosed"] or not settings()["materials"][family].get("enclosure"):
         return None
     return Check("printer", "WARN", f"{family} on {printer['id']} (open printer): warps and splits; use PETG or an "
                  "enclosed printer", {"printer": printer["id"], "family": family})
@@ -152,7 +152,7 @@ def slice_model(name: str, meta: dict, plan: PrintPlan, work: Path, out: Path) -
     shutil.move(produced, target)
     facts = {**info, "preset": preset_label, "printer": printer_id()}
     prefix = "" if printer_id() == default_printer() else f"{printer_id()}: "
-    summary = "; ".join([f"{prefix}{duration(info['seconds'])}, {info['grams']} g ({preset_label})", *replaced_presets(meta)])
+    summary = f"{prefix}{duration(info['seconds'])}, {info['grams']} g ({preset_label})"
     warnings = [f"slicer warnings: {'; '.join(info['warnings'])}"] if info["warnings"] else []
     if (unsuitable := enclosure_check(meta["material"])):
         warnings.insert(0, unsuitable.summary)

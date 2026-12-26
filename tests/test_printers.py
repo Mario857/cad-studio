@@ -9,7 +9,6 @@ import trimesh
 
 from cadstudio import calibrate, config, profiles, slicer
 
-AZURE = "AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
 needs_slicer = pytest.mark.skipif(config.slicer_install() is None, reason="needs Bambu Studio profiles")
 
 
@@ -30,14 +29,12 @@ def fake_profiles(tmp_path, monkeypatch):
         (tmp_path / kind).mkdir(exist_ok=True)
         (tmp_path / kind / f"{name}.json").write_text(json.dumps({"name": name, "instantiation": "true", **values}))
 
-    add("filament", "Generic ABS", compatible_printers=[machine], filament_type=["ABS"])
-    add("filament", "Bambu ABS @BBL P1S", compatible_printers=["Bambu Lab P1S 0.8 nozzle"], filament_type=["ABS"])
-    add("filament", "Bambu ABS @BBL X1C", compatible_printers=["Bambu Lab X1 Carbon 0.4 nozzle", machine], filament_type=["ABS"])
-    add("filament", "Generic PETG", compatible_printers=[machine], filament_type=["PETG"])
-    add("filament", AZURE, compatible_printers=["Bambu Lab H2C 0.4 nozzle"], filament_type=["ABS"])
-    add("process", "Mine @H2C", compatible_printers=["Bambu Lab H2C 0.4 nozzle"], wall_loops="5", outer_wall_speed=["1"])
+    add("filament", "Bambu ABS @BBL P1S", compatible_printers=[machine])  # not generic: never used
+    add("filament", "Generic ABS @BBL P1S", compatible_printers=["Bambu Lab P1S 0.8 nozzle"])
+    add("filament", "Generic ABS @BBL X1C", compatible_printers=["Bambu Lab X1 Carbon 0.4 nozzle", machine])
+    add("filament", "Generic PETG HF", compatible_printers=[machine])
+    add("filament", "Generic PETG", compatible_printers=[machine])
     monkeypatch.setattr(profiles, "system_dir", lambda: tmp_path)
-    monkeypatch.setattr(profiles, "user_index", lambda kind: {})
     return tmp_path
 
 
@@ -46,7 +43,7 @@ def test_default_is_the_h2c():
     assert (cfg["printer"]["id"], cfg["printer"]["machine"]) == ("h2c", "Bambu Lab H2C 0.4 nozzle")
     assert (cfg["printer"]["bed_x_mm"], cfg["printer"]["bed_y_mm"], cfg["printer"]["bed_z_mm"]) == (300, 320, 320)
     assert cfg["qualities"]["strong"] == "0.20mm Standard @BBL H2C"
-    assert cfg["materials"]["PETG"]["filament"] == "Bambu PETG HF @BBL H2C" and cfg["materials"]["PETG"]["density"] == 1.25
+    assert cfg["materials"]["PETG"]["density"] == 1.25
     assert {"slicer", "defaults", "quality_overrides", "audit", "cost"} <= set(cfg)
 
 
@@ -67,31 +64,24 @@ def test_unknown_printer_lists_the_known_ones(monkeypatch):
         config.settings()
 
 
-def test_filaments_file_wins_and_typos_are_refused(tmp_path, monkeypatch):
-    assert config.settings()["materials"]["ABS"]["filament"] == AZURE
-    monkeypatch.setattr(config, "FILAMENTS_FILE", tmp_path / "filaments.toml")
-    for text in ('[h2c]\nABSS = "x"\n', '[h2x]\nABS = "x"\n'):
-        (tmp_path / "filaments.toml").write_text(text)
-        with pytest.raises(SystemExit, match="ABSS|h2x"):
-            config._load.__wrapped__("h2c")
-
-
 def test_family_preset_is_found_by_compatible_printers(fake_profiles):
     config.use_printer("p1s")
-    assert profiles.resolve_material("ABS") == ("ABS", "Bambu ABS @BBL X1C")
+    assert profiles.resolve_material("ABS") == ("ABS", "Generic ABS @BBL X1C")
     assert profiles.resolve_material("PETG") == ("PETG", "Generic PETG")
-    with pytest.raises(profiles.PresetError, match="no TPU preset for Bambu Lab P1S"):
+    with pytest.raises(profiles.PresetError, match="no generic TPU preset for the p1s"):
         profiles.resolve_material("TPU")
 
 
-def test_named_preset_falls_back_on_another_printer(fake_profiles):
-    meta = {"material": AZURE, "quality": "Mine @H2C"}
-    assert profiles.resolve_material(AZURE) == (AZURE, AZURE) and profiles.replaced_presets(meta) == []
-    config.use_printer("p1s")
-    assert profiles.resolve_material(AZURE)[1] == "Bambu ABS @BBL X1C"
-    assert profiles.resolve_quality("Mine @H2C")[1:] == ("0.20mm Standard @BBL X1C", {"wall_loops": "5"})
-    notes = profiles.replaced_presets(meta)
-    assert len(notes) == 2 and "ABS used" in notes[0] and "walls" in notes[1]
+@pytest.mark.parametrize("name, family", [("abs", "ABS"), ("PLA-MATTE", "PLA"), ("Acme PETG HF @BBL H2C 0.4 nozzle", "PETG")])
+def test_product_and_brand_names_count_as_their_family(name, family):
+    assert profiles.family_of(name) == family
+
+
+def test_unknown_names_list_the_choices():
+    with pytest.raises(profiles.PresetError, match="PLA, PETG, ABS"):
+        profiles.family_of("wood")
+    with pytest.raises(profiles.PresetError, match="draft, standard, strong, fine"):
+        profiles.resolve_quality("My profile")
 
 
 @needs_slicer
@@ -113,7 +103,7 @@ def test_configured_presets_exist_and_fit(printer):
 def test_enclosure_check():
     assert slicer.enclosure_check("ABS") is None
     config.use_printer("a1")
-    assert slicer.enclosure_check("ABS").status == "WARN" and slicer.enclosure_check(AZURE).status == "WARN"
+    assert slicer.enclosure_check("ABS").status == "WARN"
     assert slicer.enclosure_check("PETG") is None
 
 
@@ -195,9 +185,3 @@ def test_calibration_is_per_printer_with_fallback(tmp_path, monkeypatch):
         assert fit.hole_d(5.0) == pytest.approx(5.35)
     finally:
         fit.set_material(None)
-
-
-def test_profile_sync_keeps_presets_of_every_configured_printer():
-    models = profiles.printer_models()
-    assert all(f"Bambu Lab {m} nozzle".startswith(models) for m in ("H2C 0.6", "X1 Carbon 0.4", "A1 mini 0.4"))
-    assert not "Bambu Lab H2D 0.4 nozzle".startswith(models)
