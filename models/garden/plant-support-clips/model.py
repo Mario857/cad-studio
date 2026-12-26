@@ -73,6 +73,7 @@ from cadlib import *
 
 # Coordinates: ring axis = Z (the stem direction in use), mouth on +X. Printed exactly as modelled (flat).
 META = dict(
+    loose_set=True,            # independent parts, nothing to assemble
     material="PETG",
     quality="standard",
     standing=False,

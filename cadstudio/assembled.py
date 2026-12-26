@@ -11,6 +11,7 @@ from .report import Check
 DESK_EPS_MM = 0.4
 MAX_OVERLAP_MM3 = 0.5
 LAPTOP_OVERLAP_MM3 = 1.0
+SAME_MM = 0.01
 
 
 def _settings(module) -> list[int | None]:
@@ -20,7 +21,7 @@ def _settings(module) -> list[int | None]:
     angles = getattr(module, "ANGLES", None)
     if angles:
         return list(range(1, len(angles) + 1))
-    return [2]
+    return list(getattr(module, "SETTINGS", None) or [2])
 
 
 def _call(fn, setting):
@@ -50,7 +51,19 @@ def _mesh(parts: list):
         return load_mesh(stl)
 
 
-def check_one(module, setting) -> Check:
+def _same_as_plate(parts: list, printed: list) -> bool:
+    """True when every part sits exactly where build() put it: that is the plate again, not the use pose."""
+    if len(printed) < 2 or len(parts) != len(printed):
+        return False
+
+    def corners(part) -> list[float]:
+        box = part.bounding_box()
+        return [*box.min, *box.max]
+
+    return all(abs(a - b) < SAME_MM for one, two in zip(parts, printed) for a, b in zip(corners(one), corners(two)))
+
+
+def check_one(module, setting, printed: list = ()) -> Check:
     from .gravity import use_stability
     from .interference import overlap_volume
     from .probe import ProbeError, measure
@@ -58,6 +71,8 @@ def check_one(module, setting) -> Check:
     parts = _shapes(_call(module.assembled, setting), "assembled()")
     tag = f"setting {setting}" if setting is not None else "assembled"
     fails, facts = [], {"parts": len(parts)}
+    if _same_as_plate(parts, list(printed)):
+        fails.append(f"{tag} is the print layout again: move every part to where it sits in use")
     low = min(float(part.bounding_box().min.Z) for part in parts)
     facts["min_z"] = round(low, 2)
     if low < -DESK_EPS_MM:
@@ -102,17 +117,19 @@ def check_one(module, setting) -> Check:
     if fails:
         more = f" (+{len(fails) - 3} more)" if len(fails) > 3 else ""
         return Check("assembled", "FAIL", "; ".join(fails[:3]) + more, facts)
-    warn = use.status == "WARN"
+    warn = use.status == "WARN" or not probes
     summary = f"{tag}, {len(parts)} parts, {len(probes)} probes, {use.summary}"
+    if not probes:
+        summary += " — nothing proves the joints: add assembled_probes()"
     return Check("assembled", "WARN" if warn else "OK", summary, facts)
 
 
-def assembled_check(module) -> Check | None:
+def assembled_check(module, printed: list = ()) -> Check | None:
     """None when the model has no assembled pose and build() is already the use pose."""
     if not hasattr(module, "assembled"):
         return None
     try:
-        results = [check_one(module, setting) for setting in _settings(module)]
+        results = [check_one(module, setting, printed) for setting in _settings(module)]
     except Exception as error:
         return Check("assembled", "FAIL", f"assembled pose could not be checked: {error}")
     fails = [item for item in results if item.status == "FAIL"]
@@ -126,10 +143,15 @@ def assembled_check(module) -> Check | None:
 
 
 def missing_assembled(parts: list, meta: dict, module) -> Check | None:
-    """A multi-part print layout is not the use pose unless assembly=True or assembled() exists."""
+    """Several printed parts need a use pose, unless they are independent (loose_set) or already placed (assembly).
+
+    WARN, not FAIL: the plate itself is fine to print, only nobody has shown that the kit goes together.
+    """
     if meta.get("assembly") or hasattr(module, "assembled"):
         return None
     if len(parts) < 2:
         return None
-    return Check("assembled", "FAIL",
-                 "print layout has several parts and no assembled() pose: check the kit in use, not only on the plate")
+    if meta.get("loose_set"):
+        return Check("assembled", "SKIP", f"loose_set: {len(parts)} parts declared as used on their own")
+    return Check("assembled", "WARN", f"{len(parts)} parts and no use pose: add assembled() (docs/kits.md), "
+                 "or loose_set=True if they are never joined")

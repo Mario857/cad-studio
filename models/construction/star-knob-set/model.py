@@ -102,6 +102,7 @@ DIMS = {
 
 # Coordinates = in-use orientation (hub face down on the work), Z up, mm. Printed exactly like this.
 META = dict(
+    loose_set=True,            # independent parts, nothing to assemble
     material="PETG",
     quality="strong",
     standing=False,

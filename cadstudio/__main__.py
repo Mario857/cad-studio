@@ -145,7 +145,7 @@ def run_check(name: str, do_slice: bool, do_preview: bool, do_sweep: bool = Fals
     module, _ = load_module(name)
     if missing := missing_assembled(result.parts or result.pieces, result.meta, module):
         report.add(missing)
-    elif assembled := assembled_check(module):
+    elif assembled := assembled_check(module, result.parts):
         report.add(assembled)
     estimated_grams = mesh.volume / 1000 * density(result.meta["material"]) * audit_cfg()["fill_fraction"]
     use_index = len(report.checks)

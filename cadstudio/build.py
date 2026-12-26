@@ -24,6 +24,7 @@ META_DEFAULTS = {
     "mates": [],
     "probes": [],  # functional probes, see probe.py
     "assembly": False,
+    "loose_set": False,  # True: the parts of build() are independent, there is nothing to assemble
     "status": None,  # draft | proto | validated (a PRINTLOG.md ending in `ok` implies validated)
 }
 

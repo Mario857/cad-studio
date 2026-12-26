@@ -63,6 +63,7 @@ from cadlib import *
 
 # Coordinates = print orientation (flat on bed), Z up, mm.
 META = dict(
+    loose_set=True,            # independent parts, nothing to assemble
     material="PETG",
     quality="standard",
     standing=False,

@@ -83,6 +83,7 @@ TEXT_ROW = 3.6        # label centre above / below the grip middle
 PITCH = 36.0          # spacing of the three tubes on the bed
 
 META = dict(
+    loose_set=True,            # independent parts, nothing to assemble
     material="PETG",
     quality="draft",                # thicker layers: hex bores are vertical, so fit is set in XY; keeps the plate < 1 h
     standing=False,

@@ -70,6 +70,7 @@ PAIR_GAP = 5.0   # bed spacing between the two squares (hypotenuse to hypotenuse
 
 # Coordinates = in-use orientation (lying flat in the corner), Z up, mm.
 META = dict(
+    loose_set=True,            # independent parts, nothing to assemble
     material="PETG",
     quality="standard",
     standing=False,

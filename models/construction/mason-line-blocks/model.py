@@ -89,6 +89,7 @@ TOP_CHAMFER = 0.6
 PAIR_GAP = 8.0      # print spacing between the two identical blocks
 
 META = dict(
+    loose_set=True,            # independent parts, nothing to assemble
     material="PETG",
     quality="standard",
     standing=False,            # hangs on the wall corner, held by line tension

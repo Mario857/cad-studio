@@ -35,6 +35,7 @@ from build123d import *
 from cadlib import *
 
 META = dict(
+    loose_set=True,            # independent parts, nothing to assemble
     material="ABS",
     quality="fine",
     standing=False,

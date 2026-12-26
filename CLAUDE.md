@@ -52,14 +52,14 @@ Many models → `./cad recheck [names|--all|--stale]`, never a loop of checks.
 
 ## Model contract
 
-- mm. Coordinates = in-use orientation, Z up, standing on z=0 if it stands. Every dimension is an UPPER_CASE parameter at the top.
+- mm. Coordinates = in use, Z up, on z=0 if it stands. Every dimension: an UPPER_CASE parameter at the top.
 - `build()` returns a `Part`, or a list printed together exactly as placed (< 0.2 mm apart → fused, WARN).
 - `META`: `material` = a family (PLA PLA-MATTE PLA-TOUGH PETG ABS ASA TPU PC), never a brand or preset. The user names a
   filament → write its family; `config/filaments.toml` maps families to the user's own filaments per printer.
   `quality` draft | standard | strong | fine. `standing` (tip-over audit).
   `print_orientation` "auto" | `(rx, ry, rz)`. `supports`/`brim` "auto" | "on" | "off". `copies`.
   `assembly=True`: parts are in use positions, overlap FAILs. `mates=[dict(a=0, b=1, clearance=(min, max))]` (part indices).
-  Print layout needs `assembled()`; `./cad check` audits it.
+  Parts that join: `assembled()`, see `docs/kits.md`. Parts that never join: `loose_set=True`.
 - `loads=[dict(at=(x,y,z), grams=g)]`, `force=[dict(at=(x,y,z), newtons=N, dir=(dx,dy,dz))]` → `strength`. Give each
   `root=((x,y,z),(nx,ny,nz))`: a point inside the section that carries it (arm meets plate) + its normal; without it the result is
   a guess. Needed safety factor: 3, permanent loads 5 (creep). Entries with the same root add up; notches and infill are ignored.
