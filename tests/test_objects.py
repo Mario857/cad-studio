@@ -28,4 +28,4 @@ def test_fasteners_match_metric():
 
 def test_query_and_unverified():
     assert "eur-2-coin" in {o.name for o in list_objects("coin")}
-    assert obj("curtain-rod").status == "UNVERIFIED"
+    assert obj("iphone-case").status == "UNVERIFIED"

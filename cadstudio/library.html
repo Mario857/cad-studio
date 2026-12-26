@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Print library</title>
+<meta name="claude:search" content="Library of 3D-printable parts designed with cad-studio. Search, filter by category, material and bed size, open a part to see its views, and download the print file (3MF) and the Python source. White gallery with a gold header, like a print library or model browser.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17150f);--ink:light-dark(#1c1a14,#f3efe4);--soft:light-dark(#5d584a,#b9b19c);--line:light-dark(#ddd7c6,#3a3528);--gold:#e0ac2b;--blue:light-dark(#1f5fae,#8fbcf2);--red:light-dark(#b3261e,#ff9a8f);--tile:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.w{max-width:1240px;margin:auto;padding-inline:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--gold);color:#1c1a14;padding:28px 0 22px}
+header h1{font-size:clamp(34px,6vw,52px);font-weight:700}
+header p{margin:6px 0 18px;max-width:62ch}
+.bar{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));gap:10px}
+.bar label{font-size:14px;font-weight:600;display:grid;gap:4px}
+.bar input,.bar select{height:44px;width:100%;border:0;border-radius:4px;background:#fff;color:#1c1a14;padding:0 12px;font-size:16px}
+header :focus-visible{outline-color:#1c1a14}
+@media(max-width:800px){.bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bar label:first-child{grid-column:1/-1}}
+</style>
+<header><div class="w"><h1>Print library</h1>
+<p>3D-printable parts with their source. Print files are sliced for one printer; for another one, open the file in your slicer and slice it again.</p>
+<div class="bar">
+<label>Search<input id="q" type="search" placeholder="hook, bottle, M4, phone" autocomplete="off"></label>
+<label>Category<select id="cat"><option value="">All</option></select></label>
+<label>Show<select id="ok"><option value="">All parts</option><option value="printed">Printed and fits</option><option value="flaw">Known flaw</option></select></label>
+<label>Bed size<select id="bed"><option value="0">Any</option><option value="180">180 mm (A1 mini)</option><option value="256">256 mm (A1, P1, X1)</option></select></label>
+<label>Sort by<select id="sort"><option value="name">Name</option><option value="updated">Newest</option><option value="minutes">Print time</option><option value="grams">Weight</option></select></label>
+</div></div></header>
+<style>
+#count{margin:18px 0 12px;color:var(--soft)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));gap:22px 16px;padding-bottom:28px}
+.card{display:flex;flex-direction:column;text-align:start;background:none;border:0;padding:0;cursor:pointer}
+.pic{display:block;aspect-ratio:1;overflow:hidden;background:var(--tile);border:1px solid var(--line);border-radius:4px;position:relative}
+.pic i{position:absolute;inset:0;background:center/contain no-repeat;transition:transform .25s}
+.pic i.look{background-size:cover;background-position:100% 50%}
+.card:hover i{transform:scale(1.05)}
+.card h3{font-size:21px;font-weight:600;margin-top:9px;overflow-wrap:anywhere}
+.card span{font-size:14px;color:var(--soft)}
+.card .flag{color:var(--red);font-weight:600}
+#more{display:block;margin:0 auto 48px;height:48px;padding:0 26px;border:2px solid var(--ink);border-radius:4px;background:none;font-weight:600;cursor:pointer}
+#more[hidden]{display:none}
+</style>
+<main class="w"><p id="count" aria-live="polite">Loading the parts…</p><div id="grid"></div><button id="more" hidden>Show more</button></main>
+<style>
+dialog{width:min(960px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:6px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#000a}
+.d{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.d>div:first-child{background:#fff;align-self:stretch}.d img{display:block;width:100%;height:auto}
+.t{padding:22px}
+.t h2{font-size:34px;overflow-wrap:anywhere;padding-inline-end:44px}
+.t p{margin:10px 0}
+.warn{background:light-dark(#fde8e5,#4a1a16);color:light-dark(#7d1610,#ffd2cc);padding:10px 12px;border-radius:4px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:14px 0}
+dt{color:var(--soft)}dd{margin:0;font-weight:500}
+.t button{display:flex;width:100%;text-align:start;background:none;cursor:pointer;align-items:center;min-height:46px;margin-top:8px;padding:6px 14px;border-radius:4px;border:2px solid var(--blue);color:var(--blue);font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.t button.main{background:var(--blue);color:light-dark(#fff,#17150f)}
+.t button:disabled{opacity:.55;cursor:default}
+#x{position:absolute;inset-block-start:10px;inset-inline-end:10px;width:44px;height:44px;border:0;border-radius:4px;background:light-dark(#eee9da,#3a3528);font-size:24px;line-height:1;cursor:pointer}
+@media(max-width:700px){.d{grid-template-columns:minmax(0,1fr)}}
+</style>
+<dialog id="dlg" aria-labelledby="dn"><button id="x" aria-label="Close">×</button><div class="d" id="body"></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),ids=['q','cat','ok','bed','sort'],STEP=48;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const time=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');
+const title=n=>{const s=n.replace(/-/g,' ');return s[0].toUpperCase()+s.slice(1)};
+const at=(r,f)=>'parts/'+encodeURIComponent(r.name)+'/'+encodeURIComponent(f);
+let all=[],list=[],shown=0,saver;
+const ready=window.claude?.use?claude.use('downloads').then(d=>saver=d,()=>null):Promise.resolve();
+const card=r=>{
+  const b=el('button','card');b.type='button';b.dataset.n=r.name;
+  const p=el('span','pic'),i=el('i',r.look?'look':'');if(r.look||r.picture)i.style.backgroundImage='url("'+at(r,r.look?'look.webp':'thumb.webp')+'")';p.append(i);
+  b.append(p,el('h3','',title(r.name)),el('span','',[r.material,r.grams&&r.grams+' g',r.minutes&&time(r.minutes)].filter(Boolean).join(' · ')));
+  if(r.flaw)b.append(el('span','flag','Known flaw'));else if(r.printed)b.append(el('span','','Printed and fits'));
+  return b};
+const more=()=>{$('grid').append(...list.slice(shown,shown+STEP).map(card));shown=Math.min(list.length,shown+STEP);$('more').hidden=shown>=list.length};
+const draw=()=>{
+  const words=$('q').value.toLowerCase().split(/\s+/).filter(Boolean),c=$('cat').value,o=$('ok').value,bed=+$('bed').value,k=$('sort').value;
+  list=all.filter(r=>(!c||r.category==c)&&(!o||r[o])&&(!bed||Math.max(...r.size)<=bed)&&words.every(w=>r.hay.includes(w)));
+  list.sort((a,b)=>k=='name'?a.name.localeCompare(b.name):k=='updated'?b.updated.localeCompare(a.updated)||a.name.localeCompare(b.name):a[k]-b[k]);
+  $('grid').replaceChildren();shown=0;more();
+  $('count').textContent=list.length?list.length+(list.length==1?' part':' parts'):all.length?'No part matches. Try fewer words or another filter.':'No parts yet. Ask Claude to design one.';
+  try{localStorage.setItem('lib1',JSON.stringify(ids.map(i=>$(i).value)))}catch{}};
+const save=async(r,f,b)=>{
+  const was=b.textContent;b.disabled=true;b.textContent='Preparing '+f+'…';
+  try{const x=await fetch(at(r,f));if(!x.ok)throw{code:'missing'};
+    let n=f,data=await x.blob();if(/\.(py|scad)$/.test(f))n=f+'.txt';
+    if(n=='model.py.txt'||n=='detail.py.txt'||n=='PRINTLOG.md')n=r.name+'-'+n;
+    await saver.save({filename:n,data});b.textContent='Saved '+n}
+  catch(e){b.textContent=e?.code=='declined'?was:e?.code=='missing'?'This file is only available to invited people':'Could not save. Try again on a computer'}
+  b.disabled=false;setTimeout(()=>b.textContent=was,4000)};
+const open=async n=>{
+  const r=all.find(v=>v.name==n);if(!r)return;
+  const im=el('div');for(const [has,f,alt] of [[r.look,'look.webp','plain version next to the detailed ones'],[r.picture,'picture.webp','views from four sides']])if(has){const g=el('img');g.src=at(r,f);g.alt=title(n)+': '+alt;im.append(g)}
+  const t=el('div','t'),h=el('h2','',title(n));h.id='dn';t.append(h,el('p','',r.text));
+  if(r.flaw)t.append(el('p','warn','Known flaw: '+r.flaw));
+  const dl=el('dl');for(const [a,b] of [['Size',r.size.join(' × ')+' mm'],['Material',r.material],['Weight',r.grams&&r.grams+' g'],['Print time',r.minutes&&time(r.minutes)],['Category',title(r.category)],['Real print',r.printed?'Printed and fits':'No result recorded yet'],['Added',r.updated]])if(b)dl.append(el('dt','',a),el('dd','',b));
+  t.append(dl);if(r.unsliced)t.append(el('p','','Too large to store sliced: slice it in Bambu Studio before printing.'));
+  const box=el('div');t.append(box);$('body').replaceChildren(im,t);if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;
+  await ready;
+  if(!saver){box.append(el('p','','Files can be downloaded by the owner and invited people, in claude.ai.'));return}
+  const names=[...r.prints,...r.source];names.forEach((f,i)=>{
+    const kind=f.endsWith('.3mf')?'Print file':f=='model.py'?'Source, build123d':f=='detail.py'?'Source of the detailed look':f=='PRINTLOG.md'?'Print log':'Extra file';
+    const b=el('button',i?'':'main',kind+(r.prints.length>1&&f.endsWith('.3mf')||kind=='Extra file'?': '+f:''));b.type='button';b.addEventListener('click',()=>save(r,f,b));box.append(b)})};
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)location.hash==='#'+b.dataset.n?open(b.dataset.n):location.hash=b.dataset.n});
+$('more').addEventListener('click',more);
+$('x').addEventListener('click',()=>$('dlg').close());
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+$('dlg').addEventListener('close',()=>{if(location.hash)history.replaceState(null,'',location.pathname+location.search)});
+const route=()=>{const n=location.hash.slice(1);if(n)open(n);else if($('dlg').open)$('dlg').close()};
+addEventListener('hashchange',route);
+for(const i of ids)$(i).addEventListener('input',draw);
+fetch('parts.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  const seen=new Set;all=d.filter(r=>!seen.has(r.name)&&seen.add(r.name)); // newest line first
+  for(const r of all)r.hay=[r.name.replace(/-/g,' '),r.name,r.category,r.material,r.text].join(' ').toLowerCase();
+  for(const c of [...new Set(all.map(r=>r.category))].sort()){const o=el('option','',title(c)+' ('+all.filter(r=>r.category==c).length+')');o.value=c;$('cat').append(o)}
+  try{const s=JSON.parse(localStorage.getItem('lib1'));s?.forEach((v,i)=>{$(ids[i]).value=v;if($(ids[i]).selectedIndex===-1)$(ids[i]).selectedIndex=0})}catch{}
+  draw();route()}).catch(()=>{$('count').textContent='The list of parts did not load. Reload the page to try again.'});
+}
+</script></body></html>

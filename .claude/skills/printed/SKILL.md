@@ -5,9 +5,9 @@ argument-hint: <model-name> <ok|fail|tweak> <what happened>
 ---
 Real print result: $ARGUMENTS
 
-1. **Log it first**, in the user's words with numbers: `./cad log <name> ok|fail|tweak "<note>"`.
+1. **Log it first** (part not in `models/` → `library` get), in the user's words with numbers: `./cad log <name> ok|fail|tweak "<note>"`.
    `ok` = used as intended, not merely "came off the bed". Unclear which, or no number for a fit → log it as `tweak` with
-   what you know, commit (step 6), and end the reply with ONE question.
+   what you know, store it (step 6), and end the reply with ONE question.
 2. **`ok`**: if a dimension was UNVERIFIED and the print confirmed it, retag it `MEASURED (print <date>)`.
    Fit gauge → write the winning size into the real model, and into `cadlib/objects.py` if the object will come up again.
    Then the real part can be designed or finished.
@@ -29,7 +29,7 @@ Real print result: $ARGUMENTS
    changes this model, not `FIT` or the calibration: those need the coupon or the same error on several parts.
    If a check could have caught it, add the probe.
 5. **Fix** the model per `/tweak` (the one parameter that explains the failure, never re-guess others).
-6. **Commit and push, also for `ok`**: the model folder plus any changed `docs/lessons.md`, `cadlib/objects.py`,
-   `config/calibration.toml`. Uncommitted results die with a cloud session.
+6. **Store it, also for `ok`**: the `library` skill (it uploads `PRINTLOG.md` with the part). Changed `docs/lessons.md`,
+   `cadlib/objects.py` or `config/calibration.toml` → offer to commit them: a cloud session loses them when it ends.
 
 Reply in ≤ 3 lines: logged result, cause + confidence, what changed and what to print next (gauge or slice before full part).

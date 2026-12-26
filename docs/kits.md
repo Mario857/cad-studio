@@ -14,4 +14,4 @@ Several positions: `def assembled(setting)` plus `SETTINGS = (1, 2, 3)` (or `ANG
 Parts that never join (tags, shims, a pair of brackets) → `loose_set=True` in META. Already placed as in use by `build()` →
 `assembly=True`. Do not use either to silence the check on a real kit.
 
-Smallest example: `models/kitchen/coaster-holder/model.py`.
+Smallest example: `models/examples/coaster-holder/model.py`.

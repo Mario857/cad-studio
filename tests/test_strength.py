@@ -59,9 +59,9 @@ def test_guess_never_fails():
 
 
 def test_user_presets_use_their_own_material():
-    assert material_strength("AzureFilm ABS PLUS @BBL H2C 0.4 nozzle")[:2] == material_strength("ABS")[:2]
+    assert material_strength("Acme ABS PLUS @BBL H2C 0.4 nozzle")[:2] == material_strength("ABS")[:2]
     assert material_strength("Hyperspeed PETG")[:2] == material_strength("PETG")[:2]
-    assert "no strength data" in material_strength("Eryone PA12-GF @BBL H2C 0.4 nozzle")[2]
+    assert "no strength data" in material_strength("Acme PA12-GF @BBL H2C 0.4 nozzle")[2]
 
 
 ROOT = ((0, 0.5, 40), (0, 1, 0))

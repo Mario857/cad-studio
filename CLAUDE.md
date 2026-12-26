@@ -38,14 +38,14 @@ Only the `probe` line says whether a part works, and only for the probes you dec
 
 ## Workflow
 
-0. `./cad list <word>`: a model for this exists → change that one.
+0. `./cad list <word>`: a model for this exists → change that one. Elsewhere: `library` get.
 1. `./cad new <kebab-name> --category <dir>`: bathroom christmas construction garden home kitchen money music office outdoor
    pet phone, else misc. Edit its `model.py`.
 2. `./cad check <name> --no-slice` until only slicing is open; a WARN you keep needs its reason in the docstring.
    Clearances: once with `--sweep` (CLEAR/GAP/TOL float parameters ±0.1 mm).
 3. `./cad check <name>` once (up to 10 minutes). Done = `ready to print: yes`; PASS alone is not.
-4. Commit the model folder with `out/` as `<name>: <what changed>`, push a branch (never the default one), offer a pull
-   request. One commit per finished design.
+4. `library` skill: upload the part to the user's print library. Do not commit parts: `models/` is ignored by git, except the five
+   in `models/examples/`, which are the test of the pipeline.
 
 Many models → `./cad recheck [names|--all|--stale]`, never a loop of checks.
 

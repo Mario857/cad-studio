@@ -211,103 +211,11 @@ def test_new_warns_about_similar_name(repo, monkeypatch, capsys):
     assert "WARN" not in capsys.readouterr().out
 
 
-@pytest.fixture
-def git_repo(tmp_path):
-    """check-changed.sh in a throwaway repo, with a ./cad that only echoes its arguments."""
-    def git(*args):
-        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", *args], cwd=tmp_path, check=True,
-                       capture_output=True)
-
-    (tmp_path / "scripts").mkdir()
-    shutil.copy(Path(cli.REPO) / "scripts" / "check-changed.sh", tmp_path / "scripts")
-    (tmp_path / "cad").write_text('#!/bin/sh\necho "cad $*"\ncase "$2" in *bad*) exit 1;; esac\n')
-    (tmp_path / "cad").chmod(0o755)
-    git("init", "-q", "-b", "main")
-    git("add", ".")
-    git("commit", "-qm", "base")
-
-    def change(*keys, text="x"):
-        for key in keys:
-            (tmp_path / "models" / key).mkdir(parents=True, exist_ok=True)
-            (tmp_path / "models" / key / "model.py").write_text(text)
-        git("add", ".")
-        git("commit", "-qm", "change")
-
-    def script(base):
-        return subprocess.run(["bash", "scripts/check-changed.sh", base], cwd=tmp_path, capture_output=True, text=True)
-
-    return SimpleNamespace(change=change, script=script)
-
-
-def test_check_changed_bad_base_is_loud(git_repo):
-    done = git_repo.script("origin/nope")
-    assert done.returncode == 2 and "origin/nope" in done.stderr
-
-
-def test_check_changed_summary(git_repo):
-    assert git_repo.script("HEAD").returncode == 0
-    git_repo.change("home/good", "pet/bad")
-    done = git_repo.script("HEAD~1")
-    assert done.returncode == 1 and "cad check home/good --no-slice" in done.stdout
-    assert "2 model(s) checked against HEAD~1, 1 not ready\n  pet/bad" in done.stdout
-
-
-def test_check_changed_is_strict_for_new_and_probed_models_only(git_repo):
-    git_repo.change("home/old")
-    assert "--strict" in git_repo.script("HEAD~1").stdout  # new model
-    git_repo.change("home/old", text="y")
-    assert "--strict" not in git_repo.script("HEAD~1").stdout  # only touched
-    git_repo.change("home/old", text="META = dict(probes=[*screw_probes(*S)])")
-    assert "--strict" in git_repo.script("HEAD~1").stdout  # brought up to standard
-
-
-@pytest.mark.parametrize("text, strict", [
-    ('META = dict(\n    material="PLA",\n    probes=[\n        *screw_probes(*S, what="top"),\n    ],\n)', True),  # the usual layout
-    ('META = dict(material="PLA",\n            probes=[  # what it must do\n                dict(kind="hole")])', True),
-    ('META = {\n    "probes": [\n        dict(kind="free"),\n    ],\n}', True),
-    ("META = dict(probes=PROBES)", True),
-    ('META = dict()\nMETA["probes"] = [\n    dict(kind="solid")]', True),
-    ("META = dict(material='PLA',\n    probes=[\n    ],\n)", False),
-    ("META = dict(probes=[])  # probes=[dict(kind='hole')] later", False),
-    ('"""probes=[\n  dict(kind="hole")]"""\nMETA = dict(material="PLA")', False),  # only talks about them
-    ("META = dict(probes=[\n", True),  # does not parse: not a reason to look less closely
-])
-def test_check_changed_sees_probes_however_they_are_written(git_repo, text, strict):
-    git_repo.change("home/old")
-    git_repo.change("home/old", text=text)
-    done = git_repo.script("HEAD~1")
-    assert ("cad check home/old --no-slice --no-preview --strict" in done.stdout) is strict, done.stdout + done.stderr
-
-
-@pytest.mark.parametrize("before, after, code", [("spec", "spec", 0), ("spec", "spec,strength", 1), ("probe,spec", "spec", 0),
-                                                 ("build FAIL", "build FAIL", 1), ("", "spec", 1)])
-def test_check_changed_excuses_only_what_was_open_before(git_repo, tmp_path, before, after, code):
-    """The stub reports the model's comment as its open items."""
-    (tmp_path / "cad").write_text("""#!/bin/sh
-items=$(sed -n 's/^# *//p' "models/$2/model.py" | sed 's/[^,][^,]*/"&"/g')
-mkdir -p "models/$2/out"
-echo "{\\"open\\": [$items]}" > "models/$2/out/report.json"
-[ -z "$items" ]
-""")
-    probes = "\nMETA = dict(probes=[1])"
-    git_repo.change("home/old", text=f"# {before}{probes}")
-    git_repo.change("home/old", text=f"# {after}{probes}\nX = 1")
-    done = git_repo.script("HEAD~1")
-    assert done.returncode == code, done.stdout + done.stderr
-    assert not (tmp_path / "models" / "home" / "zz-before").exists()
-
-
-def test_check_changed_takes_the_commit_before_a_push(git_repo):
-    """CI on a push to the default branch: base = the old tip; for a new branch GitHub sends zeros."""
-    git_repo.change("home/old")
-    git_repo.change("pet/bad")
-    done = git_repo.script("0" * 40)
-    assert done.returncode == 1 and "1 model(s) checked against HEAD~1" in done.stdout and "home/old" not in done.stdout
-
-
-def test_ci_audits_models_on_pull_requests_and_pushes_to_the_default_branch():
+def test_ci_covers_every_example_and_names_it():
+    """The examples are the whole pipeline's test; a new one has to say in the workflow what it is there for."""
     workflow = (Path(cli.REPO) / ".github" / "workflows" / "test.yml").read_text()
-    assert "on: [push, pull_request]" in workflow and "default_branch" in workflow and "github.event.before" in workflow
+    names = [path.parent.name for path in (Path(cli.REPO) / "models" / "examples").glob("*/model.py")]
+    assert len(names) == 5 and all(f"{name}:" in workflow for name in names)
 
 
 def test_big_first_print_is_advice_not_a_blocker():

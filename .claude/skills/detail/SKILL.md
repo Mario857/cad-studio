@@ -26,7 +26,7 @@ Result: `out/<name>-<look>.3mf` beside the plain print file. It is a mesh: no ST
      first, then add. Without them the `keep` check FAILs.
    - Paths and holes the user needs: META probes of the model run again on the result; add more with `PROBES = [...]`.
 4. **Write `detail.py`.** Start from the matching example, the only other models to read here:
-   `models/garden/plant-pot/detail.py` (wall) or `models/money/piggy-bank/detail.py` (sculpt). Contract: docstring of
+   `models/examples/plant-pot/detail.py` (wall) or `models/examples/piggy-bank/detail.py` (sculpt). Contract: docstring of
    `cadstudio/detail.py`; shapes for `sculpt(k)`: `ellipsoid`, `limb`, `tube`, joined with `k.blend(a, b, soft)`, cut with
    `k.carve(a, b)`, `pair=True` = left and right. Own texture: `def texture_<look>(u, z, p, length)` in `detail.py`.
    - Details ≥ 0.8 mm wide, 0.6-2.5 mm deep: finer ones vanish in a 0.4 mm nozzle.
@@ -37,7 +37,7 @@ Result: `out/<name>-<look>.3mf` beside the plain print file. It is a mesh: no ST
    function: a FAIL there is fixed in the recipe, never by loosening `add`/`cut`. `holes` = a detail broke through a wall; a ring you
    add on purpose → `loops=1`. Look at `out/detail.png` (plain left, detailed right) ONCE per round for `sculpt`, once for `wall`.
 6. **Deliver.** Full `./cad detail <name> --look <look>`, send `out/detail.png`. Say: time and grams against the plain version, what
-   stayed exact, supports, and that a print shows layer lines the picture does not. The user picks; commit `detail.py` with only the
-   chosen look's files (`<name>-<look>.3mf`, `detail-<look>.md`, `.json`, `detail.png`), as in the CLAUDE.md workflow.
+   stayed exact, supports, and that a print shows layer lines the picture does not. Delete the
+   print files of looks nobody chose, then the `library` skill (it takes `detail.py`, the look and its picture along).
 
 After a change of `model.py`, `./cad check` warns that the detailed file is outdated → run `./cad detail` again.

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Simulate a fresh Claude Code cloud session (x86_64 Ubuntu 24.04) in Docker: setup + full check.
-# Usage: scripts/test-cloud-env.sh [model-name]   (default: phone-stand)
+# Usage: scripts/test-cloud-env.sh [model-name]   (default: bike-helmet-hook)
 set -euo pipefail
 cd "$(dirname "$0")/.."
-MODEL="${1:-phone-stand}"
+MODEL="${1:-bike-helmet-hook}"
 NAME="cad-studio-cloud-test"
 docker rm -f "$NAME" >/dev/null 2>&1 || true
 

@@ -415,6 +415,26 @@ def cmd_detail(args) -> int:
     return 1 if any(report.verdict == "FAIL" for report in reports) else 0
 
 
+def cmd_library(args) -> int:
+    """Prepare finished parts for upload to the print library (a Claude artifact)."""
+    from .library import TARGET, LibraryError, prepare
+
+    if args.action == "add" and not args.names:
+        print("name the parts to add")
+        return 2
+    try:
+        done = prepare(args.action, args.names)
+    except (LibraryError, OSError, ValueError) as error:
+        print(f"library FAIL: {error}")
+        return 1
+    print(f"{done['parts']} part(s), {done['files']} files, {done['mb']:.1f} MB: upload in {done['calls']} call(s), "
+          f"listed in {TARGET / 'upload.json'}")
+    if args.action == "add":
+        print("then insert below the first line of parts.json, with a comma at the end:")
+        print(done["rows"] + ",")
+    return 0
+
+
 def last_result(path: Path, cache: dict) -> tuple[str, str]:
     """(verdict, ready) from report.json, or from the last recheck when the report is older than model or audit."""
     name = model_key(path.parent)
@@ -549,6 +569,11 @@ def main() -> int:
     detailed.add_argument("--no-slice", action="store_true", help="skip slicing while iterating")
     detailed.add_argument("--no-picture", action="store_true", help="skip out/detail.png (plain next to detailed)")
     detailed.set_defaults(run=cmd_detail)
+
+    library = commands.add_parser("library", help="prepare finished parts for the print library (Claude artifact)")
+    library.add_argument("action", choices=["add", "new", "page"], help="add parts; new library from the named or all parts; only the page")
+    library.add_argument("names", nargs="*")
+    library.set_defaults(run=cmd_library)
 
     log = commands.add_parser("log", help="record a real print result (ok | fail | tweak)")
     log.add_argument("name")

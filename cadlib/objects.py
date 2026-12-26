@@ -52,9 +52,9 @@ for _size, _s in METRIC.items():
 
 # --- bearings, batteries, coins ---
 _add("608-bearing", dict(bore=8.0, od=22.0, width=7.0), "ISO 15 (608 skate bearing)", "STANDARD")
-_add("aa-battery", dict(d=14.5, l=50.5), "IEC 60086 (R6)", "STANDARD", "models/home/battery-organizer")
-_add("aaa-battery", dict(d=10.5, l=44.5), "IEC 60086 (R03)", "STANDARD", "models/home/battery-organizer")
-_add("9v-battery", dict(w=26.5, t=17.5, h=48.5), "IEC 60086 (6F22)", "STANDARD", "models/home/battery-organizer")
+_add("aa-battery", dict(d=14.5, l=50.5), "IEC 60086 (R6)", "STANDARD")
+_add("aaa-battery", dict(d=10.5, l=44.5), "IEC 60086 (R03)", "STANDARD")
+_add("9v-battery", dict(w=26.5, t=17.5, h=48.5), "IEC 60086 (6F22)", "STANDARD")
 _add("cr2032", dict(d=20.0, t=3.2), "IEC 60086 (CR2032)", "STANDARD")
 _add("eur-2-coin", dict(d=25.75, t=2.20), "ECB euro coin specifications", "STANDARD")
 _add("eur-1-coin", dict(d=23.25, t=2.33), "ECB euro coin specifications", "STANDARD")
@@ -68,10 +68,10 @@ _add("us-penny", dict(d=19.05, t=1.52), "US Mint specifications", "STANDARD")
 # --- phone ---
 _add("iphone-15-pro-max", dict(w=76.7, h=159.9, t=8.25, grams=221), "Apple tech specs (bare phone)", "STANDARD",
      "camera plateau excluded; add case thickness separately")
-_add("iphone-case", dict(wall_per_side=2.5, grams=30), "models/phone/ip15pm-magsafe-desk-stand assumption",
+_add("iphone-case", dict(wall_per_side=2.5, grams=30), "typical bumper case",
      "UNVERIFIED", "measure your case")
 _add("magsafe-puck", dict(d=56.0, t=5.5, centre_from_phone_bottom=80.0),
-     "models/phone/ip15pm-magsafe-desk-stand docstring", "UNVERIFIED", "third-party pucks differ")
+     "typical puck", "UNVERIFIED", "third-party pucks differ")
 
 # --- laptop ---
 _add("macbook-pro-13", dict(w=304.1, d=212.4, t=15.6, grams=1400), "Apple tech specs, MacBook Pro 13-inch M1 2020",
@@ -83,18 +83,12 @@ _add("macbook-air-13", dict(w=304.1, d=215.0, t=11.3, grams=1230), "Apple tech s
 _add("macbook-air-15", dict(w=340.4, d=237.6, t=11.5, grams=1510), "Apple tech specs, MacBook Air 15-inch M5 2026",
      "STANDARD", "closed, lid shut; base-only front-edge thickness is not published: measure it")
 
-# --- home / hardware documented in existing models (not independently verified) ---
-_add("curtain-rod", dict(d=9.0), "models/home/curtain-hook-* docstrings (user's rod)", "UNVERIFIED",
-     "measure with calipers")
-_add("upvc-window-frame", dict(outer_wall=2.75, screw_max_len=12.0, screw_d=3.5),
-     "models/home/curtain-hook-latch docstring (2.5-3 mm outer wall; steel liner >=10 mm behind surface)",
-     "UNVERIFIED", "keep screws <= 12 mm")
-_add("vhb-tape", dict(width=19.0), "models/home/curtain-rod-hook-vhb PLATE_W", "UNVERIFIED")
-_add("guitar-pot-shaft", dict(d=6.0, bushing_tip_d=10.5, bushing_protrusion=2.0),
-     "models/home/control-knob assumptions (6 mm split-knurl, metric pots)", "UNVERIFIED",
+# --- home / hardware (not independently verified) ---
+_add("vhb-tape", dict(width=19.0), "common roll width", "UNVERIFIED")
+_add("guitar-pot-shaft", dict(d=6.0, bushing_tip_d=10.5, bushing_protrusion=2.0), "metric pots with a 6 mm split knurl", "UNVERIFIED",
      "1/4 inch solid shafts are 6.35")
-_add("mason-jar-regular-mouth", dict(thread_major_d=70.0, thread_pitch=4.23, thread_depth=1.6),
-     "models/garden/mason-jar-tip-lid docstring (6 TPI)", "UNVERIFIED", "measure the jar glass")
+_add("mason-jar-regular-mouth", dict(thread_major_d=70.0, thread_pitch=4.23, thread_depth=1.6), "6 threads per inch", "UNVERIFIED",
+     "measure the jar glass")
 
 OBJECTS = MappingProxyType(_REG)
 
