@@ -15,7 +15,7 @@ add `--printer p1s|p2s|x1c|a1|a1-mini` to `./cad check`. One part = one parametr
 - Other models: only if the user names one or `./cad list` shows one that may do the job, docstring only (`sed -n '1,/^"""$/p'`).
 - At most 5 check iterations. Still FAIL → stop, report what blocks it and the options.
 - Ask only if a critical dimension is unknowable; otherwise assume and write it under `Assumptions:`.
-- Final reply ≤ 6 lines: what, key dims, time/grams, UNVERIFIED sizes and assumptions, open WARNs, path to the `.3mf`.
+- Final reply ≤ 6 lines: what, key dims, time/grams, UNVERIFIED sizes, open WARNs, path to the `.3mf`.
 
 ## Waste prevention (a part that passes the check can still be trash)
 
@@ -33,8 +33,7 @@ Only the `probe` line says whether a part works, and only for the probes you dec
 4. Docstring lines: `Assumptions:`, `Risks:` (what breaks first, how the user notices), `Accept:` (tests on the real part) and
    `Loads:` (what it carries, where, permanent or not; or "none"). No META `force`/`loads` and not "none" → `strength` WARN.
 5. Probe every screw/rod/pin hole, driver access and loaded root. A failed probe means the part does not work: fix the
-   geometry, never move the probe. CI refuses holes without probes, but it does not
-   see every hole: count them yourself.
+   geometry, never move the probe. CI refuses holes without probes; count every hole yourself.
 6. Print results: `/printed`. A `validated` part (`ok` log) fits: change its dimensions only with a reason.
 
 ## Workflow
@@ -49,7 +48,7 @@ Only the `probe` line says whether a part works, and only for the probes you dec
 4. Commit the model folder with `out/` as `<name>: <what changed>`, push a branch (never the default one), offer a pull request
    (CI audits models there and on pushes to main). One commit per finished design.
 
-Many models → `./cad recheck [names|--all|--stale]` (one process, no slicing), never a loop of checks.
+Many models → `./cad recheck [names|--all|--stale]`, never a loop of checks.
 
 ## Model contract
 
@@ -60,8 +59,7 @@ Many models → `./cad recheck [names|--all|--stale]` (one process, no slicing),
   `quality` draft | standard | strong | fine. `standing` (tip-over audit).
   `print_orientation` "auto" | `(rx, ry, rz)`. `supports`/`brim` "auto" | "on" | "off". `copies`.
   `assembly=True`: parts are in use positions, overlap FAILs. `mates=[dict(a=0, b=1, clearance=(min, max))]` (part indices).
-  If `build()` is the print layout, define `assembled()` returning the in-use solids. `./cad check` audits that pose:
-  desk contact, overlaps, tip with `assembled_loads()`, and `assembled_probes()`. A kit with no use pose FAILs.
+  Print layout needs `assembled()`; `./cad check` audits it.
 - `loads=[dict(at=(x,y,z), grams=g)]`, `force=[dict(at=(x,y,z), newtons=N, dir=(dx,dy,dz))]` → `strength`. Give each
   `root=((x,y,z),(nx,ny,nz))`: a point inside the section that carries it (arm meets plate) + its normal; without it the result is
   a guess. Needed safety factor: 3, permanent loads 5 (creep). Entries with the same root add up; notches and infill are ignored.
