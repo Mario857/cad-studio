@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.cache/
+.DS_Store
+
+# Your parts live in models/<category>/<name>/ and stay on your machine; finished ones go to the print library (README).
+# Want them in your own fork? Delete the two lines below.
+models/*
+!models/examples/
+models/**/out/

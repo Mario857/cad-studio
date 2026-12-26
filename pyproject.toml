@@ -1,0 +1,25 @@
+[project]
+name = "cad-studio"
+version = "0.1.0"
+description = "Design 3D-printable parts by talking to Claude: model, audit, slice for Bambu Lab printers."
+license = "MIT"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "build123d",
+    "trimesh",
+    "numpy",
+    "scipy",
+    "shapely",
+    "rtree",
+    "networkx",
+    "matplotlib",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

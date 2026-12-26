@@ -1,0 +1,89 @@
+# Shared settings: materials, audit thresholds, cost, slicer version. What depends on the printer is in printers/<id>.toml;
+# settings() returns both merged. Filaments are always Bambu Studio's own "Generic <material>" presets.
+
+# Printer used unless `use_printer()` or the environment variable CAD_PRINTER names another file of config/printers/.
+default = "h2c"
+
+[slicer]
+# Pinned Linux build used in cloud sessions (macOS uses the installed app).
+linux_version = "v02.08.02.61"
+linux_asset_ubuntu24 = "BambuStudio_ubuntu24.04-v02.08.02.61-20260820225108.AppImage"
+linux_asset_ubuntu22 = "BambuStudio_ubuntu22.04-v02.08.02.61-20260820225108.AppImage"
+timeout_s = 600
+
+[defaults]
+material = "PLA"
+quality = "standard"
+
+# Process overrides applied on top of the quality preset.
+[quality_overrides.strong]
+wall_loops = "4"
+sparse_infill_density = "40%"
+top_shell_layers = "6"
+bottom_shell_layers = "5"
+
+# One table per material. Slicing uses Bambu Studio's "Generic <material>" preset for the selected printer.
+# enclosure: warps on an open printer. strength_*_mpa: allowable BENDING stress for the strength check, along layers (xy) /
+# across layers (z). For a straight pull (rod, strap) they are too high: PLA data sheets give 39 / 35 MPa tensile, solid, annealed.
+[materials.PLA]
+price_per_kg = 20  # EUR
+density = 1.26
+strength_xy_mpa = 50
+strength_z_mpa = 25
+[materials.PETG]
+price_per_kg = 22  # EUR
+density = 1.25
+strength_xy_mpa = 45
+strength_z_mpa = 22
+[materials.ABS]
+enclosure = true
+price_per_kg = 22  # EUR
+density = 1.05
+strength_xy_mpa = 38
+strength_z_mpa = 18
+[materials.ASA]
+enclosure = true
+price_per_kg = 28  # EUR
+density = 1.07
+strength_xy_mpa = 38
+strength_z_mpa = 18
+[materials.TPU]
+price_per_kg = 35  # EUR
+density = 1.22
+strength_xy_mpa = 25
+strength_z_mpa = 12
+[materials.PC]
+enclosure = true
+price_per_kg = 45  # EUR
+density = 1.20
+strength_xy_mpa = 60
+strength_z_mpa = 30
+
+[audit]
+# Strength estimate: required safety factor (WARN below it), FAIL below the second value.
+safety_factor = 3
+safety_factor_fail = 1.5
+# Wall thickness (mm): below fail_ = FAIL, below warn_ = WARN.
+fail_wall_mm = 0.6
+warn_wall_mm = 1.2
+# Down-facing surfaces flatter than this (degrees from horizontal) count as overhang / need support.
+overhang_deg = 45
+support_deg = 30
+# Supports are switched on ("supports = auto") above this support-needing area.
+auto_support_cm2 = 0.5
+# Tip-over angle (degrees) below which a free-standing part gets a WARN / FAIL.
+tip_warn_deg = 12
+tip_fail_deg = 4
+# Printed-mass estimate before slicing: fraction of solid volume (walls + 15% infill).
+fill_fraction = 0.5
+# Parts of one print closer than this (mm) fuse together: `fit` WARNs (not applied when META assembly=True).
+fuse_gap_mm = 0.2
+# Bed contact below this area (cm²) adds a brim.
+brim_below_cm2 = 3.0
+
+[cost]
+# First-print risk is HIGH at >= risk_minutes or >= risk_grams when the part is unvalidated or has UNVERIFIED facts.
+currency = "EUR"
+default_price_per_kg = 25
+risk_minutes = 60
+risk_grams = 40

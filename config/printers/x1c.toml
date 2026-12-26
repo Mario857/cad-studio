@@ -1,0 +1,18 @@
+# Preset names must match Bambu Studio system presets (resources/profiles/BBL/...).
+[printer]
+machine = "Bambu Lab X1 Carbon 0.4 nozzle"
+nozzle_mm = 0.4
+# Cool Plate | Engineering Plate | High Temp Plate | Textured PEI Plate | Supertack Plate
+plate = "Textured PEI Plate"
+# 256x256 bed without the 18 mm strip that holds the purge corner (x 0-18, y 0-28).
+bed_x_mm = 238
+bed_y_mm = 256
+bed_z_mm = 250
+bed_center_mm = [137, 128]
+enclosed = true
+
+[qualities]
+draft = "0.24mm Draft @BBL X1C"
+standard = "0.20mm Standard @BBL X1C"
+strong = "0.20mm Standard @BBL X1C"
+fine = "0.12mm High Quality @BBL X1C"
