@@ -72,7 +72,7 @@ a 2-core cloud machine). `CAD_TEST_BLENDER=1 uv run pytest tests/test_render.py`
 
 ## Detailed looks (`./cad detail`)
 
-An optional second step for decorative parts. `model.py` keeps everything that must fit; a `detail.py` next to it says what
+A second step for decorative parts; Claude decides when a part gains from it, or you ask with `/detail`. `model.py` keeps everything that must fit; a `detail.py` next to it says what
 Blender may change: a texture on an outer wall (`woven`, `knit`, `bark` or your own), or a new body around the exact working
 parts. Examples: `plant-pot`, `piggy-bank`. The plain part and its print file stay as they are; the result is a mesh (3MF, no STEP).
 

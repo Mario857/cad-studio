@@ -1,12 +1,13 @@
 {
- "model": "furniture-glide",
+ "model": "home/furniture-glide",
  "verdict": "PASS",
  "ready": false,
  "open": [
-  "spec"
+  "spec",
+  "strength"
  ],
- "audit_version": 2,
- "source": "4eca0f7c02e8c613",
+ "audit_version": 6,
+ "source": "e229bc613be98f4c",
  "checks": [
   {
    "name": "build",
@@ -85,25 +86,25 @@
   {
    "name": "support",
    "status": "WARN",
-   "summary": "supports off, brim on; 6.3 cm2 needs support but supports=off",
+   "summary": "supports ON (tree), brim on for 6.3 cm2, from the bed only \u2014 redesign (chamfers <=45 deg, teardrops) to avoid",
    "facts": {
-    "supports": false,
+    "supports": true,
     "brim": true
    }
   },
   {
    "name": "strength",
-   "status": "SKIP",
+   "status": "WARN",
    "summary": "nobody said what this part carries: declare META force/loads with root=, or write a `Loads:` line in the docstring (\"Loads: none\" is an answer)",
    "facts": {}
   },
   {
    "name": "slice",
    "status": "OK",
-   "summary": "44m, 18.7 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
+   "summary": "55m, 20.9 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 2628,
-    "grams": 18.7,
+    "seconds": 3306,
+    "grams": 20.9,
     "warnings": [],
     "objects": 4,
     "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
@@ -113,11 +114,11 @@
   {
    "name": "cost",
    "status": "OK",
-   "summary": "cost: ~19 g, 44 min, ~EUR 0.41; first print risk: MEDIUM",
+   "summary": "cost: ~21 g, 55 min, ~EUR 0.46; first print risk: MEDIUM",
    "facts": {
-    "grams": 18.7,
-    "minutes": 44,
-    "price": 0.41,
+    "grams": 20.9,
+    "minutes": 55,
+    "price": 0.46,
     "risk": "MEDIUM"
    }
   }

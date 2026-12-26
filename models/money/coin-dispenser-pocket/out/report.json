@@ -1,6 +1,13 @@
 {
- "model": "coin-dispenser-pocket",
+ "model": "money/coin-dispenser-pocket",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec",
+  "strength"
+ ],
+ "audit_version": 6,
+ "source": "ba574181a36799bc",
  "checks": [
   {
    "name": "build",
@@ -16,6 +23,8 @@
     "watertight": true,
     "winding_ok": true,
     "bodies": 1,
+    "declared": 1,
+    "cavities": 0,
     "volume_cm3": 24.36,
     "triangles": 9510,
     "bbox_mm": [
@@ -23,6 +32,14 @@
      37.5,
      23.2
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -42,6 +59,21 @@
    }
   },
   {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "probe",
+   "status": "SKIP",
+   "summary": "no META probes declared",
+   "facts": {}
+  },
+  {
    "name": "use",
    "status": "SKIP",
    "summary": "not free-standing (META standing=False)",
@@ -59,28 +91,47 @@
   {
    "name": "support",
    "status": "WARN",
-   "summary": "supports off, brim off; 2.1 cm2 needs support but supports=off",
+   "summary": "supports ON (tree), brim off for 2.1 cm2 \u2014 redesign (chamfers <=45 deg, teardrops) to avoid",
    "facts": {
-    "supports": false,
+    "supports": true,
     "brim": false
    }
   },
   {
+   "name": "strength",
+   "status": "WARN",
+   "summary": "the docstring states a load (`Loads:`) that nothing checks: declare it as META force/loads with root=, or start the line with \"none\" if the part carries nothing",
+   "facts": {}
+  },
+  {
    "name": "slice",
    "status": "OK",
-   "summary": "1h08m, 12.4 g (0.12mm High Quality @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
+   "summary": "1h12m, 12.8 g (0.12mm High Quality @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 4099,
-    "grams": 12.4,
+    "seconds": 4348,
+    "grams": 12.8,
     "warnings": [],
-    "preset": "0.12mm High Quality @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "objects": 0,
+    "preset": "0.12mm High Quality @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~13 g, 72 min, ~EUR 0.28; first print risk: HIGH; offer a test piece of the critical feature first",
+   "facts": {
+    "grams": 12.8,
+    "minutes": 72,
+    "price": 0.28,
+    "risk": "HIGH"
    }
   }
  ],
  "files": {
-  "stl": "models/coin-dispenser-pocket/out/coin-dispenser-pocket.stl",
-  "step": "models/coin-dispenser-pocket/out/coin-dispenser-pocket.step",
-  "print": "models/coin-dispenser-pocket/out/coin-dispenser-pocket.3mf",
-  "preview": "models/coin-dispenser-pocket/out/preview.png"
+  "stl": "models/money/coin-dispenser-pocket/out/coin-dispenser-pocket.stl",
+  "step": "models/money/coin-dispenser-pocket/out/coin-dispenser-pocket.step",
+  "print": "models/money/coin-dispenser-pocket/out/coin-dispenser-pocket.3mf",
+  "preview": "models/money/coin-dispenser-pocket/out/preview.png"
  }
 }

@@ -383,7 +383,8 @@ def picture(job):
     camera = bpy.data.objects.new("camera", bpy.data.cameras.new("camera"))
     scene.collection.objects.link(camera)
     scene.camera, camera.data.lens, camera.data.clip_end = camera, 85, 1e5
-    width, height = 1600, int(np.clip(1600 * (tall * 1.3 + pitch * 0.15) / across, 500, 1200))
+    width = job["width"]
+    height = int(width * np.clip((tall * 1.3 + pitch * 0.15) / across, 0.31, 0.75))
     distance = max(across * 1.04 / (36 / 85), 1.4 * tall * 85 / 36 * width / height) + float((high - low)[:, 1].max()) / 2
     target, tilt = Vector((0, 0, tall * 0.47)), math.radians(20)
     camera.location = target + Vector((0, -math.cos(tilt), math.sin(tilt))) * distance

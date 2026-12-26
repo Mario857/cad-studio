@@ -1,6 +1,10 @@
 {
- "model": "marking-t-rule",
+ "model": "construction/marking-t-rule",
  "verdict": "PASS",
+ "ready": true,
+ "open": [],
+ "audit_version": 6,
+ "source": "3547183e935d50e7",
  "checks": [
   {
    "name": "build",
@@ -54,10 +58,17 @@
   {
    "name": "spec",
    "status": "OK",
-   "summary": "all dims MEASURED, assumptions+risks stated",
+   "summary": "no UNVERIFIED dims, assumptions+risks stated",
    "facts": {
-    "unverified": 0
+    "unverified": 0,
+    "mistagged": 0
    }
+  },
+  {
+   "name": "probe",
+   "status": "SKIP",
+   "summary": "no META probes declared",
+   "facts": {}
   },
   {
    "name": "use",
@@ -77,7 +88,7 @@
   {
    "name": "support",
    "status": "WARN",
-   "summary": "supports off, brim off; 2.5 cm2 needs support but supports=off",
+   "summary": "supports off, brim off; 2.5 cm2 left unsupported: 0.6 mm deep digits on the bed face, strokes under 1.5 mm; supports would fuse in",
    "facts": {
     "supports": false,
     "brim": false
@@ -86,11 +97,11 @@
   {
    "name": "strength",
    "status": "OK",
-   "summary": "~13.8 MPa peak vs 45 MPa XY (along layers), safety factor ~3.2 near [5.1, 0.9, 7.2] [rough beam estimate, solid section]",
+   "summary": "~14.8 MPa peak vs 45 MPa XY (along layers), safety factor ~3.0 near [5.1, 0.9, 7.2] [rough beam estimate, solid section]",
    "facts": {
-    "stress_mpa": 13.85,
+    "stress_mpa": 14.85,
     "allowed_mpa": 45.0,
-    "safety_factor": 3.25,
+    "safety_factor": 3.03,
     "at_xyz": [
      5.1,
      0.9,
@@ -106,7 +117,9 @@
     "seconds": 3404,
     "grams": 17.8,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+    "objects": 0,
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C",
+    "printer": "h2c"
    }
   },
   {

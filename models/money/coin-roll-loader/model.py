@@ -30,6 +30,7 @@ META = dict(
     loads=[],
     print_orientation=(0, 0, 0),
     supports="off",
+    unsupported="engraved letters, bridges up to 1.7 mm",
     brim="auto",
     # 9 bodies intended: stand + 8 inserts; the ~1 cm2 "support" is the letter ceilings
     # of the engraved side labels (short bridges)

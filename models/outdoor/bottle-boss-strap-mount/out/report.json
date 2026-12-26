@@ -1,10 +1,10 @@
 {
- "model": "bottle-boss-strap-mount",
+ "model": "outdoor/bottle-boss-strap-mount",
  "verdict": "PASS",
  "ready": true,
  "open": [],
- "audit_version": 2,
- "source": "29e1bebceb3d8567",
+ "audit_version": 6,
+ "source": "29f33e194ad7069c",
  "checks": [
   {
    "name": "build",
@@ -86,7 +86,7 @@
   {
    "name": "support",
    "status": "WARN",
-   "summary": "supports off, brim off; 2.1 cm2 needs support but supports=off",
+   "summary": "supports off, brim off; 2.1 cm2 left unsupported: stepped-bridge counterbores: 3.5 mm wide strips, both ends anchored",
    "facts": {
     "supports": false,
     "brim": false
@@ -112,9 +112,10 @@
    "status": "OK",
    "summary": "23m, 14.1 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
    "facts": {
-    "seconds": 1355,
+    "seconds": 1353,
     "grams": 14.1,
     "warnings": [],
+    "objects": 0,
     "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C",
     "printer": "h2c"
    }

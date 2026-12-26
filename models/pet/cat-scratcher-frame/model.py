@@ -38,7 +38,8 @@ META = dict(
     standing=True,
     loads=[dict(at=(0, 0, 60), grams=4000)],   # cat standing on the middle of the ramp
     print_orientation=(0, 0, 0),   # in-use pose: long axis on the 320 mm Y axis, walls vertical
-    supports="off",                 # only the 12.7 mm foot-recess ceilings bridge (<= 15 mm)
+    supports="off",
+    unsupported="12.7 mm bridges over the foot recesses",
     brim="on",                      # long thin ABS rails on the bed: brim against warping
 )
 

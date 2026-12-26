@@ -27,6 +27,7 @@ META = dict(
     loads=[dict(at=(0, 0, 20), grams=1000)],
     print_orientation="auto",
     supports="off",
+    unsupported="9 mm bridges of the lock ears between their ribs",
     brim="on",                 # large flat ABS footprint
 )
 

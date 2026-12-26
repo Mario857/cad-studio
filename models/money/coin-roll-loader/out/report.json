@@ -1,6 +1,14 @@
 {
- "model": "coin-roll-loader",
+ "model": "money/coin-roll-loader",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec",
+  "assembled",
+  "strength"
+ ],
+ "audit_version": 6,
+ "source": "2858e608b00d2820",
  "checks": [
   {
    "name": "build",
@@ -10,12 +18,14 @@
   },
   {
    "name": "mesh",
-   "status": "WARN",
-   "summary": "335.51 cm3, bbox 204x204x105.2 mm, 9 body, 33682 tris \u2014 9 separate bodies (intended?)",
+   "status": "OK",
+   "summary": "335.51 cm3, bbox 204x204x105.2 mm, 9 body, 33682 tris",
    "facts": {
     "watertight": true,
     "winding_ok": true,
     "bodies": 9,
+    "declared": 9,
+    "cavities": 0,
     "volume_cm3": 335.51,
     "triangles": 33682,
     "bbox_mm": [
@@ -23,6 +33,14 @@
      204.0,
      105.2
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -40,6 +58,33 @@
      29.2
     ]
    }
+  },
+  {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "9 parts print separately, all > 0.2 mm apart",
+   "facts": {}
+  },
+  {
+   "name": "probe",
+   "status": "SKIP",
+   "summary": "no META probes declared",
+   "facts": {}
+  },
+  {
+   "name": "assembled",
+   "status": "WARN",
+   "summary": "9 parts and no use pose: add assembled() (docs/kits.md), or loose_set=True if they are never joined",
+   "facts": {}
   },
   {
    "name": "use",
@@ -69,27 +114,47 @@
   {
    "name": "support",
    "status": "WARN",
-   "summary": "supports off, brim off; 1.2 cm2 needs support but supports=off",
+   "summary": "supports off, brim off; 1.2 cm2 left unsupported: engraved letters, bridges up to 1.7 mm",
    "facts": {
     "supports": false,
     "brim": false
    }
   },
   {
+   "name": "strength",
+   "status": "WARN",
+   "summary": "nobody said what this part carries: declare META force/loads with root=, or write a `Loads:` line in the docstring (\"Loads: none\" is an answer)",
+   "facts": {}
+  },
+  {
    "name": "slice",
    "status": "OK",
    "summary": "5h49m, 163.0 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 20926,
+    "seconds": 20922,
     "grams": 163.0,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "objects": 0,
+    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~163 g, 349 min, ~EUR 3.59; first print risk: HIGH; offer a test piece of the critical feature first",
+   "facts": {
+    "grams": 163.0,
+    "minutes": 349,
+    "price": 3.59,
+    "risk": "HIGH"
    }
   }
  ],
  "files": {
-  "stl": "models/coin-roll-loader/out/coin-roll-loader.stl",
-  "step": "models/coin-roll-loader/out/coin-roll-loader.step",
-  "print": "models/coin-roll-loader/out/coin-roll-loader.3mf"
+  "stl": "models/money/coin-roll-loader/out/coin-roll-loader.stl",
+  "step": "models/money/coin-roll-loader/out/coin-roll-loader.step",
+  "print": "models/money/coin-roll-loader/out/coin-roll-loader.3mf",
+  "preview": "models/money/coin-roll-loader/out/preview.png"
  }
 }

@@ -53,6 +53,9 @@ Reply <= 10 lines." No subagent available → do it yourself. Fix valid issues (
 `Risks:`, and add one docstring line, `Review: <what was checked>; <what was found>`; done by yourself →
 `Review: not independent; ...`.
 
+**Looks.** A part people look at (planter, figure, lamp, gift) whose plain shape is bare or crude → decide with step 1 of the
+`detail` skill whether it gets a detailed version, and make it after step 6's check. Anything functional: skip this silently.
+
 **6. Deliver.** Full `./cad check <name>`, commit, push. No slicer → say the part is unsliced and has no `.3mf`. Add to the
 CLAUDE.md reply: what to measure, which `Accept:` tests to run, and "after printing: /printed <name> ok|fail|tweak <note>".
 Claim "fits", "holds" or "clears" only for what a probe, root stress or print has shown; call the rest untested.

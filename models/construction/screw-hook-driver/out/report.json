@@ -1,6 +1,13 @@
 {
- "model": "screw-hook-driver",
+ "model": "construction/screw-hook-driver",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "probe",
+  "strength"
+ ],
+ "audit_version": 6,
+ "source": "0610d7b884c43ec7",
  "checks": [
   {
    "name": "build",
@@ -54,9 +61,18 @@
   {
    "name": "spec",
    "status": "OK",
-   "summary": "all dims MEASURED, assumptions+risks stated",
+   "summary": "no UNVERIFIED dims, assumptions+risks stated",
    "facts": {
-    "unverified": 0
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "probe",
+   "status": "WARN",
+   "summary": "has screw/pin holes but no META probes: nothing proves they are open; add one `hole` (insert: `blind`, keyhole: `slot`) probe per screw",
+   "facts": {
+    "missing": true
    }
   },
   {
@@ -77,7 +93,7 @@
   {
    "name": "support",
    "status": "WARN",
-   "summary": "supports off, brim off; 0.9 cm2 needs support but supports=off",
+   "summary": "supports off, brim off; 0.9 cm2 left unsupported: 0.8 mm edge chamfers next to the bed",
    "facts": {
     "supports": false,
     "brim": false
@@ -85,8 +101,8 @@
   },
   {
    "name": "strength",
-   "status": "SKIP",
-   "summary": "no META force/loads declared",
+   "status": "WARN",
+   "summary": "the docstring states a load (`Loads:`) that nothing checks: declare it as META force/loads with root=, or start the line with \"none\" if the part carries nothing",
    "facts": {}
   },
   {
@@ -94,10 +110,12 @@
    "status": "OK",
    "summary": "35m, 21.4 g (0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C)",
    "facts": {
-    "seconds": 2094,
+    "seconds": 2096,
     "grams": 21.4,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C"
+    "objects": 0,
+    "preset": "0.20mm Standard @BBL H2C + Bambu PETG HF @BBL H2C",
+    "printer": "h2c"
    }
   },
   {

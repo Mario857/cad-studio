@@ -80,6 +80,7 @@ META = dict(
     force=[],
     print_orientation=(0, 0, 0),
     supports="off",
+    unsupported="2.1 mm wide rib grooves",
     brim="auto",
 )
 

@@ -22,7 +22,8 @@ META = dict(
     standing=False,
     loads=[dict(at=(35, 0, 6), grams=400)],  # headphones resting on the arm
     print_orientation=(90, 0, 0),  # on its side: J profile flat on the bed
-    supports="off",  # remaining WARN (~0.8 cm2) = tops of the Ø4.5-10 screw/access holes, which bridge fine
+    supports="off",
+    unsupported="5 mm bridges over the screw and driver holes",
     brim="auto",
 )
 

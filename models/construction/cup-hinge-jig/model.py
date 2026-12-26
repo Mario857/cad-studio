@@ -70,6 +70,7 @@ META = dict(
     force=[],
     print_orientation=(90, 0, 0),  # fence outer face on the bed, plate upright: edge->hole distance along print Z
     supports="off",
+    unsupported="0.6 mm deep engravings and 3 mm holes, bridges up to 3.2 mm",
     brim="on",                     # 124 x 15 mm PETG footprint: keep the ends down so the stop face stays straight
 )
 

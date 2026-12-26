@@ -1,6 +1,6 @@
 ---
 name: detail
-description: Optional second step for an existing model - give it a textured surface (basket weave, knit, bark) or a sculpted, realistic body in Blender, while everything that must fit stays exact. Use when the user wants a part to look nicer, more detailed, realistic, organic or decorative. Never on your own initiative.
+description: Optional second step for an existing model - give it a textured surface (basket weave, knit, bark) or a sculpted, realistic body in Blender, while everything that must fit stays exact. Use when the user asks for a nicer, realistic, organic or decorative look, and on your own decision after `design` or `tweak` when looks are part of the job (planter, vase, lamp, figure, animal, bank, ornament, gift).
 argument-hint: <model-name> <look, e.g. "bark" or "a realistic pig">
 ---
 Give this part a detailed look: $ARGUMENTS
@@ -8,8 +8,14 @@ Give this part a detailed look: $ARGUMENTS
 `model.py` stays the source of all function and is not changed. A recipe next to it, `detail.py`, says what Blender may change.
 Result: `out/<name>-<look>.3mf` beside the plain print file. It is a mesh: no STEP, and later size changes go into `model.py`.
 
-1. **Is it worth it?** Decorative and visible parts: pots, banks, lamps, ornaments. A bracket, jig or gauge → say that it
-   gains nothing but print time. Faulty plain part (`./cad check` FAIL, or a probe that shows it does not work) → `/tweak` first.
+1. **Decide: is it worth it?** Your call, no need to ask. Do not announce it as an extra; say in one line why you did it.
+   - Yes: people look at it, and the plain shape misses what it should be: an animal or figure made of boxes, a planter, vase, lamp or
+     gift with a bare wall. The plain part is ready to print, or only sizes or loads that do not touch the look are open.
+   - No: brackets, mounts, jigs, tools, gauges, inserts, parts behind furniture; a mating or load-bearing surface is all there is;
+     the user wants it plain, small, cheap or fast; a fit gauge has to come first. Then do not mention it.
+   - In doubt → no. One look, the one that suits the part; more only if the user asks to choose.
+   - The plain version stays, and the user hears both times. More than 50% extra print time → recommend the plain one or a calmer texture.
+   - Plain part does not work (`./cad check` FAIL, failed probe) → `/tweak` first.
 2. **Pick the mode.**
    - `wall`, texture on an outer wall: cheap, repeatable. Round, polygonal or (rounded) rectangular walls, straight or conical.
    - `sculpt`, a new body around the working parts: for figures. Takes several rounds; tell the user so.
@@ -27,7 +33,7 @@ Result: `out/<name>-<look>.3mf` beside the plain print file. It is a mesh: no ST
    - Undersides at 45 deg: `k.stand(body, up_to=z)` near the bed, `k.hollow(body, wall=2.6)` inside. Protruding parts (ears, tails)
      lean on the body or rise steeply. Carve into the surface after `stand`; carve before `hollow`, so a wall stays behind it.
    - No known characters, brands or copies of someone's design: make an original one.
-5. **Iterate** `./cad detail <name> --look <look> --no-slice` (max 5; about 2 minutes each). Read `keep`, `holes`, `probe`, `walls` as
+5. **Iterate** `./cad detail <name> --look <look> --no-slice` (max 5; 1-2 minutes each, small draft picture). Read `keep`, `holes`, `probe`, `walls` as
    function: a FAIL there is fixed in the recipe, never by loosening `add`/`cut`. `holes` = a detail broke through a wall; a ring you
    add on purpose → `loops=1`. Look at `out/detail.png` (plain left, detailed right) ONCE per round for `sculpt`, once for `wall`.
 6. **Deliver.** Full `./cad detail <name> --look <look>`, send `out/detail.png`. Say: time and grams against the plain version, what

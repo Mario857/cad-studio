@@ -27,7 +27,8 @@ META = dict(
     loads=[],
     print_orientation=(0, 0, 0),    # as used: foot on the bed; engraved ticks/letters only
                                     # have <=1 mm ceilings
-    supports="off",       # remaining 'support' area = ceilings of engraved letters (<1 mm)
+    supports="off",
+    unsupported="engraved letters, under 1 mm",
     brim="auto",
 )
 

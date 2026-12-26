@@ -1,6 +1,15 @@
 {
- "model": "kalimba-17",
+ "model": "music/kalimba-17",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec",
+  "probe",
+  "assembled",
+  "strength"
+ ],
+ "audit_version": 6,
+ "source": "8ced96279f50c452",
  "checks": [
   {
    "name": "build",
@@ -10,12 +19,14 @@
   },
   {
    "name": "mesh",
-   "status": "WARN",
-   "summary": "224.72 cm3, bbox 287.8x188x30 mm, 3 body, 10956 tris \u2014 3 separate bodies (intended?)",
+   "status": "OK",
+   "summary": "224.72 cm3, bbox 287.8x188x30 mm, 3 body, 10956 tris",
    "facts": {
     "watertight": true,
     "winding_ok": true,
     "bodies": 3,
+    "declared": 3,
+    "cavities": 0,
     "volume_cm3": 224.72,
     "triangles": 10956,
     "bbox_mm": [
@@ -23,6 +34,14 @@
      188.0,
      30.0
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -42,6 +61,35 @@
    }
   },
   {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "3 parts print separately, all > 0.2 mm apart",
+   "facts": {}
+  },
+  {
+   "name": "probe",
+   "status": "WARN",
+   "summary": "has screw/pin holes but no META probes: nothing proves they are open; add one `hole` (insert: `blind`, keyhole: `slot`) probe per screw",
+   "facts": {
+    "missing": true
+   }
+  },
+  {
+   "name": "assembled",
+   "status": "WARN",
+   "summary": "3 parts and no use pose: add assembled() (docs/kits.md), or loose_set=True if they are never joined",
+   "facts": {}
+  },
+  {
    "name": "use",
    "status": "SKIP",
    "summary": "not free-standing (META standing=False)",
@@ -59,10 +107,25 @@
   {
    "name": "support",
    "status": "WARN",
-   "summary": "supports off, brim off; 0.6 cm2 needs support but supports=off",
+   "summary": "supports off, brim off; 0.6 cm2 left unsupported: 8 mm bridges over the nut traps",
    "facts": {
     "supports": false,
     "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "WARN",
+   "summary": "~578.3 MPa peak vs 18 MPa Z (across layers), safety factor ~0.0 near [4.8, -83.6, 2.7] [rough beam estimate, solid section] \u2014 a guess at where it breaks: declare root= on the load, or justify by hand calculation",
+   "facts": {
+    "stress_mpa": 578.34,
+    "allowed_mpa": 18.0,
+    "safety_factor": 0.03,
+    "at_xyz": [
+     4.8,
+     -83.6,
+     2.7
+    ]
    }
   },
   {
@@ -70,17 +133,30 @@
    "status": "OK",
    "summary": "6h13m, 181.7 g (Guitar Core ABS+ 0.20mm @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 22366,
+    "seconds": 22385,
     "grams": 181.7,
     "warnings": [],
-    "preset": "Guitar Core ABS+ 0.20mm @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "objects": 0,
+    "preset": "Guitar Core ABS+ 0.20mm @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~182 g, 373 min, ~EUR 4.00; first print risk: HIGH; offer a test piece of the critical feature first",
+   "facts": {
+    "grams": 181.7,
+    "minutes": 373,
+    "price": 4.0,
+    "risk": "HIGH"
    }
   }
  ],
  "files": {
-  "stl": "models/kalimba-17/out/kalimba-17.stl",
-  "step": "models/kalimba-17/out/kalimba-17.step",
-  "print": "models/kalimba-17/out/kalimba-17.3mf",
-  "preview": "models/kalimba-17/out/preview.png"
+  "stl": "models/music/kalimba-17/out/kalimba-17.stl",
+  "step": "models/music/kalimba-17/out/kalimba-17.step",
+  "print": "models/music/kalimba-17/out/kalimba-17.3mf",
+  "preview": "models/music/kalimba-17/out/preview.png"
  }
 }

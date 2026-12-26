@@ -56,6 +56,7 @@ META = dict(
     print_orientation=(0, 90, 0),
     supports="off",   # only overhangs: underside of the 6 mm long spindle stubs and the Ø4
                       # vent bore (0.9 cm2 total) -- short cantilevers that print clean
+    unsupported="2 mm wide stub undersides and 5 mm hole roofs",
     brim="on",
 )
 

@@ -24,7 +24,8 @@ META = dict(
     standing=True,
     loads=[dict(at=(0, 0, 40), grams=150)],
     print_orientation="auto",
-    supports="off",            # only 0.6 mm-deep engraved-text ceilings need it; they bridge fine
+    supports="off",
+    unsupported="0.6 mm deep engraved letters",
     brim="on",                 # ABS + 177 x 66 mm flat box/lid footprints
 )
 

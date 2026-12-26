@@ -73,6 +73,7 @@ META = dict(
     force=[dict(at=(158.0, 0.0, 8.6), newtons=3, dir=(0, 0, -1))],  # handling load on the blade tip
     print_orientation=(180, 0, 0),  # number side on the bed: flat, cones open downwards, zero supports
     supports="off",
+    unsupported="0.6 mm deep digits on the bed face, strokes under 1.5 mm; supports would fuse in",
     brim="off",
 )
 

@@ -97,6 +97,7 @@ META = dict(
     ],
     print_orientation=(0, 90, 0),   # on its end: the C lies in the layers, no supports, strong lips
     supports="off",
+    unsupported="screw-hole and tie-slot roofs, bridges under 3 mm",
     brim="auto",
 )
 

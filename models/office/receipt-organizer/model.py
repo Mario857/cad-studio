@@ -21,7 +21,8 @@ META = dict(
     standing=True,
     loads=[dict(at=(0, 20, 50), grams=400)],   # ~12 x 30 g of receipts, biased to the back
     print_orientation="auto",
-    supports="off",          # only raised-text letter undersides (0.6 mm) flag; they print fine
+    supports="off",
+    unsupported="undersides of raised letters, 0.6 mm",
     brim="on",               # ABS, ~175 x 190 mm flat base
 )
 

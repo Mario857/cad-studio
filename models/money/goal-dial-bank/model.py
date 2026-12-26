@@ -29,6 +29,7 @@ META = dict(
     loads=[dict(at=(0, 0, 20), grams=800)],
     print_orientation="auto",
     supports="off",
+    unsupported="undersides of raised letters, 0.6 mm",
     brim="auto",
 )
 

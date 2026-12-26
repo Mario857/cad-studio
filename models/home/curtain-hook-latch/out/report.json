@@ -1,12 +1,13 @@
 {
- "model": "curtain-hook-latch",
+ "model": "home/curtain-hook-latch",
  "verdict": "PASS",
  "ready": false,
  "open": [
-  "spec"
+  "spec",
+  "assembled"
  ],
- "audit_version": 2,
- "source": "6b6fb742e4243819",
+ "audit_version": 6,
+ "source": "6951ea95d10d6879",
  "checks": [
   {
    "name": "build",
@@ -82,6 +83,12 @@
    }
   },
   {
+   "name": "assembled",
+   "status": "WARN",
+   "summary": "2 parts and no use pose: add assembled() (docs/kits.md), or loose_set=True if they are never joined",
+   "facts": {}
+  },
+  {
    "name": "use",
    "status": "SKIP",
    "summary": "not free-standing (META standing=False)",
@@ -99,7 +106,7 @@
   {
    "name": "support",
    "status": "WARN",
-   "summary": "supports off, brim off; 0.8 cm2 needs support but supports=off",
+   "summary": "supports off, brim off; 0.8 cm2 left unsupported: 8 mm bridge over the print-in-place latch; supports there would lock the hinge",
    "facts": {
     "supports": false,
     "brim": false
@@ -125,7 +132,7 @@
    "status": "OK",
    "summary": "34m, 11.9 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 2048,
+    "seconds": 2045,
     "grams": 11.9,
     "warnings": [],
     "objects": 2,

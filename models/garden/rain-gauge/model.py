@@ -48,6 +48,7 @@ META = dict(
     loads=[],
     print_orientation=(0, 0, 0),   # parts already in print poses
     supports="off",
+    unsupported="undersides of raised digits, 0.65 mm",
     brim="auto",
     copies=1,
 )

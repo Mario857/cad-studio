@@ -46,6 +46,7 @@ META = dict(
     loads=[],
     print_orientation=(0, 90, 0),
     supports="off",
+    unsupported="roofs of 2-4 mm screw holes",
     brim="auto",
     copies=1,
 )

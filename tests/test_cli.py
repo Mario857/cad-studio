@@ -279,6 +279,24 @@ def test_check_changed_sees_probes_however_they_are_written(git_repo, text, stri
     assert ("cad check home/old --no-slice --no-preview --strict" in done.stdout) is strict, done.stdout + done.stderr
 
 
+@pytest.mark.parametrize("before, after, code", [("spec", "spec", 0), ("spec", "spec,strength", 1), ("probe,spec", "spec", 0),
+                                                 ("build FAIL", "build FAIL", 1), ("", "spec", 1)])
+def test_check_changed_excuses_only_what_was_open_before(git_repo, tmp_path, before, after, code):
+    """The stub reports the model's comment as its open items."""
+    (tmp_path / "cad").write_text("""#!/bin/sh
+items=$(sed -n 's/^# *//p' "models/$2/model.py" | sed 's/[^,][^,]*/"&"/g')
+mkdir -p "models/$2/out"
+echo "{\\"open\\": [$items]}" > "models/$2/out/report.json"
+[ -z "$items" ]
+""")
+    probes = "\nMETA = dict(probes=[1])"
+    git_repo.change("home/old", text=f"# {before}{probes}")
+    git_repo.change("home/old", text=f"# {after}{probes}\nX = 1")
+    done = git_repo.script("HEAD~1")
+    assert done.returncode == code, done.stdout + done.stderr
+    assert not (tmp_path / "models" / "home" / "zz-before").exists()
+
+
 def test_check_changed_takes_the_commit_before_a_push(git_repo):
     """CI on a push to the default branch: base = the old tip; for a new branch GitHub sends zeros."""
     git_repo.change("home/old")

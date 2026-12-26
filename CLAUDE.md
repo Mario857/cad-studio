@@ -3,7 +3,7 @@
 Code-first design of FDM parts for Bambu Lab printers: default **H2C** (0.4 mm nozzle, 300x320x320 mm usable); for another one
 add `--printer p1s|p2s|x1c|a1|a1-mini` to `./cad check`. One part = one parametric build123d script,
 `models/<category>/<name>/model.py`. `./cad check <name>` builds, audits, orients and slices it; commands take `<name>` or
-`<category>/<name>`. New part: `design` skill. Change: `tweak`. Decorative surface or body, on request: `detail`.
+`<category>/<name>`. New part: `design` skill. Change: `tweak`. Looks matter (planter, figure): `detail`, you decide.
 
 ## Token rules (you pay per token)
 

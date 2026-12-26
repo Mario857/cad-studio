@@ -28,7 +28,8 @@ META = dict(
     standing=False,              # hangs on a wall screw
     loads=[],
     print_orientation=(-90, 0, 0),  # back flat on bed, face up: zero supports
-    supports="off",              # only "support" area is the 10 mm keyhole channel bridge (<= 15 mm)
+    supports="off",
+    unsupported="10 mm bridge over the keyhole channel",
     brim="on",                   # large flat ABS plate: brim against corner lift
 )
 

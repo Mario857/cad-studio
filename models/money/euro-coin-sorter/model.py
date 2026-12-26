@@ -35,6 +35,7 @@ META = dict(
     print_orientation=(0, 0, 0),  # floor on the bed, holes vertical
     supports="off",               # the only 'support' area is the 1-2 mm letter ceilings of
                                   # the engraved rim labels: short bridges, prints clean
+    unsupported="engraved letters, 1-2 mm",
     brim="on",                    # large flat ABS footprint
     # 2 bodies: two trays per plate (8 x 150 mm cannot share one bed)
 )
