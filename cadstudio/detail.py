@@ -360,7 +360,7 @@ def detail(name: str, looks: list[str] | None = None, do_slice: bool = True, do_
         files = lambda look: [(str(made.get((look, p["name"]), p["solid_files"])), list(p["show"])) for p in shown]
         image = out_dir(name) / "detail.png"
         image.unlink(missing_ok=True)
-        job["picture"] = {"groups": [files(None), *(files(look) for look in looks)], "out": str(image), "samples": 32,
+        job["picture"] = {"groups": [files(None), *(files(look) for look in looks)], "out": str(image), "samples": 32 if do_slice else 12, "width": 1600 if do_slice else 900,
                           "color": getattr(recipe, "COLOR", COLOR), "turn": getattr(recipe, "TURN", 0)}
         outputs.append(str(image))
     said = run_blender(job, work, SCRIPT, outputs)

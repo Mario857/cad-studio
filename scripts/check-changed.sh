@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Audit every model changed since <base> (default origin/main), without slicing. Exit 1 if one fails, 2 if <base> is
-# unusable. New models, and models that have probes, must be ready (--strict); an older model that is only touched must not FAIL.
+# unusable. New models, and models that have probes, must be ready (--strict), except
+# for items that were open before the change; an older model that is only touched must not FAIL.
 # CI (.github/workflows/test.yml) passes the pull request's base branch, and on a push to the default branch the commit it
 # pointed to before (an all-zero one, as GitHub sends for a new branch, means HEAD~1). Not covered: a push to any other
 # branch without a pull request, and a force push that drops the old tip (exit 2: nothing to compare with).
@@ -51,6 +52,41 @@ sys.exit(0 if any(declares(node) for node in ast.walk(tree)) else 1)
 PY
 }
 
+# An older model may still have open items nobody can close from here, such as a size only the user can measure. Changing it
+# must not add any, so its version on the base branch is audited too, by today's rules, and the open items are compared.
+# A FAIL is never excused.
+no_new_items() {
+  local before="models/${1%/*}/zz-before" result=0
+  rm -rf "$before"
+  mkdir -p "$before"
+  git show "$merge_base:models/$1/model.py" >"$before/model.py"
+  ./cad check "${1%/*}/zz-before" --no-slice --no-preview </dev/null >/dev/null 2>&1 || true
+  python3 - "$before/out/report.json" "models/$1/out/report.json" <<'PY' || result=1
+import json
+import sys
+
+
+def items(path):
+    try:
+        with open(path) as file:
+            return set(json.load(file)["open"]) - {"not sliced"}
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+old, new = map(items, sys.argv[1:])
+if old is None or new is None:
+    sys.exit(1)
+if added := {item for item in new if item not in old or item.endswith("FAIL")}:
+    print("  not excused: " + ", ".join(sorted(added)))
+    sys.exit(1)
+print("  accepted: these items were open before the change too")
+PY
+  rm -rf "$before"
+  return $result
+}
+
+merge_base="$(git merge-base "$base" HEAD)"
 checked=0
 failed=()
 while IFS= read -r file; do
@@ -61,10 +97,16 @@ while IFS= read -r file; do
   probes=0
   has_probes "$file" || probes=$?  # anything but a clear "none" (no python, a file that does not parse) is checked strictly
   strict=()
-  if ! git cat-file -e "$(git merge-base "$base" HEAD):$file" 2>/dev/null || [ "$probes" -ne 1 ]; then
+  existed=1
+  git cat-file -e "$merge_base:$file" 2>/dev/null || existed=0
+  if [ "$existed" -eq 0 ] || [ "$probes" -ne 1 ]; then
     strict=(--strict)
   fi
-  ./cad check "$name" --no-slice --no-preview ${strict[@]+"${strict[@]}"} </dev/null || failed+=("$name")
+  if ! ./cad check "$name" --no-slice --no-preview ${strict[@]+"${strict[@]}"} </dev/null; then
+    if [ "$existed" -eq 0 ] || [ "${#strict[@]}" -eq 0 ] || ! no_new_items "$name"; then
+      failed+=("$name")
+    fi
+  fi
 done <<<"$files"
 echo "check-changed: $checked model(s) checked against $base, ${#failed[@]} not ready"
 if [ "${#failed[@]}" -gt 0 ]; then
