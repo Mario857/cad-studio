@@ -64,6 +64,7 @@ from cadlib import *
 
 # Coordinates = in-use orientation, Z up, mm: pegs hang down to z=0, bar on top, scribe screw enters from +Z.
 META = dict(
+    loose_set=True,            # independent parts, nothing to assemble
     material="PETG",
     quality="standard",
     standing=False,

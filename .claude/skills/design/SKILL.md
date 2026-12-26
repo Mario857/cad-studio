@@ -34,7 +34,7 @@ or a measured squeeze? Friction alone is not an `Accept:`. State the largest siz
 
 Work out each axis from how the part is used, not from the cutter: a probe that repeats the cutter's mistake proves nothing.
 
-**4. Build.** Iterate `./cad check <name> --no-slice` (max 5). For assemblies set `assembly`/`mates`. Then read what PASS hides:
+**4. Build.** Iterate `./cad check <name> --no-slice` (max 5). Parts that join need `assembled()` with `assembled_probes()`: `docs/kits.md`. Then read what PASS hides:
 - `mesh` bbox: the size you intended? A missing plate still passes.
 - `support`: "contact 0.0" or "tips at 0 deg" cannot be printed: choose a flat face yourself.
 - `strength`: every arm, hook and bracket load has its `root` at the WEAKEST section (the neck of a handle, not its thick end); on

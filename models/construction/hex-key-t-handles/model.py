@@ -60,6 +60,7 @@ from cadlib import *
 
 # Coordinates = in-use orientation, Z up, mm: handle top (palm side) at +Z, key shaft points down (-Z).
 META = dict(
+    loose_set=True,            # independent parts, nothing to assemble
     material="PETG",
     quality="strong",          # torque tool: more perimeters at the channel-wall roots
     standing=False,

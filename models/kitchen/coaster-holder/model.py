@@ -86,6 +86,21 @@ def make_coaster() -> Part:
     return disc - Pos(0, 0, COASTER_T + 1) * Cylinder(hole_d(HOLE_D) / 2, COASTER_T + 2, align=(Align.CENTER, Align.CENTER, Align.MAX))
 
 
+def assembled() -> list[Part]:
+    """Use pose: all coasters stacked on the post, 0.1 mm apart."""
+    coaster = make_coaster()
+    return [make_holder()] + [Pos(0, 0, HOLDER_H + 0.1 + i * (COASTER_T + 0.1)) * coaster for i in range(COASTER_COUNT)]
+
+
+def assembled_probes() -> list[dict]:
+    top = HOLDER_H + COASTER_COUNT * (COASTER_T + 0.1)
+    return [
+        dict(kind="solid", a=(0, 0, 0.5), b=(0, 0, top), d=POST_D - 4, part=0, what="post reaches through the stack"),
+        dict(kind="free", a=(COASTER_D / 2 - NOTCH_D / 2, 0, HOLDER_H + 0.2), b=(COASTER_D / 2 - NOTCH_D / 2, 0, top + 30),
+             d=2.0, what="finger reaches the lowest coaster"),
+    ]
+
+
 def build() -> list[Part]:
     coaster = make_coaster()
     return [make_holder()] + [Pos(x, y, 0) * coaster for x, y in SPOTS]

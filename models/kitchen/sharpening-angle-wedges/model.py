@@ -60,6 +60,7 @@ from cadlib import *
 
 # Coordinates = in-use orientation (wedge lying on the stone, ramp rising along +X), Z up, mm.
 META = dict(
+    loose_set=True,            # independent parts, nothing to assemble
     material="PETG",
     quality="standard",
     standing=True,                  # each wedge rests on its base in use
