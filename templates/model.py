@@ -30,7 +30,7 @@ META = dict(
     #   dict(kind="hole", a=(0, -1, 20), b=(0, 9, 20), d=4.0, what="hinge pin")   also: blind | free | solid
     probes=[],
     print_orientation="auto",  # or (rx, ry, rz) degrees applied to the model before printing
-    supports="auto",           # auto | on | off
+    supports="auto",           # auto | plate (from the bed only) | on | off
     brim="auto",               # auto | on | off
     # build() returns a list: assembly=True means the parts are in USE positions, mates check their gaps.
     # assembly=False,

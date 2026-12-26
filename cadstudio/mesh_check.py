@@ -10,6 +10,8 @@ from .report import Check
 
 MAX_THICKNESS_RAYS = 2500
 RAY_EPSILON_MM = 1e-3
+RAY_BATCH = 100  # rays at a time on a big (detailed) mesh: the ray engine's memory grows with rays x triangles
+BIG_MESH = 50_000
 SLIVER_MM3 = 1.0  # a loose body smaller than this is a leftover of a boolean, not a feature
 
 
@@ -75,6 +77,19 @@ def integrity(mesh: trimesh.Trimesh, brep_valid: bool, declared: int = 1) -> Che
     return Check("mesh", "OK", summary, facts)
 
 
+def first_hits(mesh: trimesh.Trimesh, origins: np.ndarray, directions: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """(points, ray index) of the first surface each ray meets."""
+    batch = RAY_BATCH if len(mesh.faces) > BIG_MESH else len(origins)
+    points, rays = [], []
+    for start in range(0, len(origins), batch):
+        with np.errstate(divide="ignore", invalid="ignore"):  # needle triangles
+            found, index, _ = mesh.ray.intersects_location(origins[start:start + batch], directions[start:start + batch],
+                                                           multiple_hits=False)
+        points.append(np.asarray(found).reshape(-1, 3))
+        rays.append(np.asarray(index, dtype=int) + start)
+    return np.concatenate(points), np.concatenate(rays)
+
+
 def wall_thickness(mesh: trimesh.Trimesh) -> Check:
     """Cast rays inward from area-weighted surface samples; hit distance = local thickness."""
     cfg = audit_cfg()
@@ -84,7 +99,7 @@ def wall_thickness(mesh: trimesh.Trimesh) -> Check:
     faces = rng.choice(len(mesh.faces), size=count, replace=count > len(mesh.faces), p=areas / areas.sum())
     normals = mesh.face_normals[faces]
     origins = mesh.triangles_center[faces] - normals * RAY_EPSILON_MM
-    locations, ray_index, _ = mesh.ray.intersects_location(origins, -normals, multiple_hits=False)
+    locations, ray_index = first_hits(mesh, origins, -normals)
     if len(ray_index) == 0:
         return Check("walls", "WARN", "could not measure (no ray hits)")
 

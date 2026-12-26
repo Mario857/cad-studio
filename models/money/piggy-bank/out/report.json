@@ -1,6 +1,14 @@
 {
  "model": "piggy-bank",
  "verdict": "PASS",
+ "ready": false,
+ "open": [
+  "spec",
+  "assembled",
+  "strength"
+ ],
+ "audit_version": 6,
+ "source": "860c562beaaadb63",
  "checks": [
   {
    "name": "build",
@@ -10,12 +18,14 @@
   },
   {
    "name": "mesh",
-   "status": "WARN",
-   "summary": "141.47 cm3, bbox 144x156x94.1 mm, 2 body, 9154 tris \u2014 2 separate bodies (intended?)",
+   "status": "OK",
+   "summary": "141.47 cm3, bbox 144x156x94.1 mm, 2 body, 9154 tris",
    "facts": {
     "watertight": true,
     "winding_ok": true,
     "bodies": 2,
+    "declared": 2,
+    "cavities": 0,
     "volume_cm3": 141.47,
     "triangles": 9154,
     "bbox_mm": [
@@ -23,6 +33,14 @@
      156.0,
      94.1
     ]
+   }
+  },
+  {
+   "name": "status",
+   "status": "OK",
+   "summary": "draft",
+   "facts": {
+    "status": "draft"
    }
   },
   {
@@ -42,11 +60,38 @@
    }
   },
   {
+   "name": "spec",
+   "status": "WARN",
+   "summary": "docstring lacks Risks; no dimension is tagged MEASURED/STANDARD/DESIGN/UNVERIFIED",
+   "facts": {
+    "unverified": 0,
+    "mistagged": 0
+   }
+  },
+  {
+   "name": "fit",
+   "status": "OK",
+   "summary": "2 parts print separately, all > 0.2 mm apart",
+   "facts": {}
+  },
+  {
+   "name": "probe",
+   "status": "SKIP",
+   "summary": "no META probes declared",
+   "facts": {}
+  },
+  {
+   "name": "assembled",
+   "status": "WARN",
+   "summary": "2 parts and no use pose: add assembled() (docs/kits.md), or loose_set=True if they are never joined",
+   "facts": {}
+  },
+  {
    "name": "use",
    "status": "OK",
    "summary": "tips at 63.5 deg toward -Y incl. 600 g load (COM margin 42.3 mm)",
    "facts": {
-    "part_g": 98.7,
+    "part_g": 98.9,
     "com_mm": [
      -4.5,
      1.1,
@@ -60,7 +105,7 @@
   {
    "name": "orient",
    "status": "OK",
-   "summary": "as modeled: support 3.0 cm2, overhang 12.8 cm2, contact 68.3 cm2, h 94 mm [next: stable face 386.0; stable face 392.0]",
+   "summary": "as modeled: support 3.0 cm2, overhang 12.8 cm2, contact 68.3 cm2, h 94 mm [next: stable face 10386.0; stable face 10392.0]",
    "facts": {
     "chosen": "as modeled",
     "score": 38.84
@@ -69,28 +114,56 @@
   {
    "name": "support",
    "status": "WARN",
-   "summary": "supports off, brim off; 3.0 cm2 needs support but supports=off",
+   "summary": "supports ON (tree), brim off for 3.0 cm2, from the bed only \u2014 redesign (chamfers <=45 deg, teardrops) to avoid",
    "facts": {
-    "supports": false,
+    "supports": true,
     "brim": false
+   }
+  },
+  {
+   "name": "strength",
+   "status": "WARN",
+   "summary": "~12.6 MPa peak vs 18 MPa Z (across layers), safety factor ~1.4 near [29.7, 0.0, 87.2] [rough beam estimate, solid section] \u2014 a guess at where it breaks: declare root= on the load, or justify by hand calculation",
+   "facts": {
+    "stress_mpa": 12.63,
+    "allowed_mpa": 18.0,
+    "safety_factor": 1.43,
+    "at_xyz": [
+     29.7,
+     0.0,
+     87.2
+    ]
    }
   },
   {
    "name": "slice",
    "status": "OK",
-   "summary": "3h41m, 98.7 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
+   "summary": "3h42m, 98.9 g (0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle)",
    "facts": {
-    "seconds": 13250,
-    "grams": 98.7,
+    "seconds": 13315,
+    "grams": 98.9,
     "warnings": [],
-    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle"
+    "objects": 0,
+    "preset": "0.20mm Standard @BBL H2C + AzureFilm ABS PLUS @BBL H2C 0.4 nozzle",
+    "printer": "h2c"
+   }
+  },
+  {
+   "name": "cost",
+   "status": "WARN",
+   "summary": "cost: ~99 g, 222 min, ~EUR 2.18; first print risk: HIGH; offer a test piece of the critical feature first",
+   "facts": {
+    "grams": 98.9,
+    "minutes": 222,
+    "price": 2.18,
+    "risk": "HIGH"
    }
   }
  ],
  "files": {
-  "stl": "models/piggy-bank/out/piggy-bank.stl",
-  "step": "models/piggy-bank/out/piggy-bank.step",
-  "print": "models/piggy-bank/out/piggy-bank.3mf",
-  "preview": "models/piggy-bank/out/preview.png"
+  "stl": "models/money/piggy-bank/out/piggy-bank.stl",
+  "step": "models/money/piggy-bank/out/piggy-bank.step",
+  "print": "models/money/piggy-bank/out/piggy-bank.3mf",
+  "preview": "models/money/piggy-bank/out/preview.png"
  }
 }

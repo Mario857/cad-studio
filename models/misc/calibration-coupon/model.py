@@ -18,7 +18,7 @@ How to use (once per material):
      material in every model. Values are residuals on top of the current calibration, so they accumulate;
      re-print the coupon after recording to confirm both offsets are near 0 (use --set to overwrite).
 Assumptions: 0.4 mm nozzle, draft (0.24 mm) quality, PLA unless META says otherwise.
-Intended WARNs: "needs support but supports=off" (overhangs and bridges are what is tested) and thin walls
+Intended WARNs: "left unsupported" (overhangs and bridges are what is tested) and thin walls
 (the 1.2 mm plate and the 0.4-1.0 mm test walls).
 """
 
@@ -35,6 +35,7 @@ META = dict(
     loads=[],
     print_orientation=(0, 0, 0),
     supports="off",
+    unsupported="overhangs and bridges are what is tested",
     brim="off",
 )
 

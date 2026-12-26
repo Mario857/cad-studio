@@ -17,8 +17,8 @@ def mesh_of(shape, tmp_path):
     return load_mesh(path)
 
 
-def plan(mesh, orientation=(0, 0, 0), supports="auto", brim="auto"):
-    result, checks = plan_print(mesh, dict(print_orientation=orientation, supports=supports, brim=brim))
+def plan(mesh, orientation=(0, 0, 0), supports="auto", brim="auto", unsupported=None):
+    result, checks = plan_print(mesh, dict(print_orientation=orientation, supports=supports, brim=brim, unsupported=unsupported))
     return result, {c.name: c for c in checks}
 
 
@@ -113,7 +113,7 @@ def test_auto_pose_avoids_a_tipping_pose():
 
 
 def test_pose_that_falls_over_fails(tmp_path):
-    check = plan(mesh_of(leaning(14), tmp_path), supports="off", brim="off")[1]["support"]
+    check = plan(mesh_of(leaning(14), tmp_path), supports="off", brim="off", unsupported="test")[1]["support"]
     assert check.status == "FAIL" and "falls over" in check.summary
 
 
@@ -170,3 +170,28 @@ def test_sweep_uses_the_model_material(models_dir):
     set_material(None)
     result = swept(models_dir, "sweep-material", check='assert cadlib.fit._material == "PETG"')
     assert "build error" not in result.summary, result.summary
+
+
+def bridge():
+    return Box(45, 40, 25, align=UP) - Box(35, 40, 20, align=UP)  # its underside hangs over the bed
+
+
+def test_supports_off_is_overruled_unless_a_reason_is_given(tmp_path):
+    mesh = mesh_of(bridge(), tmp_path)
+    result, checks = plan(mesh, supports="off")
+    assert result.supports and result.plate_only and "overruled" in checks["support"].summary and "inside" not in checks
+    result, checks = plan(mesh, supports="off", unsupported="35 mm bridge test")
+    assert not result.supports and "35 mm bridge test" in checks["support"].summary
+
+
+def test_supports_do_not_silently_fill_the_inside(tmp_path):
+    hollow = mesh_of(Box(45, 40, 25, align=UP) - Pos(0, 0, 3) * Box(35, 30, 17, align=UP), tmp_path)
+    result, checks = plan(hollow, supports="off")
+    assert result.plate_only and checks["inside"].status == "WARN"  # blocks "ready": somebody has to decide
+    assert plan(hollow, supports="plate")[0].plate_only and "inside" not in plan(hollow, supports="plate")[1]
+    assert not plan(hollow, supports="on")[0].plate_only
+
+
+def test_part_without_overhangs_needs_no_supports():
+    for wanted in ("auto", "plate", "off"):
+        assert not plan(box((30, 30, 30), (0, 0, 15)), supports=wanted)[0].supports

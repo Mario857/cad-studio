@@ -3,18 +3,18 @@
 Code-first design of FDM parts for Bambu Lab printers: default **H2C** (0.4 mm nozzle, 300x320x320 mm usable); for another one
 add `--printer p1s|p2s|x1c|a1|a1-mini` to `./cad check`. One part = one parametric build123d script,
 `models/<category>/<name>/model.py`. `./cad check <name>` builds, audits, orients and slices it; commands take `<name>` or
-`<category>/<name>`. New part: `design` skill. Change: `tweak` skill.
+`<category>/<name>`. New part: `design` skill. Change: `tweak`. Decorative surface or body, on request: `detail`.
 
-## Token rules (sessions are paid per token)
+## Token rules (you pay per token)
 
 - In `models/*/*/out/` read only `report.md`; never STL/3MF/STEP/G-code or `.work/`.
 - Images: ONE look at `out/preview.png` per new part, once the check is clean. Otherwise none, and no `./cad render`,
   unless the user asks (`/look`).
-- Do not explore `cadstudio/`, `cadlib/`, `.venv/` or build123d sources: the API is below. Fix a failed call from its
-  error message; look up source only after two failed tries.
+- Never explore `cadstudio/`, `cadlib/`, `.venv/` or build123d sources: the API is below. Fix a failed call from its
+  error message; source only after two failed tries.
 - Other models: only if the user names one or `./cad list` shows one that may do the job, docstring only (`sed -n '1,/^"""$/p'`).
 - At most 5 check iterations. Still FAIL → stop, report what blocks it and the options.
-- Ask only if a critical dimension is unknowable; otherwise assume and write it under `Assumptions:`.
+- Ask only if a critical dimension is unknowable; else write it under `Assumptions:`.
 - Final reply ≤ 6 lines: what, key dims, time/grams, UNVERIFIED sizes, open WARNs, path to the `.3mf`.
 
 ## Waste prevention (a part that passes the check can still be trash)
@@ -43,10 +43,9 @@ Only the `probe` line says whether a part works, and only for the probes you dec
    pet phone, else misc. Edit its `model.py`.
 2. `./cad check <name> --no-slice` until only slicing is open; a WARN you keep needs its reason in the docstring.
    Clearances: once with `--sweep` (CLEAR/GAP/TOL float parameters ±0.1 mm).
-3. `./cad check <name>` once (allow 10 minutes; a new cloud session may first install the slicer). Done = it prints
-   `ready to print: yes`. PASS alone is not done; `no — ...` names what is open.
-4. Commit the model folder with `out/` as `<name>: <what changed>`, push a branch (never the default one), offer a pull request
-   (CI audits models there and on pushes to main). One commit per finished design.
+3. `./cad check <name>` once (up to 10 minutes). Done = `ready to print: yes`; PASS alone is not.
+4. Commit the model folder with `out/` as `<name>: <what changed>`, push a branch (never the default one), offer a pull
+   request. One commit per finished design.
 
 Many models → `./cad recheck [names|--all|--stale]`, never a loop of checks.
 
@@ -57,7 +56,9 @@ Many models → `./cad recheck [names|--all|--stale]`, never a loop of checks.
 - `META`: `material` = a family (PLA PLA-MATTE PLA-TOUGH PETG ABS ASA TPU PC), never a brand or preset. The user names a
   filament → write its family; `config/filaments.toml` maps families to the user's own filaments per printer.
   `quality` draft | standard | strong | fine. `standing` (tip-over audit).
-  `print_orientation` "auto" | `(rx, ry, rz)`. `supports`/`brim` "auto" | "on" | "off". `copies`.
+  `print_orientation` "auto" | `(rx, ry, rz)`. `brim` "auto" | "on" | "off". `copies`.
+  `supports` "auto" | "plate" (never on the part itself: closed insides) | "on" | "off". "off" is overruled where the check finds
+  unsupported areas, unless `unsupported="why it prints without"`.
   `assembly=True`: parts are in use positions, overlap FAILs. `mates=[dict(a=0, b=1, clearance=(min, max))]` (part indices).
   Parts that join: `assembled()`, see `docs/kits.md`. Parts that never join: `loose_set=True`.
 - `loads=[dict(at=(x,y,z), grams=g)]`, `force=[dict(at=(x,y,z), newtons=N, dir=(dx,dy,dz))]` → `strength`. Give each
@@ -79,7 +80,7 @@ NOT checked, so check them yourself: bridges, text size, bed chamfer, food/heat/
 - Bed edges: 0.4 mm chamfer, never a fillet.
 - Layers are weak in Z: hooks/brackets/clips need a `print_orientation` with the load along the layers; auto ignores strength.
 - Below M8 no printed threads: `insert_hole` or nut trap.
-- Free-standing: tip angle ≥ 12° incl. loads; widen the reported weak side.
+- Free-standing: tip angle ≥ 12° incl. loads.
 
 ## cadlib (`from cadlib import *`)
 
@@ -119,4 +120,4 @@ part.edges().group_by(Axis.Z)[-1]  # top edges; .faces().sort_by(Axis.Z)[-1] top
 part.edges().filter_by(GeomType.CIRCLE); Locations((x, y), ...) / GridLocations(dx, dy, nx, ny) * shape
 shell: offset(part, -t, openings=part.faces().sort_by(Axis.Z)[-1])
 ```
-Fillet failures: reduce radius or fillet before booleans. Keep booleans simple; union then cut.
+Fillet fails: smaller radius, or fillet before booleans. Union, then cut.

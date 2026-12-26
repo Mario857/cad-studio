@@ -16,10 +16,12 @@ free tools in this repo do the rest and hand back a ~10-line verdict:
 | probe | what the part must do, tested on the exact geometry: screw holes open, driver access free, loaded roots solid (`META probes`) |
 | use (gravity) | in-use tip-over angle incl. carried loads, weak side to widen |
 | orient (gravity) | searches stable resting poses for least support / overhang, best bed contact |
-| support | floating bodies, auto tree supports, auto brim for small/tall footprints |
+| support | floating bodies, tree supports wherever the part needs them (from the bed only when that is enough), auto brim. A model that says "off" is overruled unless it gives a reason |
 | slice | headless Bambu Studio, presets of the chosen printer → ready-to-print `.3mf`, time + grams |
 | preview | 4-view PNG for you (Claude looks once per new part: images cost tokens) |
 | render (on demand) | `./cad render`: ray-traced 8-view sheet with a section cut, via Blender (not part of `check`) |
+
+| detail (on demand) | `./cad detail`: textured or sculpted version in Blender, with the working parts proven unchanged (see below) |
 
 ## From your phone
 
@@ -33,7 +35,8 @@ free tools in this repo do the rest and hand back a ~10-line verdict:
    for; name yours in the request if it is not the H2C.
 
 Other skills: `/fromphoto <image>` (photo or sketch → fit gauge first), `/tweak <name> <change>`, `/printed <name> ok|fail|tweak <note>`
-(log the real print result → lessons), `/look <name>` (visual review, costs image tokens). Plain language works too:
+(log the real print result → lessons), `/look <name>` (visual review, costs image tokens),
+`/detail <name> <look>` (nicer surface or body for decorative parts). Plain language works too:
 "the hook snapped" starts `/printed`.
 
 ## Locally
@@ -43,6 +46,7 @@ Other skills: `/fromphoto <image>` (photo or sketch → fit gauge first), `/twea
 ./cad check my-part        # full pipeline (add --no-slice for fast iteration)
 ./cad preview my-part      # only the PNG
 ./cad render my-part       # Blender review sheet -> out/render.png (--cut z=12, --hero for out/hero.png)
+./cad detail my-part       # textured/sculpted version from its detail.py -> out/my-part-<look>.3mf + out/detail.png
 ./cad probe my-part "hole:0,-1,20>0,9,20:4"   # can a 4 mm screw pass from a to b? (also blind: free: solid:)
 ./cad list [word]          # models + last verdict
 ./cad doctor               # toolchain status
@@ -66,6 +70,21 @@ To use an installed Blender instead: `CAD_BLENDER_BIN=/Applications/Blender.app/
 It renders on the CPU with Cycles, so it works headless in cloud sessions (about 5-10 s per view on
 a 2-core cloud machine). `CAD_TEST_BLENDER=1 uv run pytest tests/test_render.py` runs a real render.
 
+## Detailed looks (`./cad detail`)
+
+An optional second step for decorative parts. `model.py` keeps everything that must fit; a `detail.py` next to it says what
+Blender may change: a texture on an outer wall (`woven`, `knit`, `bark` or your own), or a new body around the exact working
+parts. Examples: `plant-pot`, `piggy-bank`. The plain part and its print file stay as they are; the result is a mesh (3MF, no STEP).
+
+| check | what it proves |
+|---|---|
+| keep | threads, bores, slots and all surfaces outside the textured band are where `model.py` put them |
+| holes | no detail broke through a wall |
+| probe | the model's own probes, repeated on the detailed mesh |
+| mesh, walls, support, use, slice | as in `./cad check` |
+
+`out/detail.png` shows the plain part next to each look. Uses the same Blender as `./cad render`.
+
 ## Keeping Claude cheap
 
 - `.claude/settings.json` defaults to **Sonnet**; switch to Opus with `/model` only for hard geometry.
@@ -79,14 +98,15 @@ a 2-core cloud machine). `CAD_TEST_BLENDER=1 uv run pytest tests/test_render.py`
 
 ```
 cad                 entry point (uv run python -m cadstudio)
-cadstudio/          pipeline: build, mesh_check, probe, gravity, slicer, preview, report; render + blender_scene (Blender sheet)
+cadstudio/          pipeline: build, mesh_check, probe, gravity, slicer, preview, report; render + blender_scene (Blender sheet),
+                    detail + blender_detail (textured/sculpted versions)
 cadlib/             helpers for models: fasteners, fits, teardrops, ribs, labels
 config/             printer.toml (default printer, materials, audit thresholds), printers/<id>.toml (machine, plate, bed,
                     presets), filaments.toml (your own filament per printer), calibration.toml (measured offsets, optional)
-models/<category>/<name>/      model.py + out/ (stl, step, 3mf, preview.png, report.md, render.png on demand)
+models/<category>/<name>/      model.py, detail.py (optional) + out/ (stl, step, 3mf, preview.png, report.md, render.png on demand)
 templates/model.py  scaffold for ./cad new
 scripts/            setup.sh (SessionStart), install-slicer.sh, test-cloud-env.sh
-.claude/            settings (model, hook, permissions) and skills/ (/design /fromphoto /tweak /look /printed)
+.claude/            settings (model, hook, permissions) and skills/ (/design /fromphoto /tweak /look /detail /printed)
 ```
 
 ## Changing printer setup

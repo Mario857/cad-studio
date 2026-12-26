@@ -48,6 +48,7 @@ def build_presets(profiles: Path, meta: dict, plan: PrintPlan, work: Path) -> tu
     process["enable_support"] = "1" if plan.supports else "0"
     if plan.supports:
         process["support_type"] = "tree(auto)"
+        process["support_on_build_plate_only"] = "1" if plan.plate_only else "0"
     if plan.brim:
         process["brim_type"] = "outer_only"
         process["brim_width"] = BRIM_WIDTH_MM

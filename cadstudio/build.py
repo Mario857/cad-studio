@@ -18,7 +18,8 @@ META_DEFAULTS = {
     "loads": [],
     "force": [],
     "print_orientation": "auto",
-    "supports": "auto",
+    "supports": "auto",  # auto | on (everywhere) | plate (only from the bed) | off (needs `unsupported` if the check objects)
+    "unsupported": None,  # why the areas that the check wants supported print without
     "brim": "auto",
     "copies": 1,
     "mates": [],
